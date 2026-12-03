@@ -26,6 +26,12 @@ lectures/**/*.pptx
 # 视频字幕稿(课程原文,本地保留不进 git;来源见各笔记头部)
 notes/**/transcripts/
 
+# W04 本地课程归档与原始数据(原件在 course-materials/w04/,zip 不进 git)
+materials/data/qinghe-w04-v1.1/
+materials/data/02_CRM数据字典_v2.3.md
+downloads/w04/
+course-materials/w04/**/*.zip
+
 # W03 构建验证项目:可重建的查询库与编译产物不进 git,保留 build/validation 日志作证据
 artifacts/w03/*/validation-project/**
 !artifacts/w03/*/validation-project/build.log
@@ -46,6 +52,21 @@ artifacts/w03/test-small-v7/traces/
 artifacts/w03/test-large-v5/traces/
 course-materials/w03/W02_checkpoint/
 artifacts/w03/library/validation-project/
+
+# W05:本周数据与暂存目录不进 git
+data/
+downloads/w05/
+course-materials/w05/W04_checkpoint/
+course-materials/w05/**/*.zip
+artifacts/w04/cleaned/
+.cache/
+.idea/
+work/prepared-*/
+work/home-*/
+work/model-*/
+work/submission-*/
+work/d/
+work/*.zip
 
 # W06 本地下载(API dumps、附件原件、生成脚本;逐字稿已在上面全局忽略)
 downloads/w06/
