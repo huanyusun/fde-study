@@ -46,3 +46,6 @@ artifacts/w03/test-small-v7/traces/
 artifacts/w03/test-large-v5/traces/
 course-materials/w03/W02_checkpoint/
 artifacts/w03/library/validation-project/
+
+# W06 本地下载(API dumps、附件原件、生成脚本;逐字稿已在上面全局忽略)
+downloads/w06/
