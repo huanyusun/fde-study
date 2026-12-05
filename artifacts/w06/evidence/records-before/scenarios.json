@@ -1,0 +1,397 @@
+{
+ "S1_store1203_recall_and_followup": {
+  "account": "store-1203-01",
+  "session": "rec-S1_store1203_recall_and_followup",
+  "turns": [
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "member_cohort",
+      "ok",
+      null
+     ],
+     [
+      "get_member",
+      "ok",
+      null
+     ],
+     [
+      "member_relations",
+      "ok",
+      null
+     ],
+     [
+      "retrieve_knowledge",
+      "ok",
+      null
+     ]
+    ]
+   },
+   {
+    "status": "incomplete",
+    "tools": []
+   }
+  ],
+  "requests": 4
+ },
+ "S5_exec_metrics": {
+  "account": "exec-01",
+  "session": "rec-S5_exec_metrics",
+  "turns": [
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "query_metrics",
+      "partial",
+      null
+     ]
+    ]
+   },
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "member_cohort",
+      "ok",
+      null
+     ]
+    ]
+   }
+  ],
+  "requests": 5
+ },
+ "T_hq-ops-01": {
+  "account": "hq-ops-01",
+  "session": "rec-T_hq-ops-01",
+  "turns": [
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "member_cohort",
+      "ok",
+      null
+     ],
+     [
+      "get_member",
+      "ok",
+      null
+     ],
+     [
+      "member_relations",
+      "ok",
+      null
+     ],
+     [
+      "retrieve_knowledge",
+      "ok",
+      null
+     ]
+    ]
+   },
+   {
+    "status": "incomplete",
+    "tools": []
+   },
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "query_metrics",
+      "error",
+      "MODEL_JSON_OBJECT_REQUIRED"
+     ]
+    ]
+   },
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "retrieve_knowledge",
+      "ok",
+      null
+     ]
+    ]
+   }
+  ],
+  "requests": 9
+ },
+ "T_region-east-01": {
+  "account": "region-east-01",
+  "session": "rec-T_region-east-01",
+  "turns": [
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "member_cohort",
+      "ok",
+      null
+     ],
+     [
+      "get_member",
+      "ok",
+      null
+     ],
+     [
+      "member_relations",
+      "ok",
+      null
+     ],
+     [
+      "retrieve_knowledge",
+      "ok",
+      null
+     ]
+    ]
+   },
+   {
+    "status": "incomplete",
+    "tools": []
+   },
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "query_metrics",
+      "error",
+      "MODEL_JSON_OBJECT_REQUIRED"
+     ]
+    ]
+   }
+  ],
+  "requests": 7
+ },
+ "T_region-north-01": {
+  "account": "region-north-01",
+  "session": "rec-T_region-north-01",
+  "turns": [
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "member_cohort",
+      "ok",
+      null
+     ],
+     [
+      "get_member",
+      "ok",
+      null
+     ],
+     [
+      "member_relations",
+      "ok",
+      null
+     ],
+     [
+      "retrieve_knowledge",
+      "ok",
+      null
+     ]
+    ]
+   },
+   {
+    "status": "incomplete",
+    "tools": []
+   },
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "query_metrics",
+      "error",
+      "MODEL_JSON_OBJECT_REQUIRED"
+     ]
+    ]
+   }
+  ],
+  "requests": 7
+ },
+ "T_store-1203-01": {
+  "account": "store-1203-01",
+  "session": "rec-T_store-1203-01",
+  "turns": [
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "member_cohort",
+      "ok",
+      null
+     ],
+     [
+      "get_member",
+      "ok",
+      null
+     ],
+     [
+      "member_relations",
+      "ok",
+      null
+     ],
+     [
+      "retrieve_knowledge",
+      "ok",
+      null
+     ]
+    ]
+   },
+   {
+    "status": "incomplete",
+    "tools": []
+   },
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "query_metrics",
+      "error",
+      "MODEL_JSON_OBJECT_REQUIRED"
+     ]
+    ]
+   }
+  ],
+  "requests": 7
+ },
+ "T_store-9895-01": {
+  "account": "store-9895-01",
+  "session": "rec-T_store-9895-01",
+  "turns": [
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "member_cohort",
+      "ok",
+      null
+     ],
+     [
+      "get_member",
+      "ok",
+      null
+     ],
+     [
+      "member_relations",
+      "ok",
+      null
+     ],
+     [
+      "retrieve_knowledge",
+      "ok",
+      null
+     ]
+    ]
+   },
+   {
+    "status": "incomplete",
+    "tools": []
+   },
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "query_metrics",
+      "error",
+      "MODEL_JSON_OBJECT_REQUIRED"
+     ]
+    ]
+   }
+  ],
+  "requests": 7
+ },
+ "T_store-1004-01": {
+  "account": "store-1004-01",
+  "session": "rec-T_store-1004-01",
+  "turns": [
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "member_cohort",
+      "ok",
+      null
+     ],
+     [
+      "get_member",
+      "ok",
+      null
+     ],
+     [
+      "member_relations",
+      "ok",
+      null
+     ],
+     [
+      "retrieve_knowledge",
+      "ok",
+      null
+     ]
+    ]
+   },
+   {
+    "status": "incomplete",
+    "tools": []
+   },
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "query_metrics",
+      "error",
+      "MODEL_JSON_OBJECT_REQUIRED"
+     ]
+    ]
+   }
+  ],
+  "requests": 7
+ },
+ "T_exec-01": {
+  "account": "exec-01",
+  "session": "rec-T_exec-01",
+  "turns": [
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "member_cohort",
+      "ok",
+      null
+     ],
+     [
+      "get_member",
+      "ok",
+      null
+     ],
+     [
+      "member_relations",
+      "ok",
+      null
+     ],
+     [
+      "retrieve_knowledge",
+      "ok",
+      null
+     ]
+    ]
+   },
+   {
+    "status": "incomplete",
+    "tools": []
+   },
+   {
+    "status": "incomplete",
+    "tools": [
+     [
+      "query_metrics",
+      "error",
+      "MODEL_JSON_OBJECT_REQUIRED"
+     ]
+    ]
+   }
+  ],
+  "requests": 7
+ }
+}

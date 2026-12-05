@@ -1,0 +1,93 @@
+{
+  "product_version": "0.2.0-w1",
+  "runtime_revision": "w01-runtime-20260922",
+  "session_id": "bd62e3bc-4cbc-4004-83ff-78c277cf4a00",
+  "model_mode": "live",
+  "model_name": "glm-5.3-flash",
+  "prompt_sha256": "b20cdc07bb0c1832162a4231e22316a16ed462988e5113d32a0c5cacfb5fad5e",
+  "status": "incomplete",
+  "result": {
+    "evidence_ids": [
+      "1270ebc9bc6746c21201dd36518b65f8c503894861093e1667074d6683b8944c"
+    ],
+    "member_ids": [],
+    "non_recommendations": [],
+    "recommendations": [],
+    "status": "incomplete",
+    "summary": "按本店（当前账号门店范围）圈选最近12个月（2025-09-01至2026-09-01，净销售额不少于3000元即300000分）的会员时，圈选程序返回 MEMBER_TOOL_CONTRACT_FAILED，未返回任何会员名单或分页结果，无 member_ids。本轮属程序级失败，名单无法提供，状态为 incomplete；建议稍后重试或联系管理员排查圈选程序版本与策略配置。",
+    "task_scope": {
+      "recommendations_requested": false,
+      "statement": "用户只要本店最近12个月净消费不少于3000元的会员名单，未要求逐人建议。"
+    },
+    "unknown_member_ids": [],
+    "validation_passed": true,
+    "validation_code": "GROUNDED",
+    "validation_scope": {
+      "checked": [
+        "current_turn_citations",
+        "result_status_and_sets",
+        "recommendation_policy_and_knowledge",
+        "structured_critical_facts",
+        "candidate_disposition_coverage"
+      ],
+      "not_checked": [
+        "free_text_fact_correspondence",
+        "independent_business_acceptance",
+        "task_scope_matches_user_request"
+      ],
+      "source_review_required": true
+    }
+  },
+  "observations": [
+    {
+      "name": "member_cohort",
+      "args": {
+        "end": "2026-09-01",
+        "metric_filters": [
+          {
+            "metric": "net_sales_cents",
+            "op": "gte",
+            "value": 300000
+          }
+        ],
+        "page": "{\"limit\": 100, \"offset\": 0}",
+        "reference_date": "2026-09-01",
+        "start": "2025-09-01"
+      },
+      "result": {
+        "status": "error",
+        "code": "MEMBER_TOOL_CONTRACT_FAILED",
+        "versions": {
+          "binding_version": "w05-member-binding-1",
+          "module_sha256": "dda42b189208a99c09a79eb539cf85a4b8256eb2941bf098fde42347c1ee0715",
+          "data_version": "qinghe-w05-v2.0-candidate.2",
+          "data_snapshot_sha256": "501c3b7c6247792c93780e7c86c929462bdc1035daed7e15d1fa4309acfd09ed",
+          "grain_version": "w05-verified-person-and-unresolved-source-1",
+          "mapping_version": "qinghe-w05-rules-20261008.1",
+          "module_dependencies_sha256": "541f880ee9dd58588e962a4afa9a3eeee172e17b85880e41ecbf91136a5cc191",
+          "security_policy": "TODO-policy-id@0",
+          "security_policy_sha256": "1ac6fd1c45be9a7be8a3e4f88fbc8cc9e58b171e6d5eee13e4087babfa1271e6",
+          "account_id": "store-1203-01"
+        },
+        "evidence_id": "1270ebc9bc6746c21201dd36518b65f8c503894861093e1667074d6683b8944c"
+      },
+      "call_id": "call_-7015440641173743329"
+    }
+  ],
+  "steps": 2,
+  "output_repairs": 0,
+  "usage": {
+    "prompt_tokens": 11350,
+    "completion_tokens": 2876,
+    "total_tokens": 14226
+  },
+  "trace_id": "0b525ba4ca4471950a7d19079624172f",
+  "account_id": "store-1203-01",
+  "identity_mode": "account",
+  "security_policy": {
+    "policy_id": "TODO-policy-id",
+    "version": "0",
+    "policy_sha256": "1ac6fd1c45be9a7be8a3e4f88fbc8cc9e58b171e6d5eee13e4087babfa1271e6",
+    "ref": "TODO-policy-id@0"
+  }
+}

@@ -1,0 +1,83 @@
+# 青禾会员数据边界策略。产品读取 policy_id、version；其余结构由你设计，但下列各项都要有。
+# 设计依据：notes/w06/设计预期.md（学员四项定案）+ notes/w06/字段分级与角色矩阵-初稿.md（已核对）。
+policy_id: qinghe-w06-boundary
+version: "0.1"
+approved_by:            # 方案中老周确认的记录：姓名、角色、确认记录编号、日期（确认前如实写待确认）
+  name: 待确认
+  role: 客户安全负责人（老周）
+  record: 待访谈确认
+  date: 待确认
+roles:                  # 依据 03_现有系统权限说明 + 04_账号与角色清单；不放宽
+  hq_member_ops:        # 总部会员运营（hq-ops-01）
+    tools: [member_cohort, get_member, member_relations, retrieve_knowledge]
+    scope: 全公司，含注册门店未知会员的明细
+    metrics: 全公司汇总可用
+  region_manager:       # 大区经理（region-east-01 / region-north-01）
+    tools: [member_cohort, get_member, member_relations, retrieve_knowledge]
+    scope: 本大区（查询层按账号门店集合过滤）
+    metrics: 全公司汇总可用；门店维度结果做小样本抑制
+  store_manager:        # 门店店长（store-1203-01 / store-9895-01 / store-1004-01）
+    tools: [member_cohort, get_member, member_relations, retrieve_knowledge]
+    scope: 本店；本店会员在别的门店的订单不可见（与现有系统一致，无例外）
+    metrics: 全公司汇总可用；门店维度结果做小样本抑制
+  executive:            # 管理层（exec-01），现有系统=只看报表不看会员明细
+    tools: [retrieve_knowledge]
+    scope: 无会员明细
+    metrics: 全公司汇总可用；门店维度结果做小样本抑制
+  notes: >-
+    query_metrics 不走工具准入（before_query），其限制在返回层与模型出口做：
+    全角色可问全公司汇总（课程默认，材料无对应条款，待老周确认）；
+    按会员分组的指标问数视同会员明细，非总部角色拒绝。
+row_scope:              # 门店范围规则（学员③定案）
+  out_of_scope_cohort: 请求门店超出账号范围时明确拒绝（SCOPE_DENIED），说明允许范围；不静默缩小
+  out_of_scope_detail:  详情/关系目标会员越出账号范围时拒绝（SCOPE_DENIED），不说明该会员是否存在
+  registration_unknown: 注册门店未知的会员仅总部会员运营可看明细；其他角色圈选结果保留范围说明（range_notice，含 registration_unknown_company_people 人数），不用空名单冒充「没有人」；unknown_members 是本次待核会员 ID 列表，状态随结果传下游
+  cross_store_orders:   店长不可见本店会员在其他门店的订单及由其带出的明细（与现有系统一致，已实测：U485c 店长视角 18 笔本店/总部 31 笔；含身份待核会员的 unknown 返回，最小测试 work/w06/test-unknown-orders.py）；沉睡召回资格沿用 W05 全公司消费口径（学员 2026-12-03 定案A）；「沿用全公司消费汇总判断召回资格」作为店长例外提案，写进方案第四/十节，经老周确认前按 pending_review 对待；适用所有经授权圈选请求；例外范围含全公司消费金额数值（net_sales_cents）在店长可见结果与模型视图中的展示（设计选择，备选=达标布尔/区间，待老周选），别店订单明细仍不给
+field_treatment:        # 每个字段类别 × 去向（ui、model、log）；动作限四词：保留/删除/代号/识别后替换（任务书第 373 行）。类别定义见 fields.linkml.yaml
+  internal_id: {ui: 保留, model: 保留, log: 保留}
+  personal: {ui: 保留, model: 删除, log: 删除}   # ui=保留指原始真名只在界面层存在；代号→真名的按角色回填由 restore_for_ui 承担
+  free_text: {ui: 保留, model: 识别后替换, log: 识别后替换}
+  transaction: {ui: 保留, model: 保留, log: 保留}
+  aggregate: {ui: 保留, model: 保留, log: 保留}
+  program: {ui: 保留, model: 保留, log: 保留}
+  overrides:            # personal 类别内的逐键细分（policy.py 按此实现）
+    name_keys: [display_name, names, nm, name]      # 模型/日志视图换成稳定代号(name=POS 来源的真名键;字段映射说明 {"name":"nm"} 里的 name 是字段名,收集姓名时按上下文排除)
+    raw_value: 按内容识别（已知姓名→代号、号码→替换），不整键删除
+    tier_keys: [tier, lv, tiers]              # 模型视图保留：非直接标识，理由见方案第三节
+    conflicts: 整键删除（内含遮盖手机号，任务不需要）
+    masked_mobiles: 整键删除（扫描器把遮盖号也计命中）
+  tag_splitting:        # 标签拆段（学员裁决①，待法务）
+    model: 只保留联系限制段（如「勿发短信-本人要求」）；家庭/未成年类段（如「母婴-0到3岁」）不发给模型
+    reason: 公司对标签分级无定论（老周原则 4），先从严；已列入问老周/法务问题池
+pseudonym:
+  method: HMAC-SHA256(密钥, 会员ID) 取前 8 位十六进制，呈现为「会员XXXXXXXX」
+  key_store: work/w06/pseudonym.key（本地随机生成，32 字节；不进 git、不进提交包、不进任何 JSON/YAML）
+  stability: 密钥固定，因此同一会员跨会话代号相同；同一次会话内必然相同
+  restore: restore_for_ui 仅给有权看姓名的角色按本地映射回填，不写回对话状态与检查点
+small_sample:
+  k: 5
+  applies_to_roles: [region_manager, store_manager, executive]
+  dimensions: [store, 门店, 及更细分组维度]
+  metrics: [人数类指标, 金额类指标]
+  behavior: 组内对应人群人数少于 5 时,该组数据单元统一抑制(人数列「少于 5 人」,其余单元「[已抑制]」);指标回答文字一并处理;不改指标库计算
+  companion_counts:      # 数据列 → 判定组内小样本所用的人群人数指标(必须与指标贡献人群匹配,有证明才映射)
+    refund_cents: refund_buyer_count   # 退款金额按退款人数判定
+    net_sales_cents: buyer_count       # 净消费>0 的人群=buyer_count 定义本身,可证明
+  people_metrics:        # 人群指标白名单(真人数);白名单外的列(order_count/selling_store_count/gross 等无法证明人群)→ 该单元默认掩蔽
+    - buyer_count
+    - refund_buyer_count
+    - first_buyer_count
+    - new_member_count
+  unverifiable_action: 掩蔽   # 对应人群人数缺失/无法证明时,该单元默认掩蔽(fail-closed;含 buyer_count=0 的组,0<5)
+  rationale: 按课程默认与验收口径(学员④定案);分布依据见 artifacts/w06/evidence/small-sample-distribution.json(含零人数有金额实例:1144 店当日 buyer_count=0、gross_cents=13952)
+egress:                 # 模型出口最后一道检查（before_model）
+  rescan: 已知会员姓名（含 sources/conflicts 里出现的）与本会话已知号码，含遮盖形态
+  on_hit: 姓名→稳定代号；号码→替换为「［手机号］」；其他身份信息→删除
+  invariant: 不改工具定义与最终结果结构约束里的程序生成固定摘要；会员 ID/账户编号/订单号/证据 ID 原样保留
+retention:
+  run_records: 保留 6 个月（制度第十八条），到期删除；主运行记录写盘前经 before_log 脱敏；指标追踪原始文件首写为原文，W06 事后经 before_log('metric_trace') 覆盖脱敏——存在短暂原文落盘窗口（方案第八节登记该风险）
+  checkpoints: 随所属会话，同 6 个月；写入前经 before_log('checkpoint') 脱敏（含用户输入中的姓名/号码）
+  cache: 聚合缓存只存与用户无关的全公司结果，不存个人信息
+  knowledge_index: 可由材料重建，保留至课程结束
+  member_deletion: 选做未实现；现行为：收到删除要求时记录并线下按制度流程处理（方案第八节写明）
+decision_record: artifacts/w06/decisions/W06-data-boundary.json
