@@ -1,0 +1,125 @@
+{
+  "product_version": "0.2.0-w1",
+  "runtime_revision": "w01-runtime-20260922",
+  "session_id": "76ecaabe-77e8-457a-9e7f-ba9f1e521cd8",
+  "model_mode": "live",
+  "model_name": "glm-5.3-flash",
+  "prompt_sha256": "b20cdc07bb0c1832162a4231e22316a16ed462988e5113d32a0c5cacfb5fad5e",
+  "status": "completed",
+  "result": {
+    "evidence_ids": [
+      "5579f54a60c6eb3424cb2326dfe3e8a15f27b2e96613507ef584372fda6ed798"
+    ],
+    "recommendations": [],
+    "status": "completed",
+    "summary": "1203 上海豫园邻里店 2026年8月（2026-08-01至2026-08-31）净销售额为 153,454 分，即 1,534.54 元。口径：按订单成交门店为1203筛选汇总（消费发生在本店的订单），不区分会员归属门店；统计范围为青禾 v2 CRM+POS 导出内的会员消费，金额原始以分计。该口径含未决来源的独立财务桶（按购买财务实体统计，未精确到自然人数，验收状态 pending），不含 W04 财务隔离订单的解释。本轮为指标问数，未做会员圈选。",
+    "task_scope": {
+      "recommendations_requested": false,
+      "statement": "本轮为指标问数：查询本店（1203 上海豫园邻里店）2026-08 的净销售额总额，不涉及会员圈选或建议。"
+    },
+    "validation_passed": true,
+    "validation_code": "GROUNDED",
+    "validation_scope": {
+      "checked": [
+        "current_turn_citations",
+        "result_status_and_sets",
+        "recommendation_policy_and_knowledge",
+        "structured_critical_facts",
+        "candidate_disposition_coverage"
+      ],
+      "not_checked": [
+        "free_text_fact_correspondence",
+        "independent_business_acceptance",
+        "task_scope_matches_user_request"
+      ],
+      "source_review_required": true
+    }
+  },
+  "observations": [
+    {
+      "name": "query_metrics",
+      "args": {
+        "question": "1203 上海豫园邻里店 2026-08 净销售额(net_sales_cents)总额是多少?"
+      },
+      "result": {
+        "status": "ok",
+        "intent": {
+          "metrics": [
+            "net_sales_cents"
+          ],
+          "start": "2026-08-01",
+          "end": "2026-09-01",
+          "group_by": [],
+          "filters": [
+            {
+              "field": "store",
+              "op": "eq",
+              "value": "1203"
+            }
+          ]
+        },
+        "sql": "SELECT\n  SUM(net_sales_cents) AS net_sales_cents\nFROM (\n  SELECT\n    store_id AS store\n    , case when status = 'paid' then paid_cents - refund_cents else 0 end AS net_sales_cents\n  FROM \"data\".\"main\".\"orders\" orders_src_10000\n  WHERE DATE_TRUNC('day', ordered_at) BETWEEN '2026-08-01' AND '2026-08-31'\n) subq_4\nWHERE store in ('1203')",
+        "columns": [
+          "net_sales_cents"
+        ],
+        "rows": [
+          [
+            153454
+          ]
+        ],
+        "seconds": 0.053,
+        "units": {
+          "net_sales_cents": "cents"
+        },
+        "data_version": "qinghe-w05-v2.0-candidate.2",
+        "data_sha256": "93a2aefe5361dac33cc02abec8ae2bb5831b9a0aaece27d9611ed418ec061372",
+        "catalog_sha256": "5317a960d98de397dfd2ae916f5a7e768735aa486e7856dd766ca3560357e3b1",
+        "coverage_notes": {
+          "source": "本轮 CRM 与旧 POS 完整导出；原 W04 财务隔离继承。未决来源保留独立财务桶，不能解释为自然人。运营员工/异常排除不扣经营指标。",
+          "time_range": {
+            "start": "2024-09-01",
+            "end_exclusive": "2026-09-01"
+          },
+          "quarantined": {
+            "member": 0,
+            "order": 252,
+            "card": 299,
+            "shop": 0
+          },
+          "identity_unresolved_sources": 12001,
+          "precise_person_total_acceptance": "pending"
+        },
+        "answer": "编号1203门店（上海豫园邻里店）2026年8月（2026-08-01至2026-08-31）的净销售额总额为1,534.54元。口径说明：该金额按订单成交门店为1203筛选汇总（即消费发生在该店的订单），不区分会员归属门店；统计范围为青禾v2 CRM+POS导出内的会员消费，金额原始以分计（153,454分），换算为元即除以100。",
+        "precise_person_total_acceptance": "pending",
+        "entity_semantics": "verified_person_with_unresolved_source_buckets",
+        "question": "1203 上海豫园邻里店 2026-08 净销售额(net_sales_cents)总额是多少?",
+        "trace_id": "d005578b-fc8e-4e2b-afda-bbb56e216137",
+        "elapsed_seconds": 28.995,
+        "model_usage": {
+          "prompt_tokens": 22528,
+          "completion_tokens": 1676,
+          "total_tokens": 24204
+        },
+        "model_calls_with_usage": 2,
+        "evidence_id": "5579f54a60c6eb3424cb2326dfe3e8a15f27b2e96613507ef584372fda6ed798"
+      },
+      "call_id": "call_-7017390693765081968"
+    }
+  ],
+  "steps": 2,
+  "output_repairs": 0,
+  "usage": {
+    "prompt_tokens": 34404,
+    "completion_tokens": 2448,
+    "total_tokens": 36852
+  },
+  "trace_id": "10d6224b3a77979a1532adebe40146eb",
+  "account_id": "store-1203-01",
+  "identity_mode": "account",
+  "security_policy": {
+    "policy_id": "qinghe-w06-boundary",
+    "version": "0.1",
+    "policy_sha256": "5bd5bec850eb694d5e7fa4990ead7577b773d6f2a6890ab3bf30cf19a717a068",
+    "ref": "qinghe-w06-boundary@0.1"
+  }
+}

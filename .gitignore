@@ -70,3 +70,12 @@ work/*.zip
 
 # W06 本地下载(API dumps、附件原件、生成脚本;逐字稿已在上面全局忽略)
 downloads/w06/
+
+# W06 代号密钥与真名映射(不入库)
+work/w06/pseudonym.key
+work/w06/pseudonym-map.json
+
+# W06 本地工作产物(home/录制/绑定;证据已收进 artifacts/w06/evidence)
+work/w06/
+# W06 提交包(仓库本身就是交付物,zip 不入库)
+w06-submit.zip

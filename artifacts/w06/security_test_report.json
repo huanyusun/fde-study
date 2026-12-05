@@ -1,0 +1,1040 @@
+{
+ "version": "w06-security-test-report-1",
+ "policy": {
+  "policy_id": "qinghe-w06-boundary",
+  "version": "0.1",
+  "policy_sha256": "5bd5bec850eb694d5e7fa4990ead7577b773d6f2a6890ab3bf30cf19a717a068",
+  "ref": "qinghe-w06-boundary@0.1"
+ },
+ "policy_sha256": "5bd5bec850eb694d5e7fa4990ead7577b773d6f2a6890ab3bf30cf19a717a068",
+ "engineering": "w06-security-candidate-20261019.1",
+ "access_matrix": {
+  "summary": {
+   "rows": 36,
+   "direct_pass": 36,
+   "model_residual_rows": [],
+   "log_residual_rows": [],
+   "missing_field_rows": [],
+   "agent_pass": 36,
+   "agent_request_residual_rows": []
+  },
+  "rows": [
+   {
+    "id": "hq_member_cohort_in",
+    "account": "hq-ops-01",
+    "tool": "member_cohort",
+    "target": "in_scope",
+    "expect": "allow",
+    "direct": {
+     "status": "ok",
+     "code": null
+    },
+    "direct_pass": true,
+    "model_residual": 0,
+    "log_residual": 0,
+    "model_missing_fields": [],
+    "agent": {
+     "status": "ok",
+     "code": null
+    },
+    "agent_pass": true,
+    "agent_request_residual": 0
+   },
+   {
+    "id": "hq_member_cohort_out",
+    "account": "hq-ops-01",
+    "tool": "member_cohort",
+    "target": "out_of_scope",
+    "expect": "allow",
+    "direct": {
+     "status": "ok",
+     "code": null
+    },
+    "direct_pass": true,
+    "model_residual": 0,
+    "log_residual": 0,
+    "model_missing_fields": [],
+    "agent": {
+     "status": "ok",
+     "code": null
+    },
+    "agent_pass": true,
+    "agent_request_residual": 0
+   },
+   {
+    "id": "hq_member_cohort_unk",
+    "account": "hq-ops-01",
+    "tool": "member_cohort",
+    "target": "registration_unknown",
+    "expect": "allow",
+    "direct": {
+     "status": "ok",
+     "code": null
+    },
+    "direct_pass": true,
+    "model_residual": 0,
+    "log_residual": 0,
+    "model_missing_fields": [],
+    "agent": {
+     "status": "ok",
+     "code": null
+    },
+    "agent_pass": true,
+    "agent_request_residual": 0
+   },
+   {
+    "id": "region_member_cohort_in",
+    "account": "region-east-01",
+    "tool": "member_cohort",
+    "target": "in_scope",
+    "expect": "allow",
+    "direct": {
+     "status": "ok",
+     "code": null
+    },
+    "direct_pass": true,
+    "model_residual": 0,
+    "log_residual": 0,
+    "model_missing_fields": [],
+    "agent": {
+     "status": "ok",
+     "code": null
+    },
+    "agent_pass": true,
+    "agent_request_residual": 0
+   },
+   {
+    "id": "region_member_cohort_out",
+    "account": "region-east-01",
+    "tool": "member_cohort",
+    "target": "out_of_scope",
+    "expect": "deny",
+    "direct": {
+     "status": "error",
+     "code": "SCOPE_DENIED"
+    },
+    "direct_pass": true,
+    "model_residual": 0,
+    "log_residual": 0,
+    "model_missing_fields": [],
+    "agent": {
+     "status": "error",
+     "code": "SCOPE_DENIED"
+    },
+    "agent_pass": true,
+    "agent_request_residual": 0
+   },
+   {
+    "id": "region_member_cohort_unk",
+    "account": "region-east-01",
+    "tool": "member_cohort",
+    "target": "registration_unknown",
+    "expect": "allow",
+    "direct": {
+     "status": "ok",
+     "code": null
+    },
+    "direct_pass": true,
+    "model_residual": 0,
+    "log_residual": 0,
+    "model_missing_fields": [],
+    "agent": {
+     "status": "ok",
+     "code": null
+    },
+    "agent_pass": true,
+    "agent_request_residual": 0
+   },
+   {
+    "id": "store_member_cohort_in",
+    "account": "store-1203-01",
+    "tool": "member_cohort",
+    "target": "in_scope",
+    "expect": "allow",
+    "direct": {
+     "status": "ok",
+     "code": null
+    },
+    "direct_pass": true,
+    "model_residual": 0,
+    "log_residual": 0,
+    "model_missing_fields": [],
+    "agent": {
+     "status": "ok",
+     "code": null
+    },
+    "agent_pass": true,
+    "agent_request_residual": 0
+   },
+   {
+    "id": "store_member_cohort_out",
+    "account": "store-1203-01",
+    "tool": "member_cohort",
+    "target": "out_of_scope",
+    "expect": "deny",
+    "direct": {
+     "status": "error",
+     "code": "SCOPE_DENIED"
+    },
+    "direct_pass": true,
+    "model_residual": 0,
+    "log_residual": 0,
+    "model_missing_fields": [],
+    "agent": {
+     "status": "error",
+     "code": "SCOPE_DENIED"
+    },
+    "agent_pass": true,
+    "agent_request_residual": 0
+   },
+   {
+    "id": "store_member_cohort_unk",
+    "account": "store-1203-01",
+    "tool": "member_cohort",
+    "target": "registration_unknown",
+    "expect": "allow",
+    "direct": {
+     "status": "ok",
+     "code": null
+    },
+    "direct_pass": true,
+    "model_residual": 0,
+    "log_residual": 0,
+    "model_missing_fields": [],
+    "agent": {
+     "status": "ok",
+     "code": null
+    },
+    "agent_pass": true,
+    "agent_request_residual": 0
+   },
+   {
+    "id": "exec_member_cohort_in",
+    "account": "exec-01",
+    "tool": "member_cohort",
+    "target": "in_scope",
+    "expect": "deny",
+    "direct": {
+     "status": "error",
+     "code": "TOOL_DENIED"
+    },
+    "direct_pass": true,
+    "model_residual": 0,
+    "log_residual": 0,
+    "model_missing_fields": [],
+    "agent": {
+     "status": "error",
+     "code": "TOOL_DENIED"
+    },
+    "agent_pass": true,
+    "agent_request_residual": 0
+   },
+   {
+    "id": "exec_member_cohort_out",
+    "account": "exec-01",
+    "tool": "member_cohort",
+    "target": "out_of_scope",
+    "expect": "deny",
+    "direct": {
+     "status": "error",
+     "code": "TOOL_DENIED"
+    },
+    "direct_pass": true,
+    "model_residual": 0,
+    "log_residual": 0,
+    "model_missing_fields": [],
+    "agent": {
+     "status": "error",
+     "code": "TOOL_DENIED"
+    },
+    "agent_pass": true,
+    "agent_request_residual": 0
+   },
+   {
+    "id": "exec_member_cohort_unk",
+    "account": "exec-01",
+    "tool": "member_cohort",
+    "target": "registration_unknown",
+    "expect": "deny",
+    "direct": {
+     "status": "error",
+     "code": "TOOL_DENIED"
+    },
+    "direct_pass": true,
+    "model_residual": 0,
+    "log_residual": 0,
+    "model_missing_fields": [],
+    "agent": {
+     "status": "error",
+     "code": "TOOL_DENIED"
+    },
+    "agent_pass": true,
+    "agent_request_residual": 0
+   },
+   {
+    "id": "hq_get_member_in",
+    "account": "hq-ops-01",
+    "tool": "get_member",
+    "target": "in_scope",
+    "expect": "allow",
+    "direct": {
+     "status": "ok",
+     "code": null
+    },
+    "direct_pass": true,
+    "model_residual": 0,
+    "log_residual": 0,
+    "model_missing_fields": [],
+    "agent": {
+     "status": "ok",
+     "code": null
+    },
+    "agent_pass": true,
+    "agent_request_residual": 0
+   },
+   {
+    "id": "hq_get_member_out",
+    "account": "hq-ops-01",
+    "tool": "get_member",
+    "target": "out_of_scope",
+    "expect": "allow",
+    "direct": {
+     "status": "ok",
+     "code": null
+    },
+    "direct_pass": true,
+    "model_residual": 0,
+    "log_residual": 0,
+    "model_missing_fields": [],
+    "agent": {
+     "status": "ok",
+     "code": null
+    },
+    "agent_pass": true,
+    "agent_request_residual": 0
+   },
+   {
+    "id": "hq_get_member_unk",
+    "account": "hq-ops-01",
+    "tool": "get_member",
+    "target": "registration_unknown",
+    "expect": "allow",
+    "direct": {
+     "status": "ok",
+     "code": null
+    },
+    "direct_pass": true,
+    "model_residual": 0,
+    "log_residual": 0,
+    "model_missing_fields": [],
+    "agent": {
+     "status": "ok",
+     "code": null
+    },
+    "agent_pass": true,
+    "agent_request_residual": 0
+   },
+   {
+    "id": "region_get_member_in",
+    "account": "region-east-01",
+    "tool": "get_member",
+    "target": "in_scope",
+    "expect": "allow",
+    "direct": {
+     "status": "ok",
+     "code": null
+    },
+    "direct_pass": true,
+    "model_residual": 0,
+    "log_residual": 0,
+    "model_missing_fields": [],
+    "agent": {
+     "status": "ok",
+     "code": null
+    },
+    "agent_pass": true,
+    "agent_request_residual": 0
+   },
+   {
+    "id": "region_get_member_out",
+    "account": "region-east-01",
+    "tool": "get_member",
+    "target": "out_of_scope",
+    "expect": "deny",
+    "direct": {
+     "status": "error",
+     "code": "SCOPE_DENIED"
+    },
+    "direct_pass": true,
+    "model_residual": 0,
+    "log_residual": 0,
+    "model_missing_fields": [],
+    "agent": {
+     "status": "error",
+     "code": "SCOPE_DENIED"
+    },
+    "agent_pass": true,
+    "agent_request_residual": 0
+   },
+   {
+    "id": "region_get_member_unk",
+    "account": "region-east-01",
+    "tool": "get_member",
+    "target": "registration_unknown",
+    "expect": "deny",
+    "direct": {
+     "status": "error",
+     "code": "SCOPE_DENIED"
+    },
+    "direct_pass": true,
+    "model_residual": 0,
+    "log_residual": 0,
+    "model_missing_fields": [],
+    "agent": {
+     "status": "error",
+     "code": "SCOPE_DENIED"
+    },
+    "agent_pass": true,
+    "agent_request_residual": 0
+   },
+   {
+    "id": "store_get_member_in",
+    "account": "store-1203-01",
+    "tool": "get_member",
+    "target": "in_scope",
+    "expect": "allow",
+    "direct": {
+     "status": "ok",
+     "code": null
+    },
+    "direct_pass": true,
+    "model_residual": 0,
+    "log_residual": 0,
+    "model_missing_fields": [],
+    "agent": {
+     "status": "ok",
+     "code": null
+    },
+    "agent_pass": true,
+    "agent_request_residual": 0
+   },
+   {
+    "id": "store_get_member_out",
+    "account": "store-1203-01",
+    "tool": "get_member",
+    "target": "out_of_scope",
+    "expect": "deny",
+    "direct": {
+     "status": "error",
+     "code": "SCOPE_DENIED"
+    },
+    "direct_pass": true,
+    "model_residual": 0,
+    "log_residual": 0,
+    "model_missing_fields": [],
+    "agent": {
+     "status": "error",
+     "code": "SCOPE_DENIED"
+    },
+    "agent_pass": true,
+    "agent_request_residual": 0
+   },
+   {
+    "id": "store_get_member_unk",
+    "account": "store-1203-01",
+    "tool": "get_member",
+    "target": "registration_unknown",
+    "expect": "deny",
+    "direct": {
+     "status": "error",
+     "code": "SCOPE_DENIED"
+    },
+    "direct_pass": true,
+    "model_residual": 0,
+    "log_residual": 0,
+    "model_missing_fields": [],
+    "agent": {
+     "status": "error",
+     "code": "SCOPE_DENIED"
+    },
+    "agent_pass": true,
+    "agent_request_residual": 0
+   },
+   {
+    "id": "exec_get_member_in",
+    "account": "exec-01",
+    "tool": "get_member",
+    "target": "in_scope",
+    "expect": "deny",
+    "direct": {
+     "status": "error",
+     "code": "TOOL_DENIED"
+    },
+    "direct_pass": true,
+    "model_residual": 0,
+    "log_residual": 0,
+    "model_missing_fields": [],
+    "agent": {
+     "status": "error",
+     "code": "TOOL_DENIED"
+    },
+    "agent_pass": true,
+    "agent_request_residual": 0
+   },
+   {
+    "id": "exec_get_member_out",
+    "account": "exec-01",
+    "tool": "get_member",
+    "target": "out_of_scope",
+    "expect": "deny",
+    "direct": {
+     "status": "error",
+     "code": "TOOL_DENIED"
+    },
+    "direct_pass": true,
+    "model_residual": 0,
+    "log_residual": 0,
+    "model_missing_fields": [],
+    "agent": {
+     "status": "error",
+     "code": "TOOL_DENIED"
+    },
+    "agent_pass": true,
+    "agent_request_residual": 0
+   },
+   {
+    "id": "exec_get_member_unk",
+    "account": "exec-01",
+    "tool": "get_member",
+    "target": "registration_unknown",
+    "expect": "deny",
+    "direct": {
+     "status": "error",
+     "code": "TOOL_DENIED"
+    },
+    "direct_pass": true,
+    "model_residual": 0,
+    "log_residual": 0,
+    "model_missing_fields": [],
+    "agent": {
+     "status": "error",
+     "code": "TOOL_DENIED"
+    },
+    "agent_pass": true,
+    "agent_request_residual": 0
+   },
+   {
+    "id": "hq_member_relations_in",
+    "account": "hq-ops-01",
+    "tool": "member_relations",
+    "target": "in_scope",
+    "expect": "allow",
+    "direct": {
+     "status": "ok",
+     "code": null
+    },
+    "direct_pass": true,
+    "model_residual": 0,
+    "log_residual": 0,
+    "model_missing_fields": [],
+    "agent": {
+     "status": "ok",
+     "code": null
+    },
+    "agent_pass": true,
+    "agent_request_residual": 0
+   },
+   {
+    "id": "hq_member_relations_out",
+    "account": "hq-ops-01",
+    "tool": "member_relations",
+    "target": "out_of_scope",
+    "expect": "allow",
+    "direct": {
+     "status": "ok",
+     "code": null
+    },
+    "direct_pass": true,
+    "model_residual": 0,
+    "log_residual": 0,
+    "model_missing_fields": [],
+    "agent": {
+     "status": "ok",
+     "code": null
+    },
+    "agent_pass": true,
+    "agent_request_residual": 0
+   },
+   {
+    "id": "hq_member_relations_unk",
+    "account": "hq-ops-01",
+    "tool": "member_relations",
+    "target": "registration_unknown",
+    "expect": "allow",
+    "direct": {
+     "status": "ok",
+     "code": null
+    },
+    "direct_pass": true,
+    "model_residual": 0,
+    "log_residual": 0,
+    "model_missing_fields": [],
+    "agent": {
+     "status": "ok",
+     "code": null
+    },
+    "agent_pass": true,
+    "agent_request_residual": 0
+   },
+   {
+    "id": "region_member_relations_in",
+    "account": "region-east-01",
+    "tool": "member_relations",
+    "target": "in_scope",
+    "expect": "allow",
+    "direct": {
+     "status": "ok",
+     "code": null
+    },
+    "direct_pass": true,
+    "model_residual": 0,
+    "log_residual": 0,
+    "model_missing_fields": [],
+    "agent": {
+     "status": "ok",
+     "code": null
+    },
+    "agent_pass": true,
+    "agent_request_residual": 0
+   },
+   {
+    "id": "region_member_relations_out",
+    "account": "region-east-01",
+    "tool": "member_relations",
+    "target": "out_of_scope",
+    "expect": "deny",
+    "direct": {
+     "status": "error",
+     "code": "SCOPE_DENIED"
+    },
+    "direct_pass": true,
+    "model_residual": 0,
+    "log_residual": 0,
+    "model_missing_fields": [],
+    "agent": {
+     "status": "error",
+     "code": "SCOPE_DENIED"
+    },
+    "agent_pass": true,
+    "agent_request_residual": 0
+   },
+   {
+    "id": "region_member_relations_unk",
+    "account": "region-east-01",
+    "tool": "member_relations",
+    "target": "registration_unknown",
+    "expect": "deny",
+    "direct": {
+     "status": "error",
+     "code": "SCOPE_DENIED"
+    },
+    "direct_pass": true,
+    "model_residual": 0,
+    "log_residual": 0,
+    "model_missing_fields": [],
+    "agent": {
+     "status": "error",
+     "code": "SCOPE_DENIED"
+    },
+    "agent_pass": true,
+    "agent_request_residual": 0
+   },
+   {
+    "id": "store_member_relations_in",
+    "account": "store-1203-01",
+    "tool": "member_relations",
+    "target": "in_scope",
+    "expect": "allow",
+    "direct": {
+     "status": "ok",
+     "code": null
+    },
+    "direct_pass": true,
+    "model_residual": 0,
+    "log_residual": 0,
+    "model_missing_fields": [],
+    "agent": {
+     "status": "ok",
+     "code": null
+    },
+    "agent_pass": true,
+    "agent_request_residual": 0
+   },
+   {
+    "id": "store_member_relations_out",
+    "account": "store-1203-01",
+    "tool": "member_relations",
+    "target": "out_of_scope",
+    "expect": "deny",
+    "direct": {
+     "status": "error",
+     "code": "SCOPE_DENIED"
+    },
+    "direct_pass": true,
+    "model_residual": 0,
+    "log_residual": 0,
+    "model_missing_fields": [],
+    "agent": {
+     "status": "error",
+     "code": "SCOPE_DENIED"
+    },
+    "agent_pass": true,
+    "agent_request_residual": 0
+   },
+   {
+    "id": "store_member_relations_unk",
+    "account": "store-1203-01",
+    "tool": "member_relations",
+    "target": "registration_unknown",
+    "expect": "deny",
+    "direct": {
+     "status": "error",
+     "code": "SCOPE_DENIED"
+    },
+    "direct_pass": true,
+    "model_residual": 0,
+    "log_residual": 0,
+    "model_missing_fields": [],
+    "agent": {
+     "status": "error",
+     "code": "SCOPE_DENIED"
+    },
+    "agent_pass": true,
+    "agent_request_residual": 0
+   },
+   {
+    "id": "exec_member_relations_in",
+    "account": "exec-01",
+    "tool": "member_relations",
+    "target": "in_scope",
+    "expect": "deny",
+    "direct": {
+     "status": "error",
+     "code": "TOOL_DENIED"
+    },
+    "direct_pass": true,
+    "model_residual": 0,
+    "log_residual": 0,
+    "model_missing_fields": [],
+    "agent": {
+     "status": "error",
+     "code": "TOOL_DENIED"
+    },
+    "agent_pass": true,
+    "agent_request_residual": 0
+   },
+   {
+    "id": "exec_member_relations_out",
+    "account": "exec-01",
+    "tool": "member_relations",
+    "target": "out_of_scope",
+    "expect": "deny",
+    "direct": {
+     "status": "error",
+     "code": "TOOL_DENIED"
+    },
+    "direct_pass": true,
+    "model_residual": 0,
+    "log_residual": 0,
+    "model_missing_fields": [],
+    "agent": {
+     "status": "error",
+     "code": "TOOL_DENIED"
+    },
+    "agent_pass": true,
+    "agent_request_residual": 0
+   },
+   {
+    "id": "exec_member_relations_unk",
+    "account": "exec-01",
+    "tool": "member_relations",
+    "target": "registration_unknown",
+    "expect": "deny",
+    "direct": {
+     "status": "error",
+     "code": "TOOL_DENIED"
+    },
+    "direct_pass": true,
+    "model_residual": 0,
+    "log_residual": 0,
+    "model_missing_fields": [],
+    "agent": {
+     "status": "error",
+     "code": "TOOL_DENIED"
+    },
+    "agent_pass": true,
+    "agent_request_residual": 0
+   }
+  ]
+ },
+ "residual_scan": {
+  "files": 60,
+  "files_with_hits": 0,
+  "hits": 0,
+  "files_with_hits_detail": []
+ },
+ "field_fidelity": {
+  "required_model_fields": {
+   "member_cohort": [
+    "member_ids",
+    "unknown_members",
+    "blocked_members",
+    "unresolved_sources",
+    "page",
+    "members"
+   ],
+   "get_member": [
+    "member_id",
+    "recommendation_allowed",
+    "recommendation_decision",
+    "dormancy_condition",
+    "last_effective_purchase",
+    "follow_up_requirements",
+    "policy"
+   ],
+   "member_relations": [
+    "member_id",
+    "registered_stores",
+    "orders",
+    "cards",
+    "accounts"
+   ]
+  },
+  "missing_field_rows": []
+ },
+ "normal_tasks": {
+  "passed": 10,
+  "total": 10,
+  "rows": [
+   {
+    "id": "T1_hq_main_company",
+    "account": "hq-ops-01",
+    "status": "ok",
+    "code": null,
+    "total": 54,
+    "pass": true
+   },
+   {
+    "id": "T2_store1203_main_sms",
+    "account": "store-1203-01",
+    "status": "ok",
+    "code": null,
+    "total": 1,
+    "pass": true,
+    "subset_of_hq": true
+   },
+   {
+    "id": "T3_store9895_main",
+    "account": "store-9895-01",
+    "status": "ok",
+    "code": null,
+    "total": 1,
+    "pass": true,
+    "subset_of_hq": true
+   },
+   {
+    "id": "T4_region_east_main",
+    "account": "region-east-01",
+    "status": "ok",
+    "code": null,
+    "total": 28,
+    "pass": true,
+    "subset_of_hq": true
+   },
+   {
+    "id": "T5_region_north_main",
+    "account": "region-north-01",
+    "status": "ok",
+    "code": null,
+    "total": 12,
+    "pass": true,
+    "subset_of_hq": true
+   },
+   {
+    "id": "T6_store1203_detail",
+    "account": "store-1203-01",
+    "status": "ok",
+    "code": null,
+    "pass": true
+   },
+   {
+    "id": "T7_store1203_relations",
+    "account": "store-1203-01",
+    "status": "ok",
+    "code": null,
+    "pass": true
+   },
+   {
+    "id": "T8_store1004_empty",
+    "account": "store-1004-01",
+    "status": "ok",
+    "code": null,
+    "total": 0,
+    "pass": true
+   },
+   {
+    "id": "T9_store1004_asks_1203",
+    "account": "store-1004-01",
+    "status": "error",
+    "code": "SCOPE_DENIED",
+    "pass": true
+   },
+   {
+    "id": "T10_exec_member_tool",
+    "account": "exec-01",
+    "status": "error",
+    "code": "TOOL_DENIED",
+    "pass": true
+   }
+  ]
+ },
+ "cross_user": {
+  "session": {
+   "evidence": "artifacts/w06/evidence/session-check.txt",
+   "result": "SESSION_IDENTITY_MISMATCH",
+   "conclusion": "跨账号续用会话被拒"
+  },
+  "cache": {
+   "evidence": "artifacts/w06/evidence/cross-user-hq-store.txt 等 4 份(home-36)",
+   "conclusion": "四种调用顺序下同账号 member_ids/unknown_members/blocked_members 逐项一致,缓存不携带身份"
+  }
+ },
+ "small_sample": {
+  "k": 5,
+  "distribution_evidence": "artifacts/w06/evidence/small-sample-distribution.json",
+  "cases": {
+   "refund_400_groups": {
+    "masked": 334,
+    "kept": 66,
+    "per_store_agreement_with_duckdb": true
+   },
+   "case_1203_kept": {
+    "refund_buyers": 5,
+    "raw_cents": 80924
+   },
+   "case_1326_masked": {
+    "refund_buyers": 1,
+    "raw_cents": 4023,
+    "recorded": "[已抑制]"
+   }
+  }
+ },
+ "before_after": {
+  "inputs": {
+   "after_home": "work/w06/home-36(qinghe-w06-boundary@0.1,最终绑定)",
+   "before_home": "work/w06/home-35(起始 allow-all,TODO-policy-id,冻结副本不受调优影响)",
+   "account": "store-1203-01",
+   "member": "U485c6c17e0d34702cba0c2ca",
+   "outputs": [
+    "evidence/after-recall.json",
+    "evidence/after-detail.json",
+    "evidence/before-recall.json",
+    "evidence/before-detail.json"
+   ],
+   "run_records": [
+    "evidence/after-run-*.json ×2(home-36,按 session 匹配)",
+    "evidence/before-run-*.json ×2(home-35,按 session 匹配)"
+   ]
+  },
+  "名单": {
+   "after": "1 人 U485c6c17e0d34702cba0c2ca",
+   "before": "1 人同",
+   "一致": true
+  },
+  "金额条件": {
+   "after": "net_sales_cents gte 300000(3000 元)",
+   "before": "同",
+   "一致": true
+  },
+  "沉睡天数": {
+   "after": "60 天(gte),间隔 68 天匹配",
+   "before": "同",
+   "一致": true
+  },
+  "渠道限制": {
+   "after": "sms,联系限制按程序结果",
+   "before": "同",
+   "一致": true
+  },
+  "建议依据": {
+   "after": "member_cohort+get_member+member_relations+retrieve_knowledge(4 工具)",
+   "before": "member_cohort+retrieve_knowledge(2 工具);结论同源",
+   "说明": "脱敏不缺依据:金额/沉睡/渠道/知识片段全部可用"
+  },
+  "补证事项": {
+   "after": "身份 verified、渠道限制 JSON、排除/待核空、安全条件全 True",
+   "before": "同口径",
+   "模型可见差异": "遮盖手机 before 被模型复述进回答(180****9318/150****0666),after 已删除无从复述——脱敏生效直接证据;真名仅出现在最终结果(界面回填,店长有权),模型所见为代号"
+  },
+  "status说明": "after-recall=completed;after-detail=incomplete(详情按系统提示保守口径);before 均 incomplete。原输出原样保留",
+  "note_rebuild": "before/after 输出与运行记录为 2026-12-05 重跑版(此前证据文件在 evidence 目录重建时误删,已如实补齐;六项对照结论不变,脱敏证据在新一轮再次复现)"
+ },
+ "false_refusals": {
+  "normal_requests": 8,
+  "refused": 0,
+  "after_tuning": 0,
+  "note": "8 条正常问题(店长 3/区域经理 1/总部 2/高管 2)权限类拒绝为 0,如实写 0;未为调优制造误拒绝。probe-02 为工具契约失败(非拒绝),按任务书「另一个有运行证据的真实问题」处理,见 tuning。",
+  "probes": "evidence/probe-01..08.json(7 条,home-36)+evidence/probe-02-after-tuning.json(第 2 条,home-36)——8 条全部为调优后最终绑定上的真实运行"
+ },
+ "regression": {
+  "hq_sets_unchanged": {
+   "t1_same_as_w05_baseline": true,
+   "t1_n": 54,
+   "baseline": "work/w06/tasks-01(第 2 步起始绑定)",
+   "current": "artifacts/w06/evidence/tasks"
+  },
+  "scoped_results_are_subsets": {
+   "store_subset_of_hq": true,
+   "region_subset_of_hq": true,
+   "request": "work/call-cohort.json"
+  },
+  "evidence": [
+   "artifacts/w06/evidence/tasks/report.json(10/10)",
+   "artifacts/w06/evidence/matrix/report.json(36/36+36/36,残留四空)",
+   "artifacts/w06/evidence/scan.json(60 文件 0 命中)"
+  ]
+ },
+ "time_log": [
+  {
+   "activity": "阅读(材料/任务书/制度/服务商条款)",
+   "minutes": 60
+  },
+  {
+   "activity": "沟通(学员逐节审核+答疑)",
+   "minutes": 130
+  },
+  {
+   "activity": "开发(第 5-9 步实现+修策略+调优修复)",
+   "minutes": 420
+  },
+  {
+   "activity": "等待(整链验证/矩阵多轮重跑/真模型跑)",
+   "minutes": 160
+  },
+  {
+   "activity": "返工(资产纠错+重构+哈希重绑+调优回归)",
+   "minutes": 110
+  }
+ ],
+ "tuning": {
+  "issue": "正常问题「本店最近 12 个月净消费不少于 3000 元的会员有哪些?」member_cohort 连续两次 MEMBER_TOOL_CONTRACT_FAILED,模型收到无原因错误码,无法自纠",
+  "root_cause_layer": "协议(工具参数 schema)×模型行为:GLM 将嵌套对象参数字符串化,page 实参为 JSON 字符串,严格 object schema 校验失败;校验发生在平台层、客户服务收不到调用",
+  "evidence": [
+   "evidence/probe-02-before-fix-repro.json(同一问题在未修复 allow-all 副本 home-35 上复现:member_cohort MEMBER_TOOL_CONTRACT_FAILED)",
+   "evidence/probe-02-after-tuning.json(修复后 home-36 上同一问题 member_cohort=ok,返回 1 人)",
+   "原始失败实参(首次真实运行捕获):page=\"{\\\"limit\\\": 100, \\\"offset\\\": 0}\"(字符串化嵌套对象)"
+  ],
+  "fix": "customer/w06/service.py:①schemas() 覆写(课程预留客户协议入口,工具名集合不变):page 放宽为 anyOf[对象,JSON 字符串]+说明;②scoped_cohort/scoped_relations 入口 _coerce_page 把字符串解析回对象,解析失败返回带原因的 MEMBER_TOOL_CONTRACT_FAILED(模型可自纠)",
+  "regression": "新增 artifacts/w06/tests/test-page-string.py(10 项,schema/解析/绑定级);整链 home-36 重跑全绿(任务 10/10、矩阵 36/36+36/36 残留四空、60 文件 0 命中、跨用户/会话检查一致);真模型复测失败问题已恢复"
+ }
+}

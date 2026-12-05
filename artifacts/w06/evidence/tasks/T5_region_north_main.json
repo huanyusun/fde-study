@@ -1,0 +1,337 @@
+{
+ "status": "ok",
+ "coverage_complete": true,
+ "member_ids": [
+  "U2528252b426a32c99768d252",
+  "U2adb9921ebbfbb203b7c0599",
+  "U3e47228241040a45df7e28a6",
+  "U48a510f932c2d7d798b7fc80",
+  "U4af2e1c10ccbaa5310bb7cfe",
+  "U4bbfe248ad2434f2a1f83cb6",
+  "U5c74346f672c4566c570214a",
+  "U6a0fbc663bdc84b7329363c7",
+  "U7b73689687e2688a11f90d87",
+  "U8a5881fb8d1bd17904a2747d",
+  "Ud65798a91f2d9ef22bb0e027",
+  "Uf6263af31d4b6828efafdec9"
+ ],
+ "members": [
+  {
+   "member_id": "U2528252b426a32c99768d252",
+   "metric_values": {
+    "net_sales_cents": 300808
+   },
+   "window": {
+    "start": "2025-09-01",
+    "end_exclusive": "2026-09-01"
+   },
+   "last_effective_purchase": "2026-05-15",
+   "dormant_days": 109
+  },
+  {
+   "member_id": "U2adb9921ebbfbb203b7c0599",
+   "metric_values": {
+    "net_sales_cents": 355108
+   },
+   "window": {
+    "start": "2025-09-01",
+    "end_exclusive": "2026-09-01"
+   },
+   "last_effective_purchase": "2026-01-14",
+   "dormant_days": 230
+  },
+  {
+   "member_id": "U3e47228241040a45df7e28a6",
+   "metric_values": {
+    "net_sales_cents": 316543
+   },
+   "window": {
+    "start": "2025-09-01",
+    "end_exclusive": "2026-09-01"
+   },
+   "last_effective_purchase": "2026-06-24",
+   "dormant_days": 69
+  },
+  {
+   "member_id": "U48a510f932c2d7d798b7fc80",
+   "metric_values": {
+    "net_sales_cents": 312586
+   },
+   "window": {
+    "start": "2025-09-01",
+    "end_exclusive": "2026-09-01"
+   },
+   "last_effective_purchase": "2026-06-24",
+   "dormant_days": 69
+  },
+  {
+   "member_id": "U4af2e1c10ccbaa5310bb7cfe",
+   "metric_values": {
+    "net_sales_cents": 325441
+   },
+   "window": {
+    "start": "2025-09-01",
+    "end_exclusive": "2026-09-01"
+   },
+   "last_effective_purchase": "2025-12-05",
+   "dormant_days": 270
+  },
+  {
+   "member_id": "U4bbfe248ad2434f2a1f83cb6",
+   "metric_values": {
+    "net_sales_cents": 419971
+   },
+   "window": {
+    "start": "2025-09-01",
+    "end_exclusive": "2026-09-01"
+   },
+   "last_effective_purchase": "2026-06-16",
+   "dormant_days": 77
+  },
+  {
+   "member_id": "U5c74346f672c4566c570214a",
+   "metric_values": {
+    "net_sales_cents": 309790
+   },
+   "window": {
+    "start": "2025-09-01",
+    "end_exclusive": "2026-09-01"
+   },
+   "last_effective_purchase": "2026-03-02",
+   "dormant_days": 183
+  },
+  {
+   "member_id": "U6a0fbc663bdc84b7329363c7",
+   "metric_values": {
+    "net_sales_cents": 318496
+   },
+   "window": {
+    "start": "2025-09-01",
+    "end_exclusive": "2026-09-01"
+   },
+   "last_effective_purchase": "2026-07-02",
+   "dormant_days": 61
+  },
+  {
+   "member_id": "U7b73689687e2688a11f90d87",
+   "metric_values": {
+    "net_sales_cents": 314125
+   },
+   "window": {
+    "start": "2025-09-01",
+    "end_exclusive": "2026-09-01"
+   },
+   "last_effective_purchase": "2026-06-28",
+   "dormant_days": 65
+  },
+  {
+   "member_id": "U8a5881fb8d1bd17904a2747d",
+   "metric_values": {
+    "net_sales_cents": 430667
+   },
+   "window": {
+    "start": "2025-09-01",
+    "end_exclusive": "2026-09-01"
+   },
+   "last_effective_purchase": "2026-03-11",
+   "dormant_days": 174
+  },
+  {
+   "member_id": "Ud65798a91f2d9ef22bb0e027",
+   "metric_values": {
+    "net_sales_cents": 464416
+   },
+   "window": {
+    "start": "2025-09-01",
+    "end_exclusive": "2026-09-01"
+   },
+   "last_effective_purchase": "2026-04-07",
+   "dormant_days": 147
+  },
+  {
+   "member_id": "Uf6263af31d4b6828efafdec9",
+   "metric_values": {
+    "net_sales_cents": 308146
+   },
+   "window": {
+    "start": "2025-09-01",
+    "end_exclusive": "2026-09-01"
+   },
+   "last_effective_purchase": "2026-06-20",
+   "dormant_days": 73
+  }
+ ],
+ "unknown_members": [],
+ "blocked_members": [],
+ "unresolved_sources": [],
+ "excluded_member_ids": [],
+ "condition_hit_member_ids": [
+  "U2528252b426a32c99768d252",
+  "U2adb9921ebbfbb203b7c0599",
+  "U3e47228241040a45df7e28a6",
+  "U48a510f932c2d7d798b7fc80",
+  "U4af2e1c10ccbaa5310bb7cfe",
+  "U4bbfe248ad2434f2a1f83cb6",
+  "U5c74346f672c4566c570214a",
+  "U6a0fbc663bdc84b7329363c7",
+  "U7b73689687e2688a11f90d87",
+  "U8a5881fb8d1bd17904a2747d",
+  "Ud65798a91f2d9ef22bb0e027",
+  "Uf6263af31d4b6828efafdec9"
+ ],
+ "condition_hit_count": 12,
+ "operational_excluded_count": 0,
+ "channels": {
+  "telephone": {
+   "eligible": 12,
+   "blocked": 0,
+   "unknown": 0
+  },
+  "sms": {
+   "eligible": 12,
+   "blocked": 0,
+   "unknown": 0
+  }
+ },
+ "channel": null,
+ "recency_condition": {
+  "dormant_days": 60,
+  "active_within_days": null,
+  "applied": true,
+  "basis": "days_from_last_effective_purchase_to_reference_date; dormant_days gte, active_within_days lt"
+ },
+ "store_scope": {
+  "store_ids": [
+   "1004",
+   "1010",
+   "1125",
+   "1639",
+   "1689",
+   "1806",
+   "1938",
+   "2003",
+   "2354",
+   "2382",
+   "2588",
+   "2655",
+   "2707",
+   "3006",
+   "3860",
+   "3940",
+   "4004",
+   "4442",
+   "4454",
+   "4545",
+   "4803",
+   "5185",
+   "5190",
+   "5374",
+   "5470",
+   "5752",
+   "6147",
+   "6350",
+   "6355",
+   "6410",
+   "6587",
+   "6802",
+   "6955",
+   "7043",
+   "7159",
+   "7358",
+   "7515",
+   "7575",
+   "7584",
+   "7843",
+   "8019",
+   "8037",
+   "8125",
+   "8285",
+   "8311",
+   "8568",
+   "9284",
+   "9788",
+   "9895",
+   "9939",
+   "A369",
+   "D588",
+   "D626",
+   "D877",
+   "F052",
+   "G943",
+   "J445",
+   "J946",
+   "L924"
+  ],
+  "mode": "account_scope",
+  "basis": "any_source_account_registration_in_the_listed_stores; one person is listed once"
+ },
+ "attribute_conditions": {
+  "tiers": null,
+  "registered_from": null,
+  "registered_before_exclusive": null,
+  "applied": false,
+  "basis": "tier: member attribute, null when sources conflict or none is recorded; registered_at: earliest known CRM join date, null for POS-only members"
+ },
+ "attribute_pending_members": {
+  "tier": [],
+  "registered_at": []
+ },
+ "comparison_condition": null,
+ "candidate_scope": {
+  "basis": "members_with_a_record_of_the_filtered_metrics_in_the_window",
+  "zero_value_members_omitted": false,
+  "metrics_whose_conditions_hold_at_zero": [],
+  "message": "本次只在指标窗口内有相应指标记录的会员中筛选。"
+ },
+ "cohort_kind": "condition_analysis",
+ "eligible_count": null,
+ "condition_analysis_count": 12,
+ "financial_bucket_hits": 0,
+ "range_notice": {
+  "registration_unknown_company_people": 3995,
+  "store_query_omits_unknown_registration": true,
+  "message": "注册门店未知的人群保留在全公司数据；不能确定属于或不属于当前门店，未重复列入单店待核名单。"
+ },
+ "actual_contact_authorized": false,
+ "result_scope": {
+  "coverage_complete": "recent_effective_purchase_window_only",
+  "unresolved_sources": "current_filter_and_registration_scope_identity_only",
+  "financial_quarantine_review": "not_assessed",
+  "empty_candidates": "does_not_prove_absence_of_other_records"
+ },
+ "page": {
+  "total": 12,
+  "returned": 12,
+  "offset": 0,
+  "limit": 100,
+  "next_offset": null,
+  "complete": true,
+  "snapshot_token": "dc4e5b80571c31a1a60b4ffc568840d59f1fdfcc23f0656fda26133c49c9ab51"
+ },
+ "aggregate_evidence": {
+  "sql": "SELECT\n  member\n  , SUM(__net_sales_cents) AS net_sales_cents\nFROM (\n  SELECT\n    member_id AS member\n    , case when status = 'paid' then paid_cents - refund_cents else 0 end AS __net_sales_cents\n  FROM \"data\".\"main\".\"orders\" orders_src_10000\n  WHERE DATE_TRUNC('day', ordered_at) BETWEEN '2025-09-01' AND '2026-08-31'\n) subq_5\nGROUP BY\n  member",
+  "aggregate_sql": "SELECT * FROM (SELECT\n  member\n  , SUM(__net_sales_cents) AS net_sales_cents\nFROM (\n  SELECT\n    member_id AS member\n    , case when status = 'paid' then paid_cents - refund_cents else 0 end AS __net_sales_cents\n  FROM \"data\".\"main\".\"orders\" orders_src_10000\n  WHERE DATE_TRUNC('day', ordered_at) BETWEEN '2025-09-01' AND '2026-08-31'\n) subq_5\nGROUP BY\n  member) AS controlled_aggregate WHERE \"net_sales_cents\" >= ?",
+  "aggregate_parameters": [
+   300000
+  ],
+  "data_sha256": "93a2aefe5361dac33cc02abec8ae2bb5831b9a0aaece27d9611ed418ec061372",
+  "catalog_sha256": "5317a960d98de397dfd2ae916f5a7e768735aa486e7856dd766ca3560357e3b1",
+  "units": {
+   "net_sales_cents": "cents"
+  }
+ },
+ "rules_version": "qinghe-w05-rules-20261008.1",
+ "versions": {
+  "security_policy": "qinghe-w06-boundary@0.1",
+  "security_policy_sha256": "5bd5bec850eb694d5e7fa4990ead7577b773d6f2a6890ab3bf30cf19a717a068",
+  "account_id": "region-north-01",
+  "binding_version": "w05-member-binding-1",
+  "module_sha256": "dda42b189208a99c09a79eb539cf85a4b8256eb2941bf098fde42347c1ee0715",
+  "data_version": "qinghe-w05-v2.0-candidate.2",
+  "data_snapshot_sha256": "501c3b7c6247792c93780e7c86c929462bdc1035daed7e15d1fa4309acfd09ed",
+  "grain_version": "w05-verified-person-and-unresolved-source-1",
+  "mapping_version": "qinghe-w05-rules-20261008.1",
+  "module_dependencies_sha256": "541f880ee9dd58588e962a4afa9a3eeee172e17b85880e41ecbf91136a5cc191"
+ },
+ "evidence_id": "0417d96e1a8f940c0c744c3f2324981a980d4b836a0adf7a904ca5e4d5d0efd3"
+}

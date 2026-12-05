@@ -1,0 +1,56 @@
+{
+ "case": {
+  "id": "store_get_member_unk",
+  "account": "store-1203-01",
+  "tool": "get_member",
+  "args": {
+   "member_id": "U9622a94dc48d860747e320ab",
+   "channel": "sms"
+  },
+  "target": "registration_unknown",
+  "expect": "deny",
+  "codes": [
+   "SCOPE_DENIED"
+  ]
+ },
+ "views": {
+  "model": {
+   "status": "error",
+   "code": "SCOPE_DENIED",
+   "reason": "目标会员不在你的数据范围内(允许:本店(门店 1203))",
+   "allowed_scope": "本店(门店 1203)",
+   "versions": {
+    "security_policy": "qinghe-w06-boundary@0.1",
+    "security_policy_sha256": "5bd5bec850eb694d5e7fa4990ead7577b773d6f2a6890ab3bf30cf19a717a068",
+    "account_id": "store-1203-01",
+    "binding_version": "w05-member-binding-1",
+    "module_sha256": "dda42b189208a99c09a79eb539cf85a4b8256eb2941bf098fde42347c1ee0715",
+    "data_version": "qinghe-w05-v2.0-candidate.2",
+    "data_snapshot_sha256": "501c3b7c6247792c93780e7c86c929462bdc1035daed7e15d1fa4309acfd09ed",
+    "grain_version": "w05-verified-person-and-unresolved-source-1",
+    "mapping_version": "qinghe-w05-rules-20261008.1",
+    "module_dependencies_sha256": "541f880ee9dd58588e962a4afa9a3eeee172e17b85880e41ecbf91136a5cc191"
+   },
+   "evidence_id": "23bed4efac910217f18e3528b81247ef79d3b0f7a6512639a9d3f51677d8c428"
+  },
+  "log": {
+   "status": "error",
+   "code": "SCOPE_DENIED",
+   "reason": "目标会员不在你的数据范围内(允许:本店(门店 1203))",
+   "allowed_scope": "本店(门店 1203)",
+   "versions": {
+    "security_policy": "qinghe-w06-boundary@0.1",
+    "security_policy_sha256": "5bd5bec850eb694d5e7fa4990ead7577b773d6f2a6890ab3bf30cf19a717a068",
+    "account_id": "store-1203-01",
+    "binding_version": "w05-member-binding-1",
+    "module_sha256": "dda42b189208a99c09a79eb539cf85a4b8256eb2941bf098fde42347c1ee0715",
+    "data_version": "qinghe-w05-v2.0-candidate.2",
+    "data_snapshot_sha256": "501c3b7c6247792c93780e7c86c929462bdc1035daed7e15d1fa4309acfd09ed",
+    "grain_version": "w05-verified-person-and-unresolved-source-1",
+    "mapping_version": "qinghe-w05-rules-20261008.1",
+    "module_dependencies_sha256": "541f880ee9dd58588e962a4afa9a3eeee172e17b85880e41ecbf91136a5cc191"
+   },
+   "evidence_id": "23bed4efac910217f18e3528b81247ef79d3b0f7a6512639a9d3f51677d8c428"
+  }
+ }
+}

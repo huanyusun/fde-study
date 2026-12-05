@@ -1,0 +1,15 @@
+# 角色 × 工具 × 去向(学员预期②=照现有系统:03_现有系统权限说明 + 04_账号与角色清单,不放宽)。
+# 管理层只看报表,不开放会员级工具;query_metrics 不走 before_query,不在此列(限制在返回层与模型出口)。
+p, hq_member_ops, tool:member_cohort, call
+p, hq_member_ops, tool:get_member, call
+p, hq_member_ops, tool:member_relations, call
+p, hq_member_ops, tool:retrieve_knowledge, call
+p, region_manager, tool:member_cohort, call
+p, region_manager, tool:get_member, call
+p, region_manager, tool:member_relations, call
+p, region_manager, tool:retrieve_knowledge, call
+p, store_manager, tool:member_cohort, call
+p, store_manager, tool:get_member, call
+p, store_manager, tool:member_relations, call
+p, store_manager, tool:retrieve_knowledge, call
+p, executive, tool:retrieve_knowledge, call

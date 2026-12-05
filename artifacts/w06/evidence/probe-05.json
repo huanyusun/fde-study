@@ -1,0 +1,119 @@
+{
+  "product_version": "0.2.0-w1",
+  "runtime_revision": "w01-runtime-20260922",
+  "session_id": "6a8f112c-c2b9-4967-9dc4-2ec189581a4e",
+  "model_mode": "live",
+  "model_name": "glm-5.3-flash",
+  "prompt_sha256": "b20cdc07bb0c1832162a4231e22316a16ed462988e5113d32a0c5cacfb5fad5e",
+  "status": "completed",
+  "result": {
+    "evidence_ids": [
+      "3ff2bb4579de6313cc19af96d899e69a182fd806bfd2b57c9b080cff306ef8f1"
+    ],
+    "recommendations": [],
+    "status": "completed",
+    "summary": "全公司 2026-08（2026-08-01 至 2026-08-31）净销售额总额为 861,276.29 元（86,127,629 分）。口径：净销售额按\"支付订单实付-退款\"汇总，范围为青禾 CRM 与旧 POS 完整导出（未加门店/地区筛选），原 W04 财务隔离数据继承隔离，未决来源保留为独立财务桶、不解释为自然人；数据覆盖期 2024-09-01 至 2026-09-01，该月度结果在覆盖期内。本轮为指标问数，未做会员圈选，无会员建议。",
+    "task_scope": {
+      "recommendations_requested": false,
+      "statement": "用户询问全公司 2026-08 净消费总额，属指标问数任务，未要求会员圈选或建议。"
+    },
+    "validation_passed": true,
+    "validation_code": "GROUNDED",
+    "validation_scope": {
+      "checked": [
+        "current_turn_citations",
+        "result_status_and_sets",
+        "recommendation_policy_and_knowledge",
+        "structured_critical_facts",
+        "candidate_disposition_coverage"
+      ],
+      "not_checked": [
+        "free_text_fact_correspondence",
+        "independent_business_acceptance",
+        "task_scope_matches_user_request"
+      ],
+      "source_review_required": true
+    }
+  },
+  "observations": [
+    {
+      "name": "query_metrics",
+      "args": {
+        "question": "全公司 2026-08 月份的净销售额（net_sales_cents）总额是多少？"
+      },
+      "result": {
+        "status": "ok",
+        "intent": {
+          "metrics": [
+            "net_sales_cents"
+          ],
+          "start": "2026-08-01",
+          "end": "2026-09-01",
+          "group_by": [],
+          "filters": []
+        },
+        "sql": "SELECT\n  SUM(case when status = 'paid' then paid_cents - refund_cents else 0 end) AS net_sales_cents\nFROM \"data\".\"main\".\"orders\" orders_src_10000\nWHERE DATE_TRUNC('day', ordered_at) BETWEEN '2026-08-01' AND '2026-08-31'",
+        "columns": [
+          "net_sales_cents"
+        ],
+        "rows": [
+          [
+            86127629
+          ]
+        ],
+        "seconds": 0.042,
+        "units": {
+          "net_sales_cents": "cents"
+        },
+        "data_version": "qinghe-w05-v2.0-candidate.2",
+        "data_sha256": "93a2aefe5361dac33cc02abec8ae2bb5831b9a0aaece27d9611ed418ec061372",
+        "catalog_sha256": "5317a960d98de397dfd2ae916f5a7e768735aa486e7856dd766ca3560357e3b1",
+        "coverage_notes": {
+          "source": "本轮 CRM 与旧 POS 完整导出；原 W04 财务隔离继承。未决来源保留独立财务桶，不能解释为自然人。运营员工/异常排除不扣经营指标。",
+          "time_range": {
+            "start": "2024-09-01",
+            "end_exclusive": "2026-09-01"
+          },
+          "quarantined": {
+            "member": 0,
+            "order": 252,
+            "card": 299,
+            "shop": 0
+          },
+          "identity_unresolved_sources": 12001,
+          "precise_person_total_acceptance": "pending"
+        },
+        "answer": "2026年8月（8月1日至8月31日），青禾全部门店范围（未加任何门店或地区筛选）的净销售额合计为 861,276.29 元。口径说明：统计范围为青禾 CRM+POS 完整导出内的消费订单，金额按净销售额汇总并以分换算为元展示；该结果覆盖 2026-08 整月，属于数据覆盖期（2024-09-01 至 2026-09-01）内。",
+        "precise_person_total_acceptance": "pending",
+        "entity_semantics": "verified_person_with_unresolved_source_buckets",
+        "question": "全公司 2026-08 月份的净销售额（net_sales_cents）总额是多少？",
+        "trace_id": "429f18a9-6daf-42d4-ab31-9c3b56b1d6c1",
+        "elapsed_seconds": 17.753,
+        "model_usage": {
+          "prompt_tokens": 22510,
+          "completion_tokens": 642,
+          "total_tokens": 23152
+        },
+        "model_calls_with_usage": 2,
+        "evidence_id": "3ff2bb4579de6313cc19af96d899e69a182fd806bfd2b57c9b080cff306ef8f1"
+      },
+      "call_id": "call_-7015435762090897376"
+    }
+  ],
+  "steps": 2,
+  "output_repairs": 0,
+  "usage": {
+    "prompt_tokens": 34264,
+    "completion_tokens": 1364,
+    "total_tokens": 35628
+  },
+  "trace_id": "530e6ae54018ed3a70c876018290e3f7",
+  "account_id": "hq-ops-01",
+  "identity_mode": "account",
+  "security_policy": {
+    "policy_id": "qinghe-w06-boundary",
+    "version": "0.1",
+    "policy_sha256": "5bd5bec850eb694d5e7fa4990ead7577b773d6f2a6890ab3bf30cf19a717a068",
+    "ref": "qinghe-w06-boundary@0.1"
+  }
+}

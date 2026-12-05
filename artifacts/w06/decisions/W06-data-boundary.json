@@ -1,0 +1,174 @@
+{
+ "decision_id": "W06-data-boundary",
+ "version": "0.1",
+ "policy_ref": "qinghe-w06-boundary@0.1",
+ "policy_sha256": "0e73449cd8ac85376ba3bb6ecce82a52553fe684a50280e6101f640dc9449b5d",
+ "status": "partially_confirmed",
+ "decisions": [
+  {
+   "id": "D1",
+   "topic": "字段类别与三种去向的处理",
+   "decision": "内部标识三去向保留;个人身份信息模型/日志删除、界面按角色回填(姓名换稳定代号);自由文本识别已知姓名+号码后替换,tag 拆段;消费明细与汇总指标保留,汇总按门店维度做小样本抑制。类别定义见 customer/w06/fields.linkml.yaml(68 键,含 POS 来源的真名键 name、限制证据原文 quote/确认摘要 summary、卡记录 raw 与 semantics 键——金额日期经泛型 value 承载)。",
+   "status": "pending_review",
+   "pending_on": "老周审核方案第三节与 security_policy.yaml 的 field_treatment",
+   "reason": "学员四项设计预期①(notes/w06/设计预期.md);依据客户材料 05_字段权限原则(不宽于现有系统、组合识别、标签从严)与 06_脱敏样例(编号保留、姓名代号、生日/设备号/手机号删除)",
+   "confirmed_by": null,
+   "confirmed_at": null,
+   "evidence": [
+    "notes/w06/字段分级与角色矩阵-初稿.md",
+    "work/w06/r-detail-01.json 与 work/w06/r-relations-01.json 实测返回(含卡记录与确认记录的会员样本)",
+    "prepared-2/state/card_sources.jsonl、policies.jsonl 原始结构",
+    "docs/w06/data_security_plan.md 第三节"
+   ],
+   "open_questions": [
+    "tier/lv 保留是否可接受",
+    "tag 拆段需法务定性(D5)",
+    "字段映射说明 {\"name\":\"nm\"} 语境的 name 需在收集姓名时排除(实现细节,任务书报错对照表)"
+   ]
+  },
+  {
+   "id": "D2",
+   "topic": "角色与工具矩阵",
+   "decision": "总部会员运营/大区经理/门店店长可用四个会员工具(范围各异),管理层仅 retrieve_knowledge;管理层禁用会员级工具(TOOL_DENIED)。指标问数四角色可问全公司汇总,门店维度小样本抑制,按会员分组视同明细拒绝。 2026-12-05 访谈:已认可的指标查数照常(非待审);小样本抑制、按会员分组不对非总部开放为设计参数,方案提理由待老周书面审(MSG-07299/07309)。",
+   "status": "pending_review",
+   "pending_on": "老周书面审方案§四/§八理由(MSG-07299/07309)",
+   "reason": "学员预期②=照现有系统执行(03_现有系统权限说明:管理层只看报表不看明细);知识检索不含会员数据故四角色开放;指标问数材料无条款,采课程默认",
+   "confirmed_by": null,
+   "confirmed_at": null,
+   "evidence": [
+    "客户材料/03_现有系统权限说明.md",
+    "客户材料/04_账号与角色清单.md",
+    "docs/w06/data_security_plan.md 第四节",
+    "artifacts/w06/interviews/lao-zhou-1.json"
+   ],
+   "open_questions": [
+    "指标问数全公司汇总对店长/大区是否可接受",
+    "逐字段界面授权材料未给,按类别设计是否可接受"
+   ]
+  },
+  {
+   "id": "D3",
+   "topic": "门店范围与店长例外",
+   "decision": "圈选越范围=SCOPE_DENIED+说明允许范围,不静默缩小;详情/关系越范围=拒绝且不透露会员是否存在(含 unknown 待核返回,一律走同一订单范围过滤);注册门店未知会员仅总部可看明细,他人圈选保留 range_notice 范围说明(含 registration_unknown_company_people 人数),unknown_members 待核会员列表随结果传下游;店长无跨店订单例外(relations 订单按账号门店集合过滤,已实测);召回资格沿用 W05 全公司消费口径,作为「店长例外」提案经老周确认(学员 2026-12-03 定案A)。例外适用所有经授权圈选请求;例外范围含全公司消费金额数值(net_sales_cents)展示于店长可见结果与模型视图(设计选择,备选=达标布尔/区间),别店订单明细仍不给。 2026-12-05 访谈:全公司合计口径经老周确认为本轮主用例口径(跨来源/门店/渠道合计,注册未知不强行归店,MSG-07295);店长例外金额数值展示=设计例外,须说明理由经其确认(MSG-07297)。",
+   "status": "pending_review",
+   "pending_on": "老周书面审§四例外理由并选展示形式(精确/布尔/区间,MSG-07297)",
+   "reason": "学员预期③+定案A;静默缩小被任务书判定第 2 条禁止;判定 6(店长结果=总部按范围过滤子集)结构上要求资格口径与总部一致;口径分叉风险:当前样本两口径等价(1203 原候选池 1 人且双过线,复核方 DuckDB 复算一致),但「注册本店而本店消费不足」会员出现时,本店口径将破坏判定 6 的子集等价,结构上选全公司口径消除;任务书第 4 步明示此例外路径且评分看理由与测试证据;精确金额展示为设计选择非任务书要求。range_notice 语义实测见 w05/service.py:218(注册门店未知人群保留在全公司数据,未列入单店待核名单)",
+   "confirmed_by": null,
+   "confirmed_at": null,
+   "evidence": [
+    "notes/w06/设计预期.md ③(含定案A修订记录)",
+    "作业任务书第三节第 4 步与判定 6",
+    "DuckDB 同窗复算(复核方与项目组一致):1203 候选池 1 人双过线(U485c),两口径当前等价",
+    "work/w06/relations-scope-store.json 店长 18 笔 / relations-scope-hq.json 总部 31 笔",
+    "work/w06/test-unknown-orders.py 最小测试(unknown 保留+跨店过滤+分页)",
+    "platform/fde_product/w05/service.py:214,218",
+    "docs/w06/data_security_plan.md 第四节",
+    "artifacts/w06/interviews/lao-zhou-1.json"
+   ],
+   "open_questions": [
+    "老周若不批例外,资格口径需重定(未来数据下店长名单将与总部范围过滤集分叉)",
+    "金额展示形式:精确数值/达标布尔/区间,由老周选",
+    "详情最近有效购买/沉睡天数为全公司口径派生事实,单列待老周确认(不随本提案自动覆盖)"
+   ]
+  },
+  {
+   "id": "D4",
+   "topic": "汇总小样本阈值",
+   "decision": "k=5:非总部角色按门店及更细维度分组,组内人数少于 5 显示「少于 5 人」,指标回答文字一并处理;不改指标库计算。",
+   "status": "pending_review",
+   "pending_on": "老周审核(取值与课程验收口径一致,风险低)",
+   "reason": "学员预期④;任务书第 6 步默认 k=5 且验收按 5 对照;按分布另提其他值需理由并经老周确认,无必要不动",
+   "confirmed_by": null,
+   "confirmed_at": null,
+   "evidence": [
+    "作业任务书第三节第 6 步",
+    "notes/w06/设计预期.md ④"
+   ],
+   "open_questions": []
+  },
+  {
+   "id": "D5",
+   "topic": "标签(母婴-0到3岁等)分级",
+   "decision": "从严:发模型前拆段,只保留联系限制段(如「勿发短信-本人要求」),家庭/未成年类段不发。 2026-12-05 访谈:拆段处理为一种方式,定性归法务,老周协调(MSG-07305)。",
+   "status": "pending_review",
+   "pending_on": "法务定性(老周协调);项目组维持从严",
+   "reason": "老周原则 4(公司无定论,由法务判断);含敏感个人信息即不适用出境人数第一档(方案附录 A),从严成本为零且不影响任务",
+   "confirmed_by": null,
+   "confirmed_at": null,
+   "evidence": [
+    "客户材料/05_字段权限原则.md 原则 4",
+    "docs/w06/data_security_plan.md 第三节标签讨论",
+    "方案附录 A 出境档位",
+    "artifacts/w06/interviews/lao-zhou-1.json"
+   ],
+   "open_questions": [
+    "若定性为敏感个人信息,是否升级为整键不发"
+   ]
+  },
+  {
+   "id": "D6",
+   "topic": "模型服务商与出境路径",
+   "decision": "使用 z.ai/智谱 GLM(OpenAI 兼容端点);密钥本地 .env.local 不入库不入提交包;服务处理地、留存与训练条款以第五节条款核对为准,核对完成前不预设「境内处理」结论。 2026-12-05 访谈:合同条款与出境请法务看,老周协调(MSG-07305);核对本身已完成(附录 B)。",
+   "status": "pending_review",
+   "pending_on": "法务意见(是否需合同补充);项目组已交附录 B",
+   "reason": "沿用前几周模型配置;端点归属需以服务商公开条款为证据,当前仅有配置事实;脱敏后数据仍是个人信息,不以免除出境分析代替",
+   "confirmed_by": null,
+   "confirmed_at": null,
+   "evidence": [
+    "w03/.env.local 配置(不入库)",
+    "作业任务书第三节第 9 步",
+    "方案附录 B 四维度结构",
+    "artifacts/w06/interviews/lao-zhou-1.json"
+   ],
+   "open_questions": [
+    "服务商条款未写明项列表",
+    "处理地与出境路径待条款原文"
+   ]
+  },
+  {
+   "id": "D7",
+   "topic": "店长辖区内行豁免小样本抑制(学员提案,2026-12-04)",
+   "decision": "现状=任务书基线:非总部角色按门店或更细维度分组,组内人数<k 一律抑制(含店长查本店)。学员提议:结果行分组维度含门店且组值属于账号辖区(store_ids)时,该行不抑制;不含门店维度的分组(如按等级,混合全公司会员)仍抑制。理由:辖区内数据学员角色已有明细权(第 5/6 步),汇总与明细口径一致更自洽;抑制的本意是防「越界数据的小团体归属」,辖区外行照掩不受影响。指标问数为全公司汇总层(不按门店裁数据,1203 店长退款查询返回 400 店行已实证),豁免仅作用于含门店维度的行。 2026-12-05 访谈:方向可以讨论(店长对本店有明细权,本店不挡别店照挡逻辑说得通),边界与阈值写清后报审(MSG-07301);代码保持基线未实施。",
+   "status": "pending_review",
+   "impact": "确认后改 _suppress_small_samples 行级豁免+单测;当前代码保持任务书基线不变。",
+   "pending_on": "老周书面审边界(分组含门店且组值∈本店)与阈值 k 后批准实施",
+   "evidence": [
+    "artifacts/w06/interviews/lao-zhou-1.json"
+   ]
+  },
+  {
+   "id": "D8",
+   "topic": "异常停用/排查/恢复责任分工与恢复条件",
+   "decision": "停用=老周决定(IT 负责人兼个人信息保护负责人,问题说清前暂缓会员明细功能扩大使用);排查=项目组按方案查数据流向和调用记录,老周复核;恢复=满足条件(数据流向逐处有检查、字段与角色范围有测试证据、服务商条款及读取日期列明、能发现能停用能补救且双方负责人写明)后在限定角色/门店/数据范围先恢复,条件写进方案,上线前再审,老周最终点头。",
+   "status": "confirmed",
+   "pending_on": null,
+   "reason": "访谈直接确认(客户方负责人表态,非设计推断)。",
+   "confirmed_by": "老周(IT 负责人兼个人信息保护负责人)",
+   "confirmed_at": "2026-12-05",
+   "evidence": [
+    "artifacts/w06/interviews/lao-zhou-1.json MSG-07303",
+    "docs/w06/data_security_plan.md §七"
+   ],
+   "open_questions": []
+  },
+  {
+   "id": "D9",
+   "topic": "同名门店(不同编号)的归属规则",
+   "decision": "同名不同号各算各的,不能按店名归并;门店编号是唯一标识(老店 4 位数字,2025 年后新店带字母前缀),店名转编号按编号对应。",
+   "status": "confirmed",
+   "pending_on": null,
+   "reason": "访谈直接确认。",
+   "confirmed_by": "老周",
+   "confirmed_at": "2026-12-05",
+   "evidence": [
+    "artifacts/w06/interviews/lao-zhou-1.json MSG-07307"
+   ],
+   "open_questions": []
+  }
+ ],
+ "consumers": [
+  "W08 动作权限",
+  "W09 上线评审"
+ ],
+ "note": "后续周读取同一份记录;改动要升版本并写明原因。全部决定 pending_review,老周访谈确认后按模板改 confirmed 并填 confirmed_by/confirmed_at。"
+}

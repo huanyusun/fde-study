@@ -1,0 +1,29 @@
+{
+ "k": 5,
+ "window": "2026-08-01..2026-08-31",
+ "status": "paid",
+ "group_by": "store",
+ "metric": "refund_cents",
+ "companion_people": "refund_buyer_count",
+ "duckdb_groups": 400,
+ "groups_lt5": 334,
+ "groups_ge5": 66,
+ "recorded_masked": 334,
+ "recorded_kept": 66,
+ "per_store_agreement": true,
+ "kept_min_refund_buyers": 5,
+ "case_1203": {
+  "recorded": 80924,
+  "raw_cents": 80924,
+  "refund_buyers": 5
+ },
+ "case_1326": {
+  "recorded": "[已抑制]",
+  "raw_cents": 4023,
+  "refund_buyers": 1
+ },
+ "amount_sql": "SELECT\n  store\n  , SUM(__refund_cents) AS refund_cents\nFROM (\n  SELECT\n    store_id AS store\n    , case when status = 'paid' then refund_cents else 0 end AS __refund_cents\n  FROM orders orders_src_10000\n  WHERE DATE_TRUNC('day', ordered_at) BETWEEN '2026-08-01' AND '2026-08-31'\n) subq_5\nGROUP BY\n  store",
+ "buyer_sql": "\nSELECT store_id AS store,\n       COUNT(DISTINCT CASE WHEN status='paid' AND refund_cents > 0 THEN member_id END) AS refund_buyers\nFROM orders\nWHERE DATE_TRUNC('day', ordered_at) BETWEEN '2026-08-01' AND '2026-08-31'\nGROUP BY store ORDER BY store",
+ "source": "home-36 record-36 S2 + w05 prepared-2 data.duckdb 独立复算",
+ "date": "2026-12-04"
+}
