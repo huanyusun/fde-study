@@ -79,3 +79,9 @@ work/w06/pseudonym-map.json
 work/w06/
 # W06 提交包(仓库本身就是交付物,zip 不入库)
 w06-submit.zip
+
+# W07 本周下载与课件(不入库)
+downloads/w07/
+course-materials/w07/**/*.zip
+lectures/w07/
+work/w07-home/
