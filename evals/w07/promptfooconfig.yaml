@@ -1,0 +1,13 @@
+description: 青禾 Agent 三类评估集
+prompts:
+  - '{{query}}'
+providers:
+  - id: file://provider.py
+    label: qinghe-agent
+    config:
+      pythonExecutable: ../../.venv/bin/python
+      home: /Users/sunhuanyu/orca/workspaces/fde-study/w07/work/w07-home
+      out: /Users/sunhuanyu/orca/workspaces/fde-study/w07/work/runs/promptfoo-out
+tests: file://tests.json
+evaluateOptions:
+  maxConcurrency: 1
