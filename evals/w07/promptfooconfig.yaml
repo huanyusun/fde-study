@@ -5,7 +5,9 @@ providers:
   - id: file://provider.py
     label: qinghe-agent
     config:
-      pythonExecutable: ../../.venv/bin/python
+      pythonExecutable: /Users/sunhuanyu/orca/workspaces/fde-study/w07/.venv/bin/python
+      workers: 1
+      timeout: 3600000
       home: /Users/sunhuanyu/orca/workspaces/fde-study/w07/work/w07-home
       out: /Users/sunhuanyu/orca/workspaces/fde-study/w07/work/runs/promptfoo-out
 tests: file://tests.json

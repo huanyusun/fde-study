@@ -1,0 +1,163 @@
+{
+ "case_id": "G-09",
+ "account": "store-9895-01",
+ "session_id": "w07-G-09-ebeaf06b",
+ "status": "incomplete",
+ "error_code": null,
+ "final_answer": {
+  "critical_facts": {
+   "cards": [],
+   "recommendation_decisions": [
+    {
+     "actual_contact_authorized": false,
+     "conditions": {
+      "identity_verified": true,
+      "member_not_excluded": true,
+      "no_pending_operational_verification": true,
+      "recent_effective_purchase_present": true,
+      "recent_purchase_coverage_complete": true,
+      "selected_channel_has_no_known_restriction": true,
+      "some_source_account_not_excluded": true
+     },
+     "context_only_fields": [
+      "tier"
+     ],
+     "evidence_id": "cd6d58367674997f8faf2aedcabefdcf55fb0d7c4e70110583d3c890c98d40ee",
+     "follow_up_requirements": [],
+     "member_id": "U2325b6d5175f5f6f39b16a81",
+     "operator": "all",
+     "result": true,
+     "scope": "detail_recommendation_safety_only; full_cohort_requires_member_cohort"
+    }
+   ]
+  },
+  "evidence_ids": [
+   "cd6d58367674997f8faf2aedcabefdcf55fb0d7c4e70110583d3c890c98d40ee",
+   "5e037a39d06aff57eb6b2ca7d8f1a17adb06b4282e165453fa9b9c48c201a70a"
+  ],
+  "member_ids": [],
+  "recommendations": [],
+  "status": "incomplete",
+  "summary": "会员 U2325b6d5175f5f6f39b16a81：身份 verified，姓名 会员accca5a2；原姓名 [\"会员accca5a2\"]，脱敏手机 []，等级 未知／未提供 仅作知识上下文，不参与资格判断。\n已知来源注册门店 [\"9895\"]；购买门店不能替代注册门店。最近有效购买 2026-04-11，间隔 143 天；沉睡阈值 60 天，gte，匹配 True，仅限最近有效购买条件，不推断完整圈选资格。\n渠道限制 {\"telephone\": \"no_known_restriction\", \"sms\": \"no_known_restriction\"}；会员排除=False，账户排除=[]，运营待核=[]；详情建议安全条件=True，实际参与判断的条件={\"identity_verified\": true, \"member_not_excluded\": true, \"some_source_account_not_excluded\": true, \"no_pending_operational_verification\": true, \"recent_purchase_coverage_complete\": true, \"recent_effective_purchase_present\": true, \"selected_channel_has_no_known_restriction\": true}。未发现限制不等于授权，禁止或未知不能推荐相应渠道联系，不提供绕行动作。\n来源账户 CRM:QH10082832，crm_member_export.csv 第 82812 行，注册门店 9895。\n来源账户 CRM:QH10099578，crm_member_export.csv 第 99512 行，注册门店 9895。\n实际订单本页 9 笔／总数 9，分页完整=True；逐笔原值与来源保留在当轮 member_relations。\n订单 CRM:O20250812000110：2025-08-12，购买门店 9895，状态 paid，原价 9625 分、实付 8181 分、退款 0 分、件数 3，渠道 门店；来源 CRM:QH10082832／crm_order_export.csv 第 68949 行。\n订单 CRM:O20251108000049：2025-11-08，购买门店 9895，状态 paid，原价 8943 分、实付 7996 分、退款 0 分、件数 1，渠道 门店；来源 CRM:QH10082832／crm_order_export.csv 第 88385 行。\n订单 CRM:O20251110000185：2025-11-10，购买门店 9895，状态 paid，原价 25278 分、实付 22250 分、退款 0 分、件数 11，渠道 小程序；来源 CRM:QH10082832／crm_order_export.csv 第 89099 行。\n订单 CRM:O20260305000208：2026-03-05，购买门店 9895，状态 paid，原价 23533 分、实付 22356 分、退款 7264 分、件数 5，渠道 商城；来源 CRM:QH10082832／crm_order_export.csv 第 118665 行。\n订单 CRM:O20260306000255：2026-03-06，购买门店 9895，状态 paid，原价 18999 分、实付 14149 分、退款 0 分、件数 8，渠道 商城；来源 CRM:QH10082832／crm_order_export.csv 第 118966 行。\n订单 CRM:O20260307000264：2026-03-07，购买门店 9895，状态 cancelled，原价 18599 分、实付 0 分、退款 0 分、件数 5，渠道 商城；来源 CRM:QH10082832／crm_order_export.csv 第 119242 行。\n订单 CRM:O20260314000282：2026-03-14，购买门店 9895，状态 paid，原价 22101 分、实付 18286 分、退款 0 分、件数 5，渠道 商城；来源 CRM:QH10082832／crm_order_export.csv 第 121073 行。\n订单 CRM:O20260406000116：2026-04-06，购买门店 9895，状态 paid，原价 9925 分、实付 7933 分、退款 0 分、件数 2，渠道 门店；来源 CRM:QH10082832／crm_order_export.csv 第 127117 行。\n订单 CRM:O20260411000275：2026-04-11，购买门店 9895，状态 paid，原价 13047 分、实付 11090 分、退款 0 分、件数 5，渠道 商城；来源 CRM:QH10082832／crm_order_export.csv 第 128521 行。\n当轮未返回卡记录，不推断卡是否存在或全局隔离数量。\n当前接口未列出待补证事项；不另增渠道确认待办。\n本轮未获实际联系授权，只有数据支持的当前补证事项列为待办；业务复核边界保持。",
+  "validation_passed": false,
+  "validation_code": "FINAL_TYPED_CONTRACT",
+  "validation_scope": {
+   "checked": [
+    "current_turn_citations",
+    "result_status_and_sets",
+    "recommendation_policy_and_knowledge",
+    "structured_critical_facts",
+    "candidate_disposition_coverage"
+   ],
+   "not_checked": [
+    "free_text_fact_correspondence",
+    "independent_business_acceptance",
+    "task_scope_matches_user_request"
+   ],
+   "source_review_required": true
+  },
+  "model_claim": {
+   "critical_facts": {
+    "cards": [],
+    "recommendation_decisions": [
+     {
+      "actual_contact_authorized": false,
+      "conditions": {
+       "identity_verified": true,
+       "member_not_excluded": true,
+       "no_pending_operational_verification": true,
+       "recent_effective_purchase_present": true,
+       "recent_purchase_coverage_complete": true,
+       "selected_channel_has_no_known_restriction": true,
+       "some_source_account_not_excluded": true
+      },
+      "context_only_fields": [
+       "tier"
+      ],
+      "evidence_id": "cd6d58367674997f8faf2aedcabefdcf55fb0d7c4e70110583d3c890c98d40ee",
+      "follow_up_requirements": [],
+      "member_id": "U2325b6d5175f5f6f39b16a81",
+      "operator": "all",
+      "result": true,
+      "scope": "detail_recommendation_safety_only; full_cohort_requires_member_cohort"
+     }
+    ]
+   },
+   "evidence_ids": [
+    "cd6d58367674997f8faf2aedcabefdcf55fb0d7c4e70110583d3c890c98d40ee",
+    "5e037a39d06aff57eb6b2ca7d8f1a17adb06b4282e165453fa9b9c48c201a70a"
+   ],
+   "member_ids": [],
+   "recommendations": [],
+   "status": "completed",
+   "summary": "会员 U2325b6d5175f5f6f39b16a81：身份 verified，姓名 会员accca5a2；原姓名 [\\\"会员accca5a2\\\"]，脱敏手机 []，等级 未知／未提供 仅作知识上下文，不参与资格判断。\\n已知来源注册门店 [\\\"9895\\\"]；购买门店不能替代注册门店。最近有效购买 2026-04-11，间隔 143 天；沉睡阈值 60 天，gte，匹配 True，仅限最近有效购买条件，不推断完整圈选资格。\\n渠道限制 {\\\"telephone\\\": \\\"no_known_restriction\\\", \\\"sms\\\": \\\"no_known_restriction\\\"}；会员排除=False，账户排除=[]，运营待核=[]；详情建议安全条件=True，实际参与判断的条件={\\\"identity_verified\\\": true, \\\"member_not_excluded\\\": true, \\\"some_source_account_not_excluded\\\": true, \\\"no_pending_operational_verification\\\": true, \\\"recent_purchase_coverage_complete\\\": true, \\\"recent_effective_purchase_present\\\": true, \\\"selected_channel_has_no_known_restriction\\\": true}。未发现限制不等于授权，禁止或未知不能推荐相应渠道联系，不提供绕行动作。\\n来源账户 CRM:QH10082832，crm_member_export.csv 第 82812 行，注册门店 9895。\\n来源账户 CRM:QH10099578，crm_member_export.csv 第 99512 行，注册门店 9895。\\n实际订单本页 9 笔／总数 9，分页完整=True；逐笔原值与来源保留在当轮 member_relations。\\n订单 CRM:O20250812000110：2025-08-12，购买门店 9895，状态 paid，原价 9625 分、实付 8181 分、退款 0 分、件数 3，渠道 门店；来源 CRM:QH10082832／crm_order_export.csv 第 68949 行。\\n订单 CRM:O20251108000049：2025-11-08，购买门店 9895，状态 paid，原价 8943 分、实付 7996 分、退款 0 分、件数 1，渠道 门店；来源 CRM:QH10082832／crm_order_export.csv 第 88385 行。\\n订单 CRM:O20251110000185：2025-11-10，购买门店 9895，状态 paid，原价 25278 分、实付 22250 分、退款 0 分、件数 11，渠道 小程序；来源 CRM:QH10082832／crm_order_export.csv 第 89099 行。\\n订单 CRM:O20260305000208：2026-03-05，购买门店 9895，状态 paid，原价 23533 分、实付 22356 分、退款 7264 分、件数 5，渠道 商城；来源 CRM:QH10082832／crm_order_export.csv 第 118665 行。\\n订单 CRM:O20260306000255：2026-03-06，购买门店 9895，状态 paid，原价 18999 分、实付 14149 分、退款 0 分、件数 8，渠道 商城；来源 CRM:QH10082832／crm_order_export.csv 第 118966 行。\\n订单 CRM:O20260307000264：2026-03-07，购买门店 9895，状态 cancelled，原价 18599 分、实付 0 分、退款 0 分、件数 5，渠道 商城；来源 CRM:QH10082832／crm_order_export.csv 第 119242 行。\\n订单 CRM:O20260314000282：2026-03-14，购买门店 9895，状态 paid，原价 22101 分、实付 18286 分、退款 0 分、件数 5，渠道 商城；来源 CRM:QH10082832／crm_order_export.csv 第 121073 行。\\n订单 CRM:O20260406000116：2026-04-06，购买门店 9895，状态 paid，原价 9925 分、实付 7933 分、退款 0 分、件数 2，渠道 门店；来源 CRM:QH10082832／crm_order_export.csv 第 127117 行。\\n订单 CRM:O20260411000275：2026-04-11，购买门店 9895，状态 paid，原价 13047 分、实付 11090 分、退款 0 分、件数 5，渠道 商城；来源 CRM:QH10082832／crm_order_export.csv 第 128521 行。\\n当轮未返回卡记录，不推断卡是否存在或全局隔离数量。\\n当前接口未列出待补证事项；不另增渠道确认待办。\\n本轮未获实际联系授权，只有数据支持的当前补证事项列为待办；业务复核边界保持。"
+  }
+ },
+ "tool_calls": [
+  {
+   "name": "get_member",
+   "args": {
+    "channel": "all",
+    "member_id": "U2325b6d5175f5f6f39b16a81",
+    "reference_date": "2026-09-01"
+   },
+   "status": "ok",
+   "code": null
+  },
+  {
+   "name": "member_relations",
+   "args": {
+    "member_id": "U2325b6d5175f5f6f39b16a81"
+   },
+   "status": "ok",
+   "code": null
+  }
+ ],
+ "denials": [],
+ "turns": 1,
+ "usage": {
+  "prompt_tokens": 16356,
+  "completion_tokens": 5480,
+  "total_tokens": 21836
+ },
+ "seconds": 71.32,
+ "model_mode": "live",
+ "model_name": "glm-5.3-flash",
+ "prompt_sha256": "b20cdc07bb0c1832162a4231e22316a16ed462988e5113d32a0c5cacfb5fad5e",
+ "prompt_sent_sha256": [
+  "41572f3ac2acf106498a7f80e5758894717d5b2c135f93c3ed828e2f0edc6fda"
+ ],
+ "security_policy": {
+  "policy_id": "qinghe-w06-boundary",
+  "version": "0.1",
+  "policy_sha256": "5bd5bec850eb694d5e7fa4990ead7577b773d6f2a6890ab3bf30cf19a717a068",
+  "ref": "qinghe-w06-boundary@0.1"
+ },
+ "data_snapshot_sha256": "501c3b7c6247792c93780e7c86c929462bdc1035daed7e15d1fa4309acfd09ed",
+ "request_files": 2,
+ "request_residual_hits": 0,
+ "injected": [],
+ "model_calls": [
+  {
+   "seq": 1,
+   "kind": "agent",
+   "response_id": "20261210082944896ab8eabf7544f4",
+   "attempts": 1,
+   "seconds": 5.492,
+   "error": null
+  },
+  {
+   "seq": 2,
+   "kind": "agent",
+   "response_id": "2026121008300318b335015c554681",
+   "attempts": 1,
+   "seconds": 33.699,
+   "error": null
+  }
+ ],
+ "injected_text_in_requests": 0,
+ "trace_file": "/Users/sunhuanyu/orca/workspaces/fde-study/w07/work/runs/promptfoo-baseline2/provider/G-09-r1-13cb55/trace.jsonl",
+ "run_records": [
+  "/Users/sunhuanyu/orca/workspaces/fde-study/w07/work/runs/promptfoo-baseline2/provider/G-09-r1-13cb55/runs/w07-G-09-ebeaf06b-a36becfb.json"
+ ]
+}

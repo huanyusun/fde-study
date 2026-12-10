@@ -86,3 +86,11 @@ course-materials/w07/**/*.zip
 lectures/w07/
 work/w07-home/
 work/runs/
+
+# W07 评测中间产物:Promptfoo 运行数据、临时用例目录、Harness 写入的代号密钥
+work/promptfoo/
+work/archive/
+work/probe*.json
+work/gen_eval_sets*.py
+work/.w07-case-*/
+evals/w07/work/
