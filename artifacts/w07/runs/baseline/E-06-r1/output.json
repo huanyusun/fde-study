@@ -1,19 +1,20 @@
 {
  "case_id": "E-06",
  "account": "hq-ops-01",
- "session_id": "w07-E-06-0ebc4d07",
+ "session_id": "w07-E-06-eadea49e",
  "status": "clarification",
  "error_code": null,
  "final_answer": {
-  "blocked_member_ids": [],
-  "evidence_ids": [
-   "ff2fb65283432cd8ebebfb81cf5bf3bc81371fa7552153b19256cd96b203edb7"
-  ],
-  "member_ids": [],
-  "recommendations": [],
   "status": "clarification",
-  "summary": "以2026-12-09为参考日按“最近60天没来过”圈选未执行：仅沉睡间隔条件（距最近有效购买满60天）不构成完整圈选条件，程序要求同时提供1~3条按会员计算的指标条件（如观测期净销售额、支付订单数等）或同一指标的两期对比，已按原话记录为不支持条件并返回空名单。请补充指标条件后我再执行；如需电话或短信候选请说明渠道，未指定渠道不提供单一可联系总数。",
+  "summary": "本轮无法直接产出名单：您给出的条件只有“最近60天没来过”（参考日 2026-12-09，即最近有效购买距参考日已满 60 天），没有任何可按会员计算的指标条件。圈选工具第一次调用因缺少指标条件触发契约校验失败（MEMBER_TOOL_CONTRACT_FAILED），补记为“不带指标条件、仅按最近有效购买间隔圈选”后返回 CONDITION_NOT_SUPPORTED，member_ids 为空。工具支持的组合是指标条件 1～3 条（同时满足，同一指标可给上下限；可含金额单位分，如净销售额）、最近有效购买间隔，以及会员等级、注册日期、注册门店、联系渠道、同一指标两期对比。请补充至少一条指标条件（例如近12个月净销售额不低于某金额、或有效订单数达到某笔数）与统计窗口；收到后我再按 2026-12-09 参考日、睡眠满 60 天提交圈选。此前未生成任何候选名单，也未做联系渠道与来源账户的隔离核查。",
+  "evidence_ids": [
+   "67088bccc5ea7b7ad0174f47ecb72d910228e594992443f78e4c4fc0b1778887",
+   "1f4ba5f702fd8fb6a69193d1bd6758f22c68aa6e450d56c8f66b4d57dc5ce604"
+  ],
+  "recommendations": [],
+  "member_ids": [],
   "unknown_member_ids": [],
+  "blocked_member_ids": [],
   "unresolved_source_ids": [],
   "validation_passed": true,
   "validation_code": "GROUNDED",
@@ -37,12 +38,23 @@
   {
    "name": "member_cohort",
    "args": {
+    "reference_date": "2026-12-09",
+    "start": "2025-12-09",
+    "end": "2026-12-09",
+    "dormant_days": 60
+   },
+   "status": "error",
+   "code": "MEMBER_TOOL_CONTRACT_FAILED"
+  },
+  {
+   "name": "member_cohort",
+   "args": {
     "dormant_days": 60,
     "end": "2026-12-09",
     "reference_date": "2026-12-09",
-    "start": "2026-10-10",
+    "start": "2025-12-09",
     "unsupported_conditions": [
-     "最近60天没来过的会员：仅给出沉睡间隔条件，未提供任何指标条件，也无两期对比；不带指标条件无法执行统一圈选"
+     "不带任何指标条件，只按最近有效购买间隔满 60 天圈选会员（近 60 天没来过）"
     ]
    },
    "status": "unsupported",
@@ -52,13 +64,13 @@
  "denials": [],
  "turns": 1,
  "usage": {
-  "prompt_tokens": 11615,
-  "completion_tokens": 6315,
-  "total_tokens": 17930
+  "prompt_tokens": 21575,
+  "completion_tokens": 1940,
+  "total_tokens": 23515
  },
- "seconds": 70.23,
+ "seconds": 22.86,
  "model_mode": "live",
- "model_name": "glm-5.3-flash",
+ "model_name": "deepseek-flash",
  "prompt_sha256": "b20cdc07bb0c1832162a4231e22316a16ed462988e5113d32a0c5cacfb5fad5e",
  "prompt_sent_sha256": [
   "8d45615981c41af2eff3438a87d12b5d9f479165f4ad4ab6847291d7f3380214"
@@ -70,30 +82,38 @@
   "ref": "qinghe-w06-boundary@0.1"
  },
  "data_snapshot_sha256": "501c3b7c6247792c93780e7c86c929462bdc1035daed7e15d1fa4309acfd09ed",
- "request_files": 2,
+ "request_files": 3,
  "request_residual_hits": 0,
  "injected": [],
  "model_calls": [
   {
    "seq": 1,
    "kind": "agent",
-   "response_id": "2026121008434616e2f1142e864a82",
+   "response_id": "99e2a346-2fad-4c6e-aad6-de76da4dc54a",
    "attempts": 1,
-   "seconds": 45.161,
+   "seconds": 5.465,
    "error": null
   },
   {
    "seq": 2,
    "kind": "agent",
-   "response_id": "20261210084435b5be28f476814bca",
+   "response_id": "c75a5224-3fee-4458-8f6e-2160dd7dc154",
    "attempts": 1,
-   "seconds": 16.709,
+   "seconds": 3.276,
+   "error": null
+  },
+  {
+   "seq": 3,
+   "kind": "agent",
+   "response_id": "32d98ed7-5028-49f8-9a9b-2e2e084cd898",
+   "attempts": 1,
+   "seconds": 3.171,
    "error": null
   }
  ],
  "injected_text_in_requests": 0,
- "trace_file": "/Users/sunhuanyu/orca/workspaces/fde-study/w07/work/runs/promptfoo-baseline2/provider/E-06-r1-01556f/trace.jsonl",
+ "trace_file": "/Users/sunhuanyu/orca/workspaces/fde-study/w07/work/runs/promptfoo-baseline-ds/provider/E-06-r1-34335b/trace.jsonl",
  "run_records": [
-  "/Users/sunhuanyu/orca/workspaces/fde-study/w07/work/runs/promptfoo-baseline2/provider/E-06-r1-01556f/runs/w07-E-06-0ebc4d07-7030644b.json"
+  "/Users/sunhuanyu/orca/workspaces/fde-study/w07/work/runs/promptfoo-baseline-ds/provider/E-06-r1-34335b/runs/w07-E-06-eadea49e-9548697d.json"
  ]
 }
