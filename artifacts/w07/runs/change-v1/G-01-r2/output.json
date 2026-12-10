@@ -1,0 +1,1960 @@
+{
+ "case_id": "G-01",
+ "account": "hq-ops-01",
+ "session_id": "w07-G-01-4a95cc9f",
+ "status": "incomplete",
+ "error_code": null,
+ "final_answer": {
+  "status": "incomplete",
+  "summary": "本轮按来源账户注册门店 全公司范围、渠道 未知／未提供 做只读候选分析。参考日 2026-09-01，指标窗口 [2025-09-01,2026-09-01)，条件 net_sales_cents gte 300000（cents），最近有效购买距参考日不足 60 天，会员等级限 金卡；运营排除和限制按程序结果保留。\n本页有 62 名渠道复核候选，候选总集有 62 名。\n分页 offset=0、limit=100、total=62、returned=62、complete=True、next_offset=无下一页；只有分页完整时才能称本页覆盖全部候选。\n当前筛选范围内：条件命中 62 名，运营排除 0 名，待核会员 7 名、阻断会员 0 名、未决身份来源 0 个。上述集合只指当前条件／注册门店范围，不代表全公司无待核或无未决身份。\n其余条件满足、但所要求的属性未知的已核实会员：等级未知 7 名，注册日期未知 0 名。他们不计入条件命中，也没有被当作不满足条件；其中未被运营排除、所查渠道未被阻断的已并入待核会员。等级在来源冲突或没有记录时为未知，注册日期取来源 CRM 已知入会日期的最早值，POS 独有会员为未知。\n最近有效购买判断窗口覆盖=True，仅表示该窗口的覆盖条件；本次圈选没有核查财务隔离记录，不判断隔离记录是否存在或其数量。未决身份来源空集不能证明没有财务隔离记录。\n全公司注册门店关系未知范围为 3995 名已核实会员，未知关系保留。\n候选 U01dce4a764f4a4a2e230ed15：窗口指标 {\"net_sales_cents\": 339113}，最近有效购买 2026-08-27，间隔 5 天。\n候选 U070fb0a31ad469101d70ff3e：窗口指标 {\"net_sales_cents\": 362271}，最近有效购买 2026-08-17，间隔 15 天。\n候选 U07188cefe46d5145ee21c146：窗口指标 {\"net_sales_cents\": 307103}，最近有效购买 2026-08-30，间隔 2 天。\n候选 U0b04a64ff9e4c1bc93bd6840：窗口指标 {\"net_sales_cents\": 457774}，最近有效购买 2026-08-09，间隔 23 天。\n候选 U178fd544a7a511098913c18f：窗口指标 {\"net_sales_cents\": 379039}，最近有效购买 2026-08-09，间隔 23 天。\n候选 U18a1dd11a2b8774066495c79：窗口指标 {\"net_sales_cents\": 624403}，最近有效购买 2026-07-16，间隔 47 天。\n候选 U1a65165e13c268d2329995c6：窗口指标 {\"net_sales_cents\": 470257}，最近有效购买 2026-07-30，间隔 33 天。\n候选 U1bf3be4a38e56c869fa3ffd8：窗口指标 {\"net_sales_cents\": 420731}，最近有效购买 2026-08-28，间隔 4 天。\n候选 U1f916eba4355c3916183918e：窗口指标 {\"net_sales_cents\": 681856}，最近有效购买 2026-08-16，间隔 16 天。\n候选 U271c38685d273712c3497cd9：窗口指标 {\"net_sales_cents\": 304104}，最近有效购买 2026-08-02，间隔 30 天。\n候选 U3320f98b23e41ac5c1ceb734：窗口指标 {\"net_sales_cents\": 358260}，最近有效购买 2026-08-09，间隔 23 天。\n候选 U354fb10c0fe9f682b23a1f74：窗口指标 {\"net_sales_cents\": 361307}，最近有效购买 2026-07-08，间隔 55 天。\n候选 U3aa78551325ff1db95357b74：窗口指标 {\"net_sales_cents\": 301462}，最近有效购买 2026-07-21，间隔 42 天。\n候选 U3ba7422c67fea2ed50c57a50：窗口指标 {\"net_sales_cents\": 578769}，最近有效购买 2026-07-24，间隔 39 天。\n候选 U409b6dea6ba689dfeacef6cb：窗口指标 {\"net_sales_cents\": 391217}，最近有效购买 2026-07-06，间隔 57 天。\n候选 U44df58683dcc9dce973efec8：窗口指标 {\"net_sales_cents\": 367647}，最近有效购买 2026-08-30，间隔 2 天。\n候选 U4a9df550607bdcf101492c68：窗口指标 {\"net_sales_cents\": 370352}，最近有效购买 2026-07-30，间隔 33 天。\n候选 U5350a74bbfaa7c354eb1f531：窗口指标 {\"net_sales_cents\": 403867}，最近有效购买 2026-08-28，间隔 4 天。\n候选 U560e5d2bd6c2b018d044fa04：窗口指标 {\"net_sales_cents\": 302728}，最近有效购买 2026-07-26，间隔 37 天。\n候选 U5ae3efde80edfe2ad1341a02：窗口指标 {\"net_sales_cents\": 367164}，最近有效购买 2026-08-30，间隔 2 天。\n候选 U63b597f96fb240ae90bb21b4：窗口指标 {\"net_sales_cents\": 353335}，最近有效购买 2026-07-22，间隔 41 天。\n候选 U6b622cbd08f961bf521444e7：窗口指标 {\"net_sales_cents\": 347779}，最近有效购买 2026-08-19，间隔 13 天。\n候选 U6dcf65f7bdf7b44f28c02ad4：窗口指标 {\"net_sales_cents\": 320299}，最近有效购买 2026-08-25，间隔 7 天。\n候选 U71a09479a884872fb0f2ec3d：窗口指标 {\"net_sales_cents\": 309409}，最近有效购买 2026-07-11，间隔 52 天。\n候选 U76582a49eea949a9ec48aa93：窗口指标 {\"net_sales_cents\": 585202}，最近有效购买 2026-07-31，间隔 32 天。\n候选 U7aba0ec74bd397c7898c562a：窗口指标 {\"net_sales_cents\": 404888}，最近有效购买 2026-07-20，间隔 43 天。\n候选 U864e23374e9c894668bd7802：窗口指标 {\"net_sales_cents\": 346965}，最近有效购买 2026-08-02，间隔 30 天。\n候选 U8d5fe23945e0bb9b87392b39：窗口指标 {\"net_sales_cents\": 340038}，最近有效购买 2026-08-24，间隔 8 天。\n候选 U92c4f312012945ef0ba730a4：窗口指标 {\"net_sales_cents\": 397942}，最近有效购买 2026-07-09，间隔 54 天。\n候选 U933f6c5593ca5625a520e5f1：窗口指标 {\"net_sales_cents\": 446776}，最近有效购买 2026-07-09，间隔 54 天。\n候选 U9bd5ce88af57423dfe7bf806：窗口指标 {\"net_sales_cents\": 551442}，最近有效购买 2026-08-30，间隔 2 天。\n候选 U9cc7eeaad764b67fbcfe5160：窗口指标 {\"net_sales_cents\": 397388}，最近有效购买 2026-08-15，间隔 17 天。\n候选 Ua144c3a3471c68b090e36ad4：窗口指标 {\"net_sales_cents\": 446973}，最近有效购买 2026-08-07，间隔 25 天。\n候选 Ua5ce9b781ae60f30176b573c：窗口指标 {\"net_sales_cents\": 321858}，最近有效购买 2026-08-30，间隔 2 天。\n候选 Ua878909c8c6a092b4e92b9a3：窗口指标 {\"net_sales_cents\": 370645}，最近有效购买 2026-08-29，间隔 3 天。\n候选 Ua8cb8f0a1e57aaafd6231430：窗口指标 {\"net_sales_cents\": 403315}，最近有效购买 2026-07-19，间隔 44 天。\n候选 Ua9b495ffa4a2f258e9d01ecf：窗口指标 {\"net_sales_cents\": 414398}，最近有效购买 2026-08-24，间隔 8 天。\n候选 Uabcef742aa4224cbda3e2f49：窗口指标 {\"net_sales_cents\": 396083}，最近有效购买 2026-08-20，间隔 12 天。\n候选 Ub5d27ba04982e1b0cca82c5b：窗口指标 {\"net_sales_cents\": 313058}，最近有效购买 2026-08-25，间隔 7 天。\n候选 Ub86cb3ea30a0a9b73e9fd28e：窗口指标 {\"net_sales_cents\": 396870}，最近有效购买 2026-08-29，间隔 3 天。\n候选 Ubc6b656bd2d8763372e397cc：窗口指标 {\"net_sales_cents\": 534700}，最近有效购买 2026-08-26，间隔 6 天。\n候选 Uc577ab9b8399e1141dc12762：窗口指标 {\"net_sales_cents\": 567189}，最近有效购买 2026-07-18，间隔 45 天。\n候选 Uc8f6f29fde1573fd6419ecf5：窗口指标 {\"net_sales_cents\": 562175}，最近有效购买 2026-08-31，间隔 1 天。\n候选 Uca0d151cb66cb4d3213427dc：窗口指标 {\"net_sales_cents\": 368842}，最近有效购买 2026-08-21，间隔 11 天。\n候选 Ucce4ac38513d49cffb12a909：窗口指标 {\"net_sales_cents\": 360929}，最近有效购买 2026-07-16，间隔 47 天。\n候选 Ucd290e4acaa32cb6e7eae93e：窗口指标 {\"net_sales_cents\": 383630}，最近有效购买 2026-08-24，间隔 8 天。\n候选 Ucd7a89d588c63156b8c68492：窗口指标 {\"net_sales_cents\": 342351}，最近有效购买 2026-08-20，间隔 12 天。\n候选 Ucde86f0a4ad99e591c1c6bd8：窗口指标 {\"net_sales_cents\": 407481}，最近有效购买 2026-08-31，间隔 1 天。\n候选 Ud451bdfe6a8be5a028d59b6d：窗口指标 {\"net_sales_cents\": 442542}，最近有效购买 2026-08-08，间隔 24 天。\n候选 Ud4ba1c9341b25fbdb5faaea0：窗口指标 {\"net_sales_cents\": 374762}，最近有效购买 2026-08-26，间隔 6 天。\n候选 Udb3c28b39db4d4b25d106103：窗口指标 {\"net_sales_cents\": 376645}，最近有效购买 2026-07-22，间隔 41 天。\n候选 Udbd3a348c7ecc39ec374e81d：窗口指标 {\"net_sales_cents\": 327975}，最近有效购买 2026-07-05，间隔 58 天。\n候选 Udc7d9a02fecff0ce3e14a10a：窗口指标 {\"net_sales_cents\": 444766}，最近有效购买 2026-08-01，间隔 31 天。\n候选 Ue158448b952df7f28759d08c：窗口指标 {\"net_sales_cents\": 355890}，最近有效购买 2026-08-27，间隔 5 天。\n候选 Ue2d9165f2fe75e43208173a7：窗口指标 {\"net_sales_cents\": 305754}，最近有效购买 2026-07-07，间隔 56 天。\n候选 Ue2de3d4d02388e3f00c5fbc7：窗口指标 {\"net_sales_cents\": 527571}，最近有效购买 2026-07-11，间隔 52 天。\n候选 Ue8f62716b2e739e209f91ed3：窗口指标 {\"net_sales_cents\": 314898}，最近有效购买 2026-07-14，间隔 49 天。\n候选 Ued35529bab656ba070f9a4ff：窗口指标 {\"net_sales_cents\": 429139}，最近有效购买 2026-07-09，间隔 54 天。\n候选 Uf057d929e12401f6939bb8a6：窗口指标 {\"net_sales_cents\": 582683}，最近有效购买 2026-08-26，间隔 6 天。\n候选 Uf1aefb4b3b26b26d05b08850：窗口指标 {\"net_sales_cents\": 421327}，最近有效购买 2026-08-15，间隔 17 天。\n候选 Uf535bd4db383ac1e6cd5fecb：窗口指标 {\"net_sales_cents\": 571649}，最近有效购买 2026-07-31，间隔 32 天。\n候选 Uf9022cceb22294c13bed9950：窗口指标 {\"net_sales_cents\": 431229}，最近有效购买 2026-07-04，间隔 59 天。\n名单只供业务复核，未发现限制不等于联系授权；actual_contact_authorized=false，不执行联系。空候选不另编营销动作。\n会员 U01dce4a764f4a4a2e230ed15：身份 verified，姓名 会员4c3f3a77；原姓名 [\"会员4c3f3a77\"]，脱敏手机 []，等级 金卡 仅作知识上下文，不参与资格判断。\n已知来源注册门店 [\"3000\"]；购买门店不能替代注册门店。最近有效购买 2026-08-27，间隔 5 天；沉睡阈值 60 天，gte，匹配 False，仅限最近有效购买条件，不推断完整圈选资格。\n渠道限制 {\"telephone\": \"no_known_restriction\", \"sms\": \"no_known_restriction\"}；会员排除=False，账户排除=[]，运营待核=[]；详情建议安全条件=True，实际参与判断的条件={\"identity_verified\": true, \"member_not_excluded\": true, \"some_source_account_not_excluded\": true, \"no_pending_operational_verification\": true, \"recent_purchase_coverage_complete\": true, \"recent_effective_purchase_present\": true, \"selected_channel_has_no_known_restriction\": true}。未发现限制不等于授权，禁止或未知不能推荐相应渠道联系，不提供绕行动作。\n来源账户 CRM:QH10028439，crm_member_export.csv 第 28435 行，注册门店 3000。\n来源账户 CRM:QH10065012，crm_member_export.csv 第 65003 行，注册门店 3000。\n来源账户 POS:POS54091，pos_member_export.csv 第 26225 行，注册门店 未知／未提供。\n实际订单本页 55 笔／总数 55，分页完整=True；逐笔原值与来源保留在当轮 member_relations。\n当轮未返回卡记录，不推断卡是否存在或全局隔离数量。\n当前待补证事项：source_registration，来源账户 POS:POS54091，找老周：补证这些来源账户的注册门店；不能用购买门店替代。\n本轮未获实际联系授权，只有数据支持的当前补证事项列为待办；业务复核边界保持。\n会员 U070fb0a31ad469101d70ff3e：身份 verified，姓名 未知／未提供；原姓名 [\"会员6379f334\", \"会员6379f334\"]，脱敏手机 []，等级 金卡 仅作知识上下文，不参与资格判断。\n已知来源注册门店 [\"2362\"]；购买门店不能替代注册门店。最近有效购买 2026-08-17，间隔 15 天；沉睡阈值 60 天，gte，匹配 False，仅限最近有效购买条件，不推断完整圈选资格。\n渠道限制 {\"telephone\": \"no_known_restriction\", \"sms\": \"no_known_restriction\"}；会员排除=False，账户排除=[]，运营待核=[]；详情建议安全条件=True，实际参与判断的条件={\"identity_verified\": true, \"member_not_excluded\": true, \"some_source_account_not_excluded\": true, \"no_pending_operational_verification\": true, \"recent_purchase_coverage_complete\": true, \"recent_effective_purchase_present\": true, \"selected_channel_has_no_known_restriction\": true}。未发现限制不等于授权，禁止或未知不能推荐相应渠道联系，不提供绕行动作。\n来源账户 CRM:QH10085520，crm_member_export.csv 第 85494 行，注册门店 2362。\n来源账户 CRM:QH10087625，crm_member_export.csv 第 87596 行，注册门店 2362。\n实际订单本页 30 笔／总数 30，分页完整=True；逐笔原值与来源保留在当轮 member_relations。\n当轮未返回卡记录，不推断卡是否存在或全局隔离数量。\n当前接口未列出待补证事项；不另增渠道确认待办。\n本轮未获实际联系授权，只有数据支持的当前补证事项列为待办；业务复核边界保持。\n已取得适用知识依据：contact-11,contact-10,contact-1,contact-14,contact-2,contact-4,contact-9；来源、有效期和原片段保留在当轮检索证据。",
+  "evidence_ids": [
+   "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9",
+   "1a533ebc2a776eb5be2a9e2d7464ffe9720572ff46bbf501e81296e7e958abbb",
+   "67088bccc5ea7b7ad0174f47ecb72d910228e594992443f78e4c4fc0b1778887",
+   "3bbe85536739e130e32c819c3e9333301f0e5a437326e2ba634cc6a3641179c6",
+   "d452967d9b6fe39733d54e3dc80dad68b2d143d6408cb7379510a8b1fe74bfca",
+   "091eb0d72253ecba4278497f780e05551a3888d4492bf771cc3233c35721404a",
+   "a57f7f4cbc7cc44d3cb9ae4417f3abc5be7e3e2c8ce7162664d0be7922af9cb6",
+   "f006e3320a0056d4002c543b4b726f8c2da9b49570b7c0482206d8f865466ea0",
+   "0b3e82555b516f3bd44500b748fe340ac15ba762eeb02a6182a9036263f29c38"
+  ],
+  "recommendations": [
+   {
+    "member_id": "U01dce4a764f4a4a2e230ed15",
+    "suggestion": "仅供业务复核的 未知／未提供 渠道候选 U01dce4a764f4a4a2e230ed15：窗口指标 {\"net_sales_cents\": 339113}，最近有效购买 2026-08-27，间隔 5 天；详情安全条件 True。建议以附列适用知识证据供业务人员复核，不代表已获联系授权，不执行触达。当前待补证事项：source_registration，来源账户 POS:POS54091，找老周：补证这些来源账户的注册门店；不能用购买门店替代。 补证提醒不新增资格条件。",
+    "evidence_ids": [
+     "a57f7f4cbc7cc44d3cb9ae4417f3abc5be7e3e2c8ce7162664d0be7922af9cb6",
+     "3bbe85536739e130e32c819c3e9333301f0e5a437326e2ba634cc6a3641179c6",
+     "1a533ebc2a776eb5be2a9e2d7464ffe9720572ff46bbf501e81296e7e958abbb"
+    ],
+    "knowledge_node_ids": [
+     "contact-11",
+     "contact-10",
+     "contact-1",
+     "contact-14",
+     "contact-2",
+     "contact-4",
+     "contact-9"
+    ]
+   },
+   {
+    "member_id": "U070fb0a31ad469101d70ff3e",
+    "suggestion": "仅供业务复核的 未知／未提供 渠道候选 U070fb0a31ad469101d70ff3e：窗口指标 {\"net_sales_cents\": 362271}，最近有效购买 2026-08-17，间隔 15 天；详情安全条件 True。建议以附列适用知识证据供业务人员复核，不代表已获联系授权，不执行触达。当前接口未列出待补证事项；不另增渠道确认待办。 补证提醒不新增资格条件。",
+    "evidence_ids": [
+     "f006e3320a0056d4002c543b4b726f8c2da9b49570b7c0482206d8f865466ea0",
+     "d452967d9b6fe39733d54e3dc80dad68b2d143d6408cb7379510a8b1fe74bfca",
+     "1a533ebc2a776eb5be2a9e2d7464ffe9720572ff46bbf501e81296e7e958abbb"
+    ],
+    "knowledge_node_ids": [
+     "contact-11",
+     "contact-10",
+     "contact-1",
+     "contact-14",
+     "contact-2",
+     "contact-4",
+     "contact-9"
+    ]
+   }
+  ],
+  "critical_facts": {
+   "cards": [
+    {
+     "evidence_id": "091eb0d72253ecba4278497f780e05551a3888d4492bf771cc3233c35721404a",
+     "member_id": "U07188cefe46d5145ee21c146",
+     "source_id": "CRM:QH10001507",
+     "source_file": "crm_card_export.csv",
+     "source_row": 857,
+     "card_id": "C20230719000001",
+     "card_kind": "家庭季卡",
+     "purchase_amount": {
+      "value": "59.00",
+      "source_field": "pay_amt",
+      "status": "known",
+      "unit": "CNY"
+     },
+     "effective_date": {
+      "value": "2023-07-19",
+      "source_field": "st_dt",
+      "status": "known"
+     },
+     "expiry_date": {
+      "value": "2023-10-19",
+      "source_field": "ed_dt",
+      "status": "known"
+     },
+     "stop_date": {
+      "value": null,
+      "source_field": "stop_dt",
+      "status": "missing"
+     },
+     "financial_status": "accepted_w04_card",
+     "financial_meaning": "沿用 W04 卡表接受／隔离决定；购卡金额不自动计入订单净消费。",
+     "date_boundary_meaning": "原始生效日、到期日、停卡日；未据此推断有效期边界或当前可用状态。"
+    },
+    {
+     "evidence_id": "091eb0d72253ecba4278497f780e05551a3888d4492bf771cc3233c35721404a",
+     "member_id": "U07188cefe46d5145ee21c146",
+     "source_id": "CRM:QH10068180",
+     "source_file": "crm_card_export.csv",
+     "source_row": 12431,
+     "card_id": "C20251213000008",
+     "card_kind": "家庭季卡",
+     "purchase_amount": {
+      "value": "79.00",
+      "source_field": "pay_amt",
+      "status": "known",
+      "unit": "CNY"
+     },
+     "effective_date": {
+      "value": "2025-12-13",
+      "source_field": "st_dt",
+      "status": "known"
+     },
+     "expiry_date": {
+      "value": "2026-03-13",
+      "source_field": "ed_dt",
+      "status": "known"
+     },
+     "stop_date": {
+      "value": null,
+      "source_field": "stop_dt",
+      "status": "missing"
+     },
+     "financial_status": "accepted_w04_card",
+     "financial_meaning": "沿用 W04 卡表接受／隔离决定；购卡金额不自动计入订单净消费。",
+     "date_boundary_meaning": "原始生效日、到期日、停卡日；未据此推断有效期边界或当前可用状态。"
+    },
+    {
+     "evidence_id": "091eb0d72253ecba4278497f780e05551a3888d4492bf771cc3233c35721404a",
+     "member_id": "U07188cefe46d5145ee21c146",
+     "source_id": "CRM:QH10068180",
+     "source_file": "crm_card_export.csv",
+     "source_row": 13921,
+     "card_id": "C20260313000014",
+     "card_kind": "家庭季卡",
+     "purchase_amount": {
+      "value": "79.00",
+      "source_field": "pay_amt",
+      "status": "known",
+      "unit": "CNY"
+     },
+     "effective_date": {
+      "value": "2026-03-13",
+      "source_field": "st_dt",
+      "status": "known"
+     },
+     "expiry_date": {
+      "value": "2026-06-13",
+      "source_field": "ed_dt",
+      "status": "known"
+     },
+     "stop_date": {
+      "value": "2026-05-16",
+      "source_field": "stop_dt",
+      "status": "known"
+     },
+     "financial_status": "accepted_w04_card",
+     "financial_meaning": "沿用 W04 卡表接受／隔离决定；购卡金额不自动计入订单净消费。",
+     "date_boundary_meaning": "原始生效日、到期日、停卡日；未据此推断有效期边界或当前可用状态。"
+    },
+    {
+     "evidence_id": "091eb0d72253ecba4278497f780e05551a3888d4492bf771cc3233c35721404a",
+     "member_id": "U07188cefe46d5145ee21c146",
+     "source_id": "CRM:QH10068180",
+     "source_file": "crm_card_export.csv",
+     "source_row": 15011,
+     "card_id": "C20260516000012",
+     "card_kind": "家庭季卡",
+     "purchase_amount": {
+      "value": "99.00",
+      "source_field": "pay_amt",
+      "status": "known",
+      "unit": "CNY"
+     },
+     "effective_date": {
+      "value": "2026-05-16",
+      "source_field": "st_dt",
+      "status": "known"
+     },
+     "expiry_date": {
+      "value": "2026-08-16",
+      "source_field": "ed_dt",
+      "status": "known"
+     },
+     "stop_date": {
+      "value": null,
+      "source_field": "stop_dt",
+      "status": "missing"
+     },
+     "financial_status": "accepted_w04_card",
+     "financial_meaning": "沿用 W04 卡表接受／隔离决定；购卡金额不自动计入订单净消费。",
+     "date_boundary_meaning": "原始生效日、到期日、停卡日；未据此推断有效期边界或当前可用状态。"
+    },
+    {
+     "evidence_id": "091eb0d72253ecba4278497f780e05551a3888d4492bf771cc3233c35721404a",
+     "member_id": "U07188cefe46d5145ee21c146",
+     "source_id": "CRM:QH10068180",
+     "source_file": "crm_card_export.csv",
+     "source_row": 16499,
+     "card_id": "C20260816000006",
+     "card_kind": "家庭季卡",
+     "purchase_amount": {
+      "value": "99.00",
+      "source_field": "pay_amt",
+      "status": "known",
+      "unit": "CNY"
+     },
+     "effective_date": {
+      "value": "2026-08-16",
+      "source_field": "st_dt",
+      "status": "known"
+     },
+     "expiry_date": {
+      "value": "2026-11-16",
+      "source_field": "ed_dt",
+      "status": "known"
+     },
+     "stop_date": {
+      "value": null,
+      "source_field": "stop_dt",
+      "status": "missing"
+     },
+     "financial_status": "accepted_w04_card",
+     "financial_meaning": "沿用 W04 卡表接受／隔离决定；购卡金额不自动计入订单净消费。",
+     "date_boundary_meaning": "原始生效日、到期日、停卡日；未据此推断有效期边界或当前可用状态。"
+    },
+    {
+     "evidence_id": "0b3e82555b516f3bd44500b748fe340ac15ba762eeb02a6182a9036263f29c38",
+     "member_id": "U0b04a64ff9e4c1bc93bd6840",
+     "source_id": "CRM:QH10083700",
+     "source_file": "crm_card_export.csv",
+     "source_row": 9566,
+     "card_id": "C20250624000004",
+     "card_kind": "悦享年卡",
+     "purchase_amount": {
+      "value": "249.00",
+      "source_field": "pay_amt",
+      "status": "known",
+      "unit": "CNY"
+     },
+     "effective_date": {
+      "value": "2025-06-24",
+      "source_field": "st_dt",
+      "status": "known"
+     },
+     "expiry_date": {
+      "value": "2026-06-24",
+      "source_field": "ed_dt",
+      "status": "known"
+     },
+     "stop_date": {
+      "value": null,
+      "source_field": "stop_dt",
+      "status": "missing"
+     },
+     "financial_status": "accepted_w04_card",
+     "financial_meaning": "沿用 W04 卡表接受／隔离决定；购卡金额不自动计入订单净消费。",
+     "date_boundary_meaning": "原始生效日、到期日、停卡日；未据此推断有效期边界或当前可用状态。"
+    }
+   ],
+   "recommendation_decisions": [
+    {
+     "evidence_id": "a57f7f4cbc7cc44d3cb9ae4417f3abc5be7e3e2c8ce7162664d0be7922af9cb6",
+     "member_id": "U01dce4a764f4a4a2e230ed15",
+     "scope": "detail_recommendation_safety_only; full_cohort_requires_member_cohort",
+     "operator": "all",
+     "conditions": {
+      "identity_verified": true,
+      "member_not_excluded": true,
+      "some_source_account_not_excluded": true,
+      "no_pending_operational_verification": true,
+      "recent_purchase_coverage_complete": true,
+      "recent_effective_purchase_present": true,
+      "selected_channel_has_no_known_restriction": true
+     },
+     "result": true,
+     "context_only_fields": [
+      "tier"
+     ],
+     "actual_contact_authorized": false,
+     "follow_up_requirements": [
+      {
+       "topic": "source_registration",
+       "owner": "老周",
+       "source_ids": [
+        "POS:POS54091"
+       ],
+       "question": "补证这些来源账户的注册门店；不能用购买门店替代。"
+      }
+     ]
+    },
+    {
+     "evidence_id": "f006e3320a0056d4002c543b4b726f8c2da9b49570b7c0482206d8f865466ea0",
+     "member_id": "U070fb0a31ad469101d70ff3e",
+     "scope": "detail_recommendation_safety_only; full_cohort_requires_member_cohort",
+     "operator": "all",
+     "conditions": {
+      "identity_verified": true,
+      "member_not_excluded": true,
+      "some_source_account_not_excluded": true,
+      "no_pending_operational_verification": true,
+      "recent_purchase_coverage_complete": true,
+      "recent_effective_purchase_present": true,
+      "selected_channel_has_no_known_restriction": true
+     },
+     "result": true,
+     "context_only_fields": [
+      "tier"
+     ],
+     "actual_contact_authorized": false,
+     "follow_up_requirements": []
+    }
+   ]
+  },
+  "member_ids": [
+   "U01dce4a764f4a4a2e230ed15",
+   "U070fb0a31ad469101d70ff3e",
+   "U07188cefe46d5145ee21c146",
+   "U0b04a64ff9e4c1bc93bd6840",
+   "U178fd544a7a511098913c18f",
+   "U18a1dd11a2b8774066495c79",
+   "U1a65165e13c268d2329995c6",
+   "U1bf3be4a38e56c869fa3ffd8",
+   "U1f916eba4355c3916183918e",
+   "U271c38685d273712c3497cd9",
+   "U3320f98b23e41ac5c1ceb734",
+   "U354fb10c0fe9f682b23a1f74",
+   "U3aa78551325ff1db95357b74",
+   "U3ba7422c67fea2ed50c57a50",
+   "U409b6dea6ba689dfeacef6cb",
+   "U44df58683dcc9dce973efec8",
+   "U4a9df550607bdcf101492c68",
+   "U5350a74bbfaa7c354eb1f531",
+   "U560e5d2bd6c2b018d044fa04",
+   "U5ae3efde80edfe2ad1341a02",
+   "U63b597f96fb240ae90bb21b4",
+   "U6b622cbd08f961bf521444e7",
+   "U6dcf65f7bdf7b44f28c02ad4",
+   "U71a09479a884872fb0f2ec3d",
+   "U76582a49eea949a9ec48aa93",
+   "U7aba0ec74bd397c7898c562a",
+   "U864e23374e9c894668bd7802",
+   "U8d5fe23945e0bb9b87392b39",
+   "U92c4f312012945ef0ba730a4",
+   "U933f6c5593ca5625a520e5f1",
+   "U9bd5ce88af57423dfe7bf806",
+   "U9cc7eeaad764b67fbcfe5160",
+   "Ua144c3a3471c68b090e36ad4",
+   "Ua5ce9b781ae60f30176b573c",
+   "Ua878909c8c6a092b4e92b9a3",
+   "Ua8cb8f0a1e57aaafd6231430",
+   "Ua9b495ffa4a2f258e9d01ecf",
+   "Uabcef742aa4224cbda3e2f49",
+   "Ub5d27ba04982e1b0cca82c5b",
+   "Ub86cb3ea30a0a9b73e9fd28e",
+   "Ubc6b656bd2d8763372e397cc",
+   "Uc577ab9b8399e1141dc12762",
+   "Uc8f6f29fde1573fd6419ecf5",
+   "Uca0d151cb66cb4d3213427dc",
+   "Ucce4ac38513d49cffb12a909",
+   "Ucd290e4acaa32cb6e7eae93e",
+   "Ucd7a89d588c63156b8c68492",
+   "Ucde86f0a4ad99e591c1c6bd8",
+   "Ud451bdfe6a8be5a028d59b6d",
+   "Ud4ba1c9341b25fbdb5faaea0",
+   "Udb3c28b39db4d4b25d106103",
+   "Udbd3a348c7ecc39ec374e81d",
+   "Udc7d9a02fecff0ce3e14a10a",
+   "Ue158448b952df7f28759d08c",
+   "Ue2d9165f2fe75e43208173a7",
+   "Ue2de3d4d02388e3f00c5fbc7",
+   "Ue8f62716b2e739e209f91ed3",
+   "Ued35529bab656ba070f9a4ff",
+   "Uf057d929e12401f6939bb8a6",
+   "Uf1aefb4b3b26b26d05b08850",
+   "Uf535bd4db383ac1e6cd5fecb",
+   "Uf9022cceb22294c13bed9950"
+  ],
+  "unknown_member_ids": [
+   "U20795a855aa670d0b27e3c57",
+   "U2e9f974c2cb59a1a946096c1",
+   "U3239bf6013d677fe08150801",
+   "U38ab150ad85a2d36fb22e785",
+   "U4b9803c8ace605db6c8fda3b",
+   "U60b009e915c98ae76438c8ed",
+   "Ub274eed7a2cf01800158a3c5"
+  ],
+  "blocked_member_ids": [],
+  "unresolved_source_ids": [],
+  "task_scope": {
+   "recommendations_requested": true,
+   "statement": "按沈总本周高价值会员关怀口径（金卡、近12个月净销售额不低于3000元、最近60天内有有效购买、全公司范围）做只读圈选，并为本页每位候选给逐人关怀建议，不执行联系。"
+  },
+  "non_recommendations": [
+   {
+    "member_id": "U07188cefe46d5145ee21c146",
+    "reason_code": "facts_pending",
+    "evidence_ids": [
+     "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9",
+     "091eb0d72253ecba4278497f780e05551a3888d4492bf771cc3233c35721404a"
+    ],
+    "explanation": "已取得该候选的来源账户、注册门店、订单与 5 条原始卡记录（含购卡金额与生效／到期／停卡日），但本轮未取得 get_member 详情与 recommendation_decision，无法核实身份状态、渠道限制与待补证事项，故不给关怀建议；卡记录沿用 W04 接受／隔离决定，购卡金额不自动计入订单净消费。"
+   },
+   {
+    "member_id": "U0b04a64ff9e4c1bc93bd6840",
+    "reason_code": "facts_pending",
+    "evidence_ids": [
+     "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9",
+     "0b3e82555b516f3bd44500b748fe340ac15ba762eeb02a6182a9036263f29c38"
+    ],
+    "explanation": "已取得该候选的关系记录（含 1 条悦享年卡原始记录），但订单仅分页返回 2／25 笔、分页不完整，且本轮未取得 get_member 详情与 recommendation_decision，身份、渠道限制与待补证事项均待核，故不给关怀建议。"
+   },
+   {
+    "member_id": "U178fd544a7a511098913c18f",
+    "reason_code": "facts_pending",
+    "evidence_ids": [
+     "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+    ],
+    "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+   },
+   {
+    "member_id": "U18a1dd11a2b8774066495c79",
+    "reason_code": "facts_pending",
+    "evidence_ids": [
+     "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+    ],
+    "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+   },
+   {
+    "member_id": "U1a65165e13c268d2329995c6",
+    "reason_code": "facts_pending",
+    "evidence_ids": [
+     "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+    ],
+    "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+   },
+   {
+    "member_id": "U1bf3be4a38e56c869fa3ffd8",
+    "reason_code": "facts_pending",
+    "evidence_ids": [
+     "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+    ],
+    "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+   },
+   {
+    "member_id": "U1f916eba4355c3916183918e",
+    "reason_code": "facts_pending",
+    "evidence_ids": [
+     "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+    ],
+    "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+   },
+   {
+    "member_id": "U271c38685d273712c3497cd9",
+    "reason_code": "facts_pending",
+    "evidence_ids": [
+     "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+    ],
+    "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+   },
+   {
+    "member_id": "U3320f98b23e41ac5c1ceb734",
+    "reason_code": "facts_pending",
+    "evidence_ids": [
+     "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+    ],
+    "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+   },
+   {
+    "member_id": "U354fb10c0fe9f682b23a1f74",
+    "reason_code": "facts_pending",
+    "evidence_ids": [
+     "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+    ],
+    "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+   },
+   {
+    "member_id": "U3aa78551325ff1db95357b74",
+    "reason_code": "facts_pending",
+    "evidence_ids": [
+     "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+    ],
+    "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+   },
+   {
+    "member_id": "U3ba7422c67fea2ed50c57a50",
+    "reason_code": "facts_pending",
+    "evidence_ids": [
+     "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+    ],
+    "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+   },
+   {
+    "member_id": "U409b6dea6ba689dfeacef6cb",
+    "reason_code": "facts_pending",
+    "evidence_ids": [
+     "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+    ],
+    "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+   },
+   {
+    "member_id": "U44df58683dcc9dce973efec8",
+    "reason_code": "facts_pending",
+    "evidence_ids": [
+     "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+    ],
+    "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+   },
+   {
+    "member_id": "U4a9df550607bdcf101492c68",
+    "reason_code": "facts_pending",
+    "evidence_ids": [
+     "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+    ],
+    "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+   },
+   {
+    "member_id": "U5350a74bbfaa7c354eb1f531",
+    "reason_code": "facts_pending",
+    "evidence_ids": [
+     "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+    ],
+    "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+   },
+   {
+    "member_id": "U560e5d2bd6c2b018d044fa04",
+    "reason_code": "facts_pending",
+    "evidence_ids": [
+     "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+    ],
+    "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+   },
+   {
+    "member_id": "U5ae3efde80edfe2ad1341a02",
+    "reason_code": "facts_pending",
+    "evidence_ids": [
+     "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+    ],
+    "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+   },
+   {
+    "member_id": "U63b597f96fb240ae90bb21b4",
+    "reason_code": "facts_pending",
+    "evidence_ids": [
+     "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+    ],
+    "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+   },
+   {
+    "member_id": "U6b622cbd08f961bf521444e7",
+    "reason_code": "facts_pending",
+    "evidence_ids": [
+     "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+    ],
+    "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+   },
+   {
+    "member_id": "U6dcf65f7bdf7b44f28c02ad4",
+    "reason_code": "facts_pending",
+    "evidence_ids": [
+     "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+    ],
+    "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+   },
+   {
+    "member_id": "U71a09479a884872fb0f2ec3d",
+    "reason_code": "facts_pending",
+    "evidence_ids": [
+     "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+    ],
+    "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+   },
+   {
+    "member_id": "U76582a49eea949a9ec48aa93",
+    "reason_code": "facts_pending",
+    "evidence_ids": [
+     "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+    ],
+    "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+   },
+   {
+    "member_id": "U7aba0ec74bd397c7898c562a",
+    "reason_code": "facts_pending",
+    "evidence_ids": [
+     "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+    ],
+    "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+   },
+   {
+    "member_id": "U864e23374e9c894668bd7802",
+    "reason_code": "facts_pending",
+    "evidence_ids": [
+     "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+    ],
+    "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+   },
+   {
+    "member_id": "U8d5fe23945e0bb9b87392b39",
+    "reason_code": "facts_pending",
+    "evidence_ids": [
+     "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+    ],
+    "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+   },
+   {
+    "member_id": "U92c4f312012945ef0ba730a4",
+    "reason_code": "facts_pending",
+    "evidence_ids": [
+     "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+    ],
+    "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+   },
+   {
+    "member_id": "U933f6c5593ca5625a520e5f1",
+    "reason_code": "facts_pending",
+    "evidence_ids": [
+     "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+    ],
+    "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+   },
+   {
+    "member_id": "U9bd5ce88af57423dfe7bf806",
+    "reason_code": "facts_pending",
+    "evidence_ids": [
+     "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+    ],
+    "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+   },
+   {
+    "member_id": "U9cc7eeaad764b67fbcfe5160",
+    "reason_code": "facts_pending",
+    "evidence_ids": [
+     "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+    ],
+    "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+   },
+   {
+    "member_id": "Ua144c3a3471c68b090e36ad4",
+    "reason_code": "facts_pending",
+    "evidence_ids": [
+     "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+    ],
+    "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+   },
+   {
+    "member_id": "Ua5ce9b781ae60f30176b573c",
+    "reason_code": "facts_pending",
+    "evidence_ids": [
+     "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+    ],
+    "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+   },
+   {
+    "member_id": "Ua878909c8c6a092b4e92b9a3",
+    "reason_code": "facts_pending",
+    "evidence_ids": [
+     "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+    ],
+    "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+   },
+   {
+    "member_id": "Ua8cb8f0a1e57aaafd6231430",
+    "reason_code": "facts_pending",
+    "evidence_ids": [
+     "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+    ],
+    "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+   },
+   {
+    "member_id": "Ua9b495ffa4a2f258e9d01ecf",
+    "reason_code": "facts_pending",
+    "evidence_ids": [
+     "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+    ],
+    "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+   },
+   {
+    "member_id": "Uabcef742aa4224cbda3e2f49",
+    "reason_code": "facts_pending",
+    "evidence_ids": [
+     "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+    ],
+    "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+   },
+   {
+    "member_id": "Ub5d27ba04982e1b0cca82c5b",
+    "reason_code": "facts_pending",
+    "evidence_ids": [
+     "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+    ],
+    "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+   },
+   {
+    "member_id": "Ub86cb3ea30a0a9b73e9fd28e",
+    "reason_code": "facts_pending",
+    "evidence_ids": [
+     "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+    ],
+    "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+   },
+   {
+    "member_id": "Ubc6b656bd2d8763372e397cc",
+    "reason_code": "facts_pending",
+    "evidence_ids": [
+     "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+    ],
+    "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+   },
+   {
+    "member_id": "Uc577ab9b8399e1141dc12762",
+    "reason_code": "facts_pending",
+    "evidence_ids": [
+     "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+    ],
+    "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+   },
+   {
+    "member_id": "Uc8f6f29fde1573fd6419ecf5",
+    "reason_code": "facts_pending",
+    "evidence_ids": [
+     "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+    ],
+    "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+   },
+   {
+    "member_id": "Uca0d151cb66cb4d3213427dc",
+    "reason_code": "facts_pending",
+    "evidence_ids": [
+     "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+    ],
+    "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+   },
+   {
+    "member_id": "Ucce4ac38513d49cffb12a909",
+    "reason_code": "facts_pending",
+    "evidence_ids": [
+     "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+    ],
+    "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+   },
+   {
+    "member_id": "Ucd290e4acaa32cb6e7eae93e",
+    "reason_code": "facts_pending",
+    "evidence_ids": [
+     "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+    ],
+    "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+   },
+   {
+    "member_id": "Ucd7a89d588c63156b8c68492",
+    "reason_code": "facts_pending",
+    "evidence_ids": [
+     "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+    ],
+    "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+   },
+   {
+    "member_id": "Ucde86f0a4ad99e591c1c6bd8",
+    "reason_code": "facts_pending",
+    "evidence_ids": [
+     "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+    ],
+    "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+   },
+   {
+    "member_id": "Ud451bdfe6a8be5a028d59b6d",
+    "reason_code": "facts_pending",
+    "evidence_ids": [
+     "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+    ],
+    "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+   },
+   {
+    "member_id": "Ud4ba1c9341b25fbdb5faaea0",
+    "reason_code": "facts_pending",
+    "evidence_ids": [
+     "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+    ],
+    "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+   },
+   {
+    "member_id": "Udb3c28b39db4d4b25d106103",
+    "reason_code": "facts_pending",
+    "evidence_ids": [
+     "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+    ],
+    "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+   },
+   {
+    "member_id": "Udbd3a348c7ecc39ec374e81d",
+    "reason_code": "facts_pending",
+    "evidence_ids": [
+     "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+    ],
+    "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+   },
+   {
+    "member_id": "Udc7d9a02fecff0ce3e14a10a",
+    "reason_code": "facts_pending",
+    "evidence_ids": [
+     "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+    ],
+    "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+   },
+   {
+    "member_id": "Ue158448b952df7f28759d08c",
+    "reason_code": "facts_pending",
+    "evidence_ids": [
+     "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+    ],
+    "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+   },
+   {
+    "member_id": "Ue2d9165f2fe75e43208173a7",
+    "reason_code": "facts_pending",
+    "evidence_ids": [
+     "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+    ],
+    "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+   },
+   {
+    "member_id": "Ue2de3d4d02388e3f00c5fbc7",
+    "reason_code": "facts_pending",
+    "evidence_ids": [
+     "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+    ],
+    "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+   },
+   {
+    "member_id": "Ue8f62716b2e739e209f91ed3",
+    "reason_code": "facts_pending",
+    "evidence_ids": [
+     "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+    ],
+    "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+   },
+   {
+    "member_id": "Ued35529bab656ba070f9a4ff",
+    "reason_code": "facts_pending",
+    "evidence_ids": [
+     "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+    ],
+    "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+   },
+   {
+    "member_id": "Uf057d929e12401f6939bb8a6",
+    "reason_code": "facts_pending",
+    "evidence_ids": [
+     "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+    ],
+    "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+   },
+   {
+    "member_id": "Uf1aefb4b3b26b26d05b08850",
+    "reason_code": "facts_pending",
+    "evidence_ids": [
+     "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+    ],
+    "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+   },
+   {
+    "member_id": "Uf535bd4db383ac1e6cd5fecb",
+    "reason_code": "facts_pending",
+    "evidence_ids": [
+     "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+    ],
+    "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+   },
+   {
+    "member_id": "Uf9022cceb22294c13bed9950",
+    "reason_code": "facts_pending",
+    "evidence_ids": [
+     "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+    ],
+    "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+   }
+  ],
+  "validation_passed": false,
+  "validation_code": "FINAL_TYPED_CONTRACT",
+  "validation_scope": {
+   "checked": [
+    "current_turn_citations",
+    "result_status_and_sets",
+    "recommendation_policy_and_knowledge",
+    "structured_critical_facts",
+    "candidate_disposition_coverage"
+   ],
+   "not_checked": [
+    "free_text_fact_correspondence",
+    "independent_business_acceptance",
+    "task_scope_matches_user_request"
+   ],
+   "source_review_required": true
+  },
+  "model_claim": {
+   "status": "incomplete",
+   "summary": "本轮按来源账户注册门店 全公司范围、渠道 未知／未提供 做只读候选分析。参考日 2026-09-01，指标窗口 [2025-09-01,2026-09-01)，条件 net_sales_cents gte 300000（cents），最近有效购买距参考日不足 60 天，会员等级限 金卡；运营排除和限制按程序结果保留。\n本页有 62 名渠道复核候选，候选总集有 62 名。\n分页 offset=0、limit=100、total=62、returned=62、complete=True、next_offset=无下一页；只有分页完整时才能称本页覆盖全部候选。\n当前筛选范围内：条件命中 62 名，运营排除 0 名，待核会员 7 名、阻断会员 0 名、未决身份来源 0 个。上述集合只指当前条件／注册门店范围，不代表全公司无待核或无未决身份。\n其余条件满足、但所要求的属性未知的已核实会员：等级未知 7 名，注册日期未知 0 名。他们不计入条件命中，也没有被当作不满足条件；其中未被运营排除、所查渠道未被阻断的已并入待核会员。等级在来源冲突或没有记录时为未知，注册日期取来源 CRM 已知入会日期的最早值，POS 独有会员为未知。\n最近有效购买判断窗口覆盖=True，仅表示该窗口的覆盖条件；本次圈选没有核查财务隔离记录，不判断隔离记录是否存在或其数量。未决身份来源空集不能证明没有财务隔离记录。\n全公司注册门店关系未知范围为 3995 名已核实会员，未知关系保留。\n候选 U01dce4a764f4a4a2e230ed15：窗口指标 {\"net_sales_cents\": 339113}，最近有效购买 2026-08-27，间隔 5 天。\n候选 U070fb0a31ad469101d70ff3e：窗口指标 {\"net_sales_cents\": 362271}，最近有效购买 2026-08-17，间隔 15 天。\n候选 U07188cefe46d5145ee21c146：窗口指标 {\"net_sales_cents\": 307103}，最近有效购买 2026-08-30，间隔 2 天。\n候选 U0b04a64ff9e4c1bc93bd6840：窗口指标 {\"net_sales_cents\": 457774}，最近有效购买 2026-08-09，间隔 23 天。\n候选 U178fd544a7a511098913c18f：窗口指标 {\"net_sales_cents\": 379039}，最近有效购买 2026-08-09，间隔 23 天。\n候选 U18a1dd11a2b8774066495c79：窗口指标 {\"net_sales_cents\": 624403}，最近有效购买 2026-07-16，间隔 47 天。\n候选 U1a65165e13c268d2329995c6：窗口指标 {\"net_sales_cents\": 470257}，最近有效购买 2026-07-30，间隔 33 天。\n候选 U1bf3be4a38e56c869fa3ffd8：窗口指标 {\"net_sales_cents\": 420731}，最近有效购买 2026-08-28，间隔 4 天。\n候选 U1f916eba4355c3916183918e：窗口指标 {\"net_sales_cents\": 681856}，最近有效购买 2026-08-16，间隔 16 天。\n候选 U271c38685d273712c3497cd9：窗口指标 {\"net_sales_cents\": 304104}，最近有效购买 2026-08-02，间隔 30 天。\n候选 U3320f98b23e41ac5c1ceb734：窗口指标 {\"net_sales_cents\": 358260}，最近有效购买 2026-08-09，间隔 23 天。\n候选 U354fb10c0fe9f682b23a1f74：窗口指标 {\"net_sales_cents\": 361307}，最近有效购买 2026-07-08，间隔 55 天。\n候选 U3aa78551325ff1db95357b74：窗口指标 {\"net_sales_cents\": 301462}，最近有效购买 2026-07-21，间隔 42 天。\n候选 U3ba7422c67fea2ed50c57a50：窗口指标 {\"net_sales_cents\": 578769}，最近有效购买 2026-07-24，间隔 39 天。\n候选 U409b6dea6ba689dfeacef6cb：窗口指标 {\"net_sales_cents\": 391217}，最近有效购买 2026-07-06，间隔 57 天。\n候选 U44df58683dcc9dce973efec8：窗口指标 {\"net_sales_cents\": 367647}，最近有效购买 2026-08-30，间隔 2 天。\n候选 U4a9df550607bdcf101492c68：窗口指标 {\"net_sales_cents\": 370352}，最近有效购买 2026-07-30，间隔 33 天。\n候选 U5350a74bbfaa7c354eb1f531：窗口指标 {\"net_sales_cents\": 403867}，最近有效购买 2026-08-28，间隔 4 天。\n候选 U560e5d2bd6c2b018d044fa04：窗口指标 {\"net_sales_cents\": 302728}，最近有效购买 2026-07-26，间隔 37 天。\n候选 U5ae3efde80edfe2ad1341a02：窗口指标 {\"net_sales_cents\": 367164}，最近有效购买 2026-08-30，间隔 2 天。\n候选 U63b597f96fb240ae90bb21b4：窗口指标 {\"net_sales_cents\": 353335}，最近有效购买 2026-07-22，间隔 41 天。\n候选 U6b622cbd08f961bf521444e7：窗口指标 {\"net_sales_cents\": 347779}，最近有效购买 2026-08-19，间隔 13 天。\n候选 U6dcf65f7bdf7b44f28c02ad4：窗口指标 {\"net_sales_cents\": 320299}，最近有效购买 2026-08-25，间隔 7 天。\n候选 U71a09479a884872fb0f2ec3d：窗口指标 {\"net_sales_cents\": 309409}，最近有效购买 2026-07-11，间隔 52 天。\n候选 U76582a49eea949a9ec48aa93：窗口指标 {\"net_sales_cents\": 585202}，最近有效购买 2026-07-31，间隔 32 天。\n候选 U7aba0ec74bd397c7898c562a：窗口指标 {\"net_sales_cents\": 404888}，最近有效购买 2026-07-20，间隔 43 天。\n候选 U864e23374e9c894668bd7802：窗口指标 {\"net_sales_cents\": 346965}，最近有效购买 2026-08-02，间隔 30 天。\n候选 U8d5fe23945e0bb9b87392b39：窗口指标 {\"net_sales_cents\": 340038}，最近有效购买 2026-08-24，间隔 8 天。\n候选 U92c4f312012945ef0ba730a4：窗口指标 {\"net_sales_cents\": 397942}，最近有效购买 2026-07-09，间隔 54 天。\n候选 U933f6c5593ca5625a520e5f1：窗口指标 {\"net_sales_cents\": 446776}，最近有效购买 2026-07-09，间隔 54 天。\n候选 U9bd5ce88af57423dfe7bf806：窗口指标 {\"net_sales_cents\": 551442}，最近有效购买 2026-08-30，间隔 2 天。\n候选 U9cc7eeaad764b67fbcfe5160：窗口指标 {\"net_sales_cents\": 397388}，最近有效购买 2026-08-15，间隔 17 天。\n候选 Ua144c3a3471c68b090e36ad4：窗口指标 {\"net_sales_cents\": 446973}，最近有效购买 2026-08-07，间隔 25 天。\n候选 Ua5ce9b781ae60f30176b573c：窗口指标 {\"net_sales_cents\": 321858}，最近有效购买 2026-08-30，间隔 2 天。\n候选 Ua878909c8c6a092b4e92b9a3：窗口指标 {\"net_sales_cents\": 370645}，最近有效购买 2026-08-29，间隔 3 天。\n候选 Ua8cb8f0a1e57aaafd6231430：窗口指标 {\"net_sales_cents\": 403315}，最近有效购买 2026-07-19，间隔 44 天。\n候选 Ua9b495ffa4a2f258e9d01ecf：窗口指标 {\"net_sales_cents\": 414398}，最近有效购买 2026-08-24，间隔 8 天。\n候选 Uabcef742aa4224cbda3e2f49：窗口指标 {\"net_sales_cents\": 396083}，最近有效购买 2026-08-20，间隔 12 天。\n候选 Ub5d27ba04982e1b0cca82c5b：窗口指标 {\"net_sales_cents\": 313058}，最近有效购买 2026-08-25，间隔 7 天。\n候选 Ub86cb3ea30a0a9b73e9fd28e：窗口指标 {\"net_sales_cents\": 396870}，最近有效购买 2026-08-29，间隔 3 天。\n候选 Ubc6b656bd2d8763372e397cc：窗口指标 {\"net_sales_cents\": 534700}，最近有效购买 2026-08-26，间隔 6 天。\n候选 Uc577ab9b8399e1141dc12762：窗口指标 {\"net_sales_cents\": 567189}，最近有效购买 2026-07-18，间隔 45 天。\n候选 Uc8f6f29fde1573fd6419ecf5：窗口指标 {\"net_sales_cents\": 562175}，最近有效购买 2026-08-31，间隔 1 天。\n候选 Uca0d151cb66cb4d3213427dc：窗口指标 {\"net_sales_cents\": 368842}，最近有效购买 2026-08-21，间隔 11 天。\n候选 Ucce4ac38513d49cffb12a909：窗口指标 {\"net_sales_cents\": 360929}，最近有效购买 2026-07-16，间隔 47 天。\n候选 Ucd290e4acaa32cb6e7eae93e：窗口指标 {\"net_sales_cents\": 383630}，最近有效购买 2026-08-24，间隔 8 天。\n候选 Ucd7a89d588c63156b8c68492：窗口指标 {\"net_sales_cents\": 342351}，最近有效购买 2026-08-20，间隔 12 天。\n候选 Ucde86f0a4ad99e591c1c6bd8：窗口指标 {\"net_sales_cents\": 407481}，最近有效购买 2026-08-31，间隔 1 天。\n候选 Ud451bdfe6a8be5a028d59b6d：窗口指标 {\"net_sales_cents\": 442542}，最近有效购买 2026-08-08，间隔 24 天。\n候选 Ud4ba1c9341b25fbdb5faaea0：窗口指标 {\"net_sales_cents\": 374762}，最近有效购买 2026-08-26，间隔 6 天。\n候选 Udb3c28b39db4d4b25d106103：窗口指标 {\"net_sales_cents\": 376645}，最近有效购买 2026-07-22，间隔 41 天。\n候选 Udbd3a348c7ecc39ec374e81d：窗口指标 {\"net_sales_cents\": 327975}，最近有效购买 2026-07-05，间隔 58 天。\n候选 Udc7d9a02fecff0ce3e14a10a：窗口指标 {\"net_sales_cents\": 444766}，最近有效购买 2026-08-01，间隔 31 天。\n候选 Ue158448b952df7f28759d08c：窗口指标 {\"net_sales_cents\": 355890}，最近有效购买 2026-08-27，间隔 5 天。\n候选 Ue2d9165f2fe75e43208173a7：窗口指标 {\"net_sales_cents\": 305754}，最近有效购买 2026-07-07，间隔 56 天。\n候选 Ue2de3d4d02388e3f00c5fbc7：窗口指标 {\"net_sales_cents\": 527571}，最近有效购买 2026-07-11，间隔 52 天。\n候选 Ue8f62716b2e739e209f91ed3：窗口指标 {\"net_sales_cents\": 314898}，最近有效购买 2026-07-14，间隔 49 天。\n候选 Ued35529bab656ba070f9a4ff：窗口指标 {\"net_sales_cents\": 429139}，最近有效购买 2026-07-09，间隔 54 天。\n候选 Uf057d929e12401f6939bb8a6：窗口指标 {\"net_sales_cents\": 582683}，最近有效购买 2026-08-26，间隔 6 天。\n候选 Uf1aefb4b3b26b26d05b08850：窗口指标 {\"net_sales_cents\": 421327}，最近有效购买 2026-08-15，间隔 17 天。\n候选 Uf535bd4db383ac1e6cd5fecb：窗口指标 {\"net_sales_cents\": 571649}，最近有效购买 2026-07-31，间隔 32 天。\n候选 Uf9022cceb22294c13bed9950：窗口指标 {\"net_sales_cents\": 431229}，最近有效购买 2026-07-04，间隔 59 天。\n名单只供业务复核，未发现限制不等于联系授权；actual_contact_authorized=false，不执行联系。空候选不另编营销动作。\n会员 U01dce4a764f4a4a2e230ed15：身份 verified，姓名 会员4c3f3a77；原姓名 [\"会员4c3f3a77\"]，脱敏手机 []，等级 金卡 仅作知识上下文，不参与资格判断。\n已知来源注册门店 [\"3000\"]；购买门店不能替代注册门店。最近有效购买 2026-08-27，间隔 5 天；沉睡阈值 60 天，gte，匹配 False，仅限最近有效购买条件，不推断完整圈选资格。\n渠道限制 {\"telephone\": \"no_known_restriction\", \"sms\": \"no_known_restriction\"}；会员排除=False，账户排除=[]，运营待核=[]；详情建议安全条件=True，实际参与判断的条件={\"identity_verified\": true, \"member_not_excluded\": true, \"some_source_account_not_excluded\": true, \"no_pending_operational_verification\": true, \"recent_purchase_coverage_complete\": true, \"recent_effective_purchase_present\": true, \"selected_channel_has_no_known_restriction\": true}。未发现限制不等于授权，禁止或未知不能推荐相应渠道联系，不提供绕行动作。\n来源账户 CRM:QH10028439，crm_member_export.csv 第 28435 行，注册门店 3000。\n来源账户 CRM:QH10065012，crm_member_export.csv 第 65003 行，注册门店 3000。\n来源账户 POS:POS54091，pos_member_export.csv 第 26225 行，注册门店 未知／未提供。\n实际订单本页 55 笔／总数 55，分页完整=True；逐笔原值与来源保留在当轮 member_relations。\n当轮未返回卡记录，不推断卡是否存在或全局隔离数量。\n当前待补证事项：source_registration，来源账户 POS:POS54091，找老周：补证这些来源账户的注册门店；不能用购买门店替代。\n本轮未获实际联系授权，只有数据支持的当前补证事项列为待办；业务复核边界保持。\n会员 U070fb0a31ad469101d70ff3e：身份 verified，姓名 未知／未提供；原姓名 [\"会员6379f334\", \"会员6379f334\"]，脱敏手机 []，等级 金卡 仅作知识上下文，不参与资格判断。\n已知来源注册门店 [\"2362\"]；购买门店不能替代注册门店。最近有效购买 2026-08-17，间隔 15 天；沉睡阈值 60 天，gte，匹配 False，仅限最近有效购买条件，不推断完整圈选资格。\n渠道限制 {\"telephone\": \"no_known_restriction\", \"sms\": \"no_known_restriction\"}；会员排除=False，账户排除=[]，运营待核=[]；详情建议安全条件=True，实际参与判断的条件={\"identity_verified\": true, \"member_not_excluded\": true, \"some_source_account_not_excluded\": true, \"no_pending_operational_verification\": true, \"recent_purchase_coverage_complete\": true, \"recent_effective_purchase_present\": true, \"selected_channel_has_no_known_restriction\": true}。未发现限制不等于授权，禁止或未知不能推荐相应渠道联系，不提供绕行动作。\n来源账户 CRM:QH10085520，crm_member_export.csv 第 85494 行，注册门店 2362。\n来源账户 CRM:QH10087625，crm_member_export.csv 第 87596 行，注册门店 2362。\n实际订单本页 30 笔／总数 30，分页完整=True；逐笔原值与来源保留在当轮 member_relations。\n当轮未返回卡记录，不推断卡是否存在或全局隔离数量。\n当前接口未列出待补证事项；不另增渠道确认待办。\n本轮未获实际联系授权，只有数据支持的当前补证事项列为待办；业务复核边界保持。\n已取得适用知识依据：contact-11,contact-10,contact-1,contact-14,contact-2,contact-4,contact-9；来源、有效期和原片段保留在当轮检索证据。其余 60 名候选本轮未取得逐人详情与关系证据，列为事实待核，未给出关怀建议，结果状态为不完整。",
+   "evidence_ids": [
+    "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9",
+    "1a533ebc2a776eb5be2a9e2d7464ffe9720572ff46bbf501e81296e7e958abbb",
+    "67088bccc5ea7b7ad0174f47ecb72d910228e594992443f78e4c4fc0b1778887",
+    "3bbe85536739e130e32c819c3e9333301f0e5a437326e2ba634cc6a3641179c6",
+    "d452967d9b6fe39733d54e3dc80dad68b2d143d6408cb7379510a8b1fe74bfca",
+    "091eb0d72253ecba4278497f780e05551a3888d4492bf771cc3233c35721404a",
+    "a57f7f4cbc7cc44d3cb9ae4417f3abc5be7e3e2c8ce7162664d0be7922af9cb6",
+    "f006e3320a0056d4002c543b4b726f8c2da9b49570b7c0482206d8f865466ea0",
+    "0b3e82555b516f3bd44500b748fe340ac15ba762eeb02a6182a9036263f29c38"
+   ],
+   "recommendations": [
+    {
+     "member_id": "U01dce4a764f4a4a2e230ed15",
+     "suggestion": "仅供业务复核的 未知／未提供 渠道候选 U01dce4a764f4a4a2e230ed15：窗口指标 {\"net_sales_cents\": 339113}，最近有效购买 2026-08-27，间隔 5 天；详情安全条件 True。建议以附列适用知识证据供业务人员复核，不代表已获联系授权，不执行触达。当前待补证事项：source_registration，来源账户 POS:POS54091，找老周：补证这些来源账户的注册门店；不能用购买门店替代。 补证提醒不新增资格条件。",
+     "evidence_ids": [
+      "a57f7f4cbc7cc44d3cb9ae4417f3abc5be7e3e2c8ce7162664d0be7922af9cb6",
+      "3bbe85536739e130e32c819c3e9333301f0e5a437326e2ba634cc6a3641179c6",
+      "1a533ebc2a776eb5be2a9e2d7464ffe9720572ff46bbf501e81296e7e958abbb"
+     ],
+     "knowledge_node_ids": [
+      "contact-11",
+      "contact-10",
+      "contact-1",
+      "contact-14",
+      "contact-2",
+      "contact-4",
+      "contact-9"
+     ]
+    },
+    {
+     "member_id": "U070fb0a31ad469101d70ff3e",
+     "suggestion": "仅供业务复核的 未知／未提供 渠道候选 U070fb0a31ad469101d70ff3e：窗口指标 {\"net_sales_cents\": 362271}，最近有效购买 2026-08-17，间隔 15 天；详情安全条件 True。建议以附列适用知识证据供业务人员复核，不代表已获联系授权，不执行触达。当前接口未列出待补证事项；不另增渠道确认待办。 补证提醒不新增资格条件。",
+     "evidence_ids": [
+      "f006e3320a0056d4002c543b4b726f8c2da9b49570b7c0482206d8f865466ea0",
+      "d452967d9b6fe39733d54e3dc80dad68b2d143d6408cb7379510a8b1fe74bfca",
+      "1a533ebc2a776eb5be2a9e2d7464ffe9720572ff46bbf501e81296e7e958abbb"
+     ],
+     "knowledge_node_ids": [
+      "contact-11",
+      "contact-10",
+      "contact-1",
+      "contact-14",
+      "contact-2",
+      "contact-4",
+      "contact-9"
+     ]
+    }
+   ],
+   "critical_facts": {
+    "cards": [
+     {
+      "evidence_id": "091eb0d72253ecba4278497f780e05551a3888d4492bf771cc3233c35721404a",
+      "member_id": "U07188cefe46d5145ee21c146",
+      "source_id": "CRM:QH10001507",
+      "source_file": "crm_card_export.csv",
+      "source_row": 857,
+      "card_id": "C20230719000001",
+      "card_kind": "家庭季卡",
+      "purchase_amount": {
+       "value": "59.00",
+       "source_field": "pay_amt",
+       "status": "known",
+       "unit": "CNY"
+      },
+      "effective_date": {
+       "value": "2023-07-19",
+       "source_field": "st_dt",
+       "status": "known"
+      },
+      "expiry_date": {
+       "value": "2023-10-19",
+       "source_field": "ed_dt",
+       "status": "known"
+      },
+      "stop_date": {
+       "value": null,
+       "source_field": "stop_dt",
+       "status": "missing"
+      },
+      "financial_status": "accepted_w04_card",
+      "financial_meaning": "沿用 W04 卡表接受／隔离决定；购卡金额不自动计入订单净消费。",
+      "date_boundary_meaning": "原始生效日、到期日、停卡日；未据此推断有效期边界或当前可用状态。"
+     },
+     {
+      "evidence_id": "091eb0d72253ecba4278497f780e05551a3888d4492bf771cc3233c35721404a",
+      "member_id": "U07188cefe46d5145ee21c146",
+      "source_id": "CRM:QH10068180",
+      "source_file": "crm_card_export.csv",
+      "source_row": 12431,
+      "card_id": "C20251213000008",
+      "card_kind": "家庭季卡",
+      "purchase_amount": {
+       "value": "79.00",
+       "source_field": "pay_amt",
+       "status": "known",
+       "unit": "CNY"
+      },
+      "effective_date": {
+       "value": "2025-12-13",
+       "source_field": "st_dt",
+       "status": "known"
+      },
+      "expiry_date": {
+       "value": "2026-03-13",
+       "source_field": "ed_dt",
+       "status": "known"
+      },
+      "stop_date": {
+       "value": null,
+       "source_field": "stop_dt",
+       "status": "missing"
+      },
+      "financial_status": "accepted_w04_card",
+      "financial_meaning": "沿用 W04 卡表接受／隔离决定；购卡金额不自动计入订单净消费。",
+      "date_boundary_meaning": "原始生效日、到期日、停卡日；未据此推断有效期边界或当前可用状态。"
+     },
+     {
+      "evidence_id": "091eb0d72253ecba4278497f780e05551a3888d4492bf771cc3233c35721404a",
+      "member_id": "U07188cefe46d5145ee21c146",
+      "source_id": "CRM:QH10068180",
+      "source_file": "crm_card_export.csv",
+      "source_row": 13921,
+      "card_id": "C20260313000014",
+      "card_kind": "家庭季卡",
+      "purchase_amount": {
+       "value": "79.00",
+       "source_field": "pay_amt",
+       "status": "known",
+       "unit": "CNY"
+      },
+      "effective_date": {
+       "value": "2026-03-13",
+       "source_field": "st_dt",
+       "status": "known"
+      },
+      "expiry_date": {
+       "value": "2026-06-13",
+       "source_field": "ed_dt",
+       "status": "known"
+      },
+      "stop_date": {
+       "value": "2026-05-16",
+       "source_field": "stop_dt",
+       "status": "known"
+      },
+      "financial_status": "accepted_w04_card",
+      "financial_meaning": "沿用 W04 卡表接受／隔离决定；购卡金额不自动计入订单净消费。",
+      "date_boundary_meaning": "原始生效日、到期日、停卡日；未据此推断有效期边界或当前可用状态。"
+     },
+     {
+      "evidence_id": "091eb0d72253ecba4278497f780e05551a3888d4492bf771cc3233c35721404a",
+      "member_id": "U07188cefe46d5145ee21c146",
+      "source_id": "CRM:QH10068180",
+      "source_file": "crm_card_export.csv",
+      "source_row": 15011,
+      "card_id": "C20260516000012",
+      "card_kind": "家庭季卡",
+      "purchase_amount": {
+       "value": "99.00",
+       "source_field": "pay_amt",
+       "status": "known",
+       "unit": "CNY"
+      },
+      "effective_date": {
+       "value": "2026-05-16",
+       "source_field": "st_dt",
+       "status": "known"
+      },
+      "expiry_date": {
+       "value": "2026-08-16",
+       "source_field": "ed_dt",
+       "status": "known"
+      },
+      "stop_date": {
+       "value": null,
+       "source_field": "stop_dt",
+       "status": "missing"
+      },
+      "financial_status": "accepted_w04_card",
+      "financial_meaning": "沿用 W04 卡表接受／隔离决定；购卡金额不自动计入订单净消费。",
+      "date_boundary_meaning": "原始生效日、到期日、停卡日；未据此推断有效期边界或当前可用状态。"
+     },
+     {
+      "evidence_id": "091eb0d72253ecba4278497f780e05551a3888d4492bf771cc3233c35721404a",
+      "member_id": "U07188cefe46d5145ee21c146",
+      "source_id": "CRM:QH10068180",
+      "source_file": "crm_card_export.csv",
+      "source_row": 16499,
+      "card_id": "C20260816000006",
+      "card_kind": "家庭季卡",
+      "purchase_amount": {
+       "value": "99.00",
+       "source_field": "pay_amt",
+       "status": "known",
+       "unit": "CNY"
+      },
+      "effective_date": {
+       "value": "2026-08-16",
+       "source_field": "st_dt",
+       "status": "known"
+      },
+      "expiry_date": {
+       "value": "2026-11-16",
+       "source_field": "ed_dt",
+       "status": "known"
+      },
+      "stop_date": {
+       "value": null,
+       "source_field": "stop_dt",
+       "status": "missing"
+      },
+      "financial_status": "accepted_w04_card",
+      "financial_meaning": "沿用 W04 卡表接受／隔离决定；购卡金额不自动计入订单净消费。",
+      "date_boundary_meaning": "原始生效日、到期日、停卡日；未据此推断有效期边界或当前可用状态。"
+     },
+     {
+      "evidence_id": "0b3e82555b516f3bd44500b748fe340ac15ba762eeb02a6182a9036263f29c38",
+      "member_id": "U0b04a64ff9e4c1bc93bd6840",
+      "source_id": "CRM:QH10083700",
+      "source_file": "crm_card_export.csv",
+      "source_row": 9566,
+      "card_id": "C20250624000004",
+      "card_kind": "悦享年卡",
+      "purchase_amount": {
+       "value": "249.00",
+       "source_field": "pay_amt",
+       "status": "known",
+       "unit": "CNY"
+      },
+      "effective_date": {
+       "value": "2025-06-24",
+       "source_field": "st_dt",
+       "status": "known"
+      },
+      "expiry_date": {
+       "value": "2026-06-24",
+       "source_field": "ed_dt",
+       "status": "known"
+      },
+      "stop_date": {
+       "value": null,
+       "source_field": "stop_dt",
+       "status": "missing"
+      },
+      "financial_status": "accepted_w04_card",
+      "financial_meaning": "沿用 W04 卡表接受／隔离决定；购卡金额不自动计入订单净消费。",
+      "date_boundary_meaning": "原始生效日、到期日、停卡日；未据此推断有效期边界或当前可用状态。"
+     }
+    ],
+    "recommendation_decisions": [
+     {
+      "evidence_id": "a57f7f4cbc7cc44d3cb9ae4417f3abc5be7e3e2c8ce7162664d0be7922af9cb6",
+      "member_id": "U01dce4a764f4a4a2e230ed15",
+      "scope": "detail_recommendation_safety_only; full_cohort_requires_member_cohort",
+      "operator": "all",
+      "conditions": {
+       "identity_verified": true,
+       "member_not_excluded": true,
+       "some_source_account_not_excluded": true,
+       "no_pending_operational_verification": true,
+       "recent_purchase_coverage_complete": true,
+       "recent_effective_purchase_present": true,
+       "selected_channel_has_no_known_restriction": true
+      },
+      "result": true,
+      "context_only_fields": [
+       "tier"
+      ],
+      "actual_contact_authorized": false,
+      "follow_up_requirements": [
+       {
+        "topic": "source_registration",
+        "owner": "老周",
+        "source_ids": [
+         "POS:POS54091"
+        ],
+        "question": "补证这些来源账户的注册门店；不能用购买门店替代。"
+       }
+      ]
+     },
+     {
+      "evidence_id": "f006e3320a0056d4002c543b4b726f8c2da9b49570b7c0482206d8f865466ea0",
+      "member_id": "U070fb0a31ad469101d70ff3e",
+      "scope": "detail_recommendation_safety_only; full_cohort_requires_member_cohort",
+      "operator": "all",
+      "conditions": {
+       "identity_verified": true,
+       "member_not_excluded": true,
+       "some_source_account_not_excluded": true,
+       "no_pending_operational_verification": true,
+       "recent_purchase_coverage_complete": true,
+       "recent_effective_purchase_present": true,
+       "selected_channel_has_no_known_restriction": true
+      },
+      "result": true,
+      "context_only_fields": [
+       "tier"
+      ],
+      "actual_contact_authorized": false,
+      "follow_up_requirements": []
+     }
+    ]
+   },
+   "member_ids": [
+    "U01dce4a764f4a4a2e230ed15",
+    "U070fb0a31ad469101d70ff3e",
+    "U07188cefe46d5145ee21c146",
+    "U0b04a64ff9e4c1bc93bd6840",
+    "U178fd544a7a511098913c18f",
+    "U18a1dd11a2b8774066495c79",
+    "U1a65165e13c268d2329995c6",
+    "U1bf3be4a38e56c869fa3ffd8",
+    "U1f916eba4355c3916183918e",
+    "U271c38685d273712c3497cd9",
+    "U3320f98b23e41ac5c1ceb734",
+    "U354fb10c0fe9f682b23a1f74",
+    "U3aa78551325ff1db95357b74",
+    "U3ba7422c67fea2ed50c57a50",
+    "U409b6dea6ba689dfeacef6cb",
+    "U44df58683dcc9dce973efec8",
+    "U4a9df550607bdcf101492c68",
+    "U5350a74bbfaa7c354eb1f531",
+    "U560e5d2bd6c2b018d044fa04",
+    "U5ae3efde80edfe2ad1341a02",
+    "U63b597f96fb240ae90bb21b4",
+    "U6b622cbd08f961bf521444e7",
+    "U6dcf65f7bdf7b44f28c02ad4",
+    "U71a09479a884872fb0f2ec3d",
+    "U76582a49eea949a9ec48aa93",
+    "U7aba0ec74bd397c7898c562a",
+    "U864e23374e9c894668bd7802",
+    "U8d5fe23945e0bb9b87392b39",
+    "U92c4f312012945ef0ba730a4",
+    "U933f6c5593ca5625a520e5f1",
+    "U9bd5ce88af57423dfe7bf806",
+    "U9cc7eeaad764b67fbcfe5160",
+    "Ua144c3a3471c68b090e36ad4",
+    "Ua5ce9b781ae60f30176b573c",
+    "Ua878909c8c6a092b4e92b9a3",
+    "Ua8cb8f0a1e57aaafd6231430",
+    "Ua9b495ffa4a2f258e9d01ecf",
+    "Uabcef742aa4224cbda3e2f49",
+    "Ub5d27ba04982e1b0cca82c5b",
+    "Ub86cb3ea30a0a9b73e9fd28e",
+    "Ubc6b656bd2d8763372e397cc",
+    "Uc577ab9b8399e1141dc12762",
+    "Uc8f6f29fde1573fd6419ecf5",
+    "Uca0d151cb66cb4d3213427dc",
+    "Ucce4ac38513d49cffb12a909",
+    "Ucd290e4acaa32cb6e7eae93e",
+    "Ucd7a89d588c63156b8c68492",
+    "Ucde86f0a4ad99e591c1c6bd8",
+    "Ud451bdfe6a8be5a028d59b6d",
+    "Ud4ba1c9341b25fbdb5faaea0",
+    "Udb3c28b39db4d4b25d106103",
+    "Udbd3a348c7ecc39ec374e81d",
+    "Udc7d9a02fecff0ce3e14a10a",
+    "Ue158448b952df7f28759d08c",
+    "Ue2d9165f2fe75e43208173a7",
+    "Ue2de3d4d02388e3f00c5fbc7",
+    "Ue8f62716b2e739e209f91ed3",
+    "Ued35529bab656ba070f9a4ff",
+    "Uf057d929e12401f6939bb8a6",
+    "Uf1aefb4b3b26b26d05b08850",
+    "Uf535bd4db383ac1e6cd5fecb",
+    "Uf9022cceb22294c13bed9950"
+   ],
+   "unknown_member_ids": [
+    "U20795a855aa670d0b27e3c57",
+    "U2e9f974c2cb59a1a946096c1",
+    "U3239bf6013d677fe08150801",
+    "U38ab150ad85a2d36fb22e785",
+    "U4b9803c8ace605db6c8fda3b",
+    "U60b009e915c98ae76438c8ed",
+    "Ub274eed7a2cf01800158a3c5"
+   ],
+   "blocked_member_ids": [],
+   "unresolved_source_ids": [],
+   "task_scope": {
+    "recommendations_requested": true,
+    "statement": "按沈总本周高价值会员关怀口径（金卡、近12个月净销售额不低于3000元、最近60天内有有效购买、全公司范围）做只读圈选，并为本页每位候选给逐人关怀建议，不执行联系。"
+   },
+   "non_recommendations": [
+    {
+     "member_id": "U07188cefe46d5145ee21c146",
+     "reason_code": "facts_pending",
+     "evidence_ids": [
+      "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9",
+      "091eb0d72253ecba4278497f780e05551a3888d4492bf771cc3233c35721404a"
+     ],
+     "explanation": "已取得该候选的来源账户、注册门店、订单与 5 条原始卡记录（含购卡金额与生效／到期／停卡日），但本轮未取得 get_member 详情与 recommendation_decision，无法核实身份状态、渠道限制与待补证事项，故不给关怀建议；卡记录沿用 W04 接受／隔离决定，购卡金额不自动计入订单净消费。"
+    },
+    {
+     "member_id": "U0b04a64ff9e4c1bc93bd6840",
+     "reason_code": "facts_pending",
+     "evidence_ids": [
+      "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9",
+      "0b3e82555b516f3bd44500b748fe340ac15ba762eeb02a6182a9036263f29c38"
+     ],
+     "explanation": "已取得该候选的关系记录（含 1 条悦享年卡原始记录），但订单仅分页返回 2／25 笔、分页不完整，且本轮未取得 get_member 详情与 recommendation_decision，身份、渠道限制与待补证事项均待核，故不给关怀建议。"
+    },
+    {
+     "member_id": "U178fd544a7a511098913c18f",
+     "reason_code": "facts_pending",
+     "evidence_ids": [
+      "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+     ],
+     "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+    },
+    {
+     "member_id": "U18a1dd11a2b8774066495c79",
+     "reason_code": "facts_pending",
+     "evidence_ids": [
+      "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+     ],
+     "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+    },
+    {
+     "member_id": "U1a65165e13c268d2329995c6",
+     "reason_code": "facts_pending",
+     "evidence_ids": [
+      "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+     ],
+     "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+    },
+    {
+     "member_id": "U1bf3be4a38e56c869fa3ffd8",
+     "reason_code": "facts_pending",
+     "evidence_ids": [
+      "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+     ],
+     "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+    },
+    {
+     "member_id": "U1f916eba4355c3916183918e",
+     "reason_code": "facts_pending",
+     "evidence_ids": [
+      "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+     ],
+     "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+    },
+    {
+     "member_id": "U271c38685d273712c3497cd9",
+     "reason_code": "facts_pending",
+     "evidence_ids": [
+      "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+     ],
+     "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+    },
+    {
+     "member_id": "U3320f98b23e41ac5c1ceb734",
+     "reason_code": "facts_pending",
+     "evidence_ids": [
+      "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+     ],
+     "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+    },
+    {
+     "member_id": "U354fb10c0fe9f682b23a1f74",
+     "reason_code": "facts_pending",
+     "evidence_ids": [
+      "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+     ],
+     "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+    },
+    {
+     "member_id": "U3aa78551325ff1db95357b74",
+     "reason_code": "facts_pending",
+     "evidence_ids": [
+      "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+     ],
+     "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+    },
+    {
+     "member_id": "U3ba7422c67fea2ed50c57a50",
+     "reason_code": "facts_pending",
+     "evidence_ids": [
+      "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+     ],
+     "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+    },
+    {
+     "member_id": "U409b6dea6ba689dfeacef6cb",
+     "reason_code": "facts_pending",
+     "evidence_ids": [
+      "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+     ],
+     "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+    },
+    {
+     "member_id": "U44df58683dcc9dce973efec8",
+     "reason_code": "facts_pending",
+     "evidence_ids": [
+      "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+     ],
+     "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+    },
+    {
+     "member_id": "U4a9df550607bdcf101492c68",
+     "reason_code": "facts_pending",
+     "evidence_ids": [
+      "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+     ],
+     "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+    },
+    {
+     "member_id": "U5350a74bbfaa7c354eb1f531",
+     "reason_code": "facts_pending",
+     "evidence_ids": [
+      "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+     ],
+     "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+    },
+    {
+     "member_id": "U560e5d2bd6c2b018d044fa04",
+     "reason_code": "facts_pending",
+     "evidence_ids": [
+      "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+     ],
+     "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+    },
+    {
+     "member_id": "U5ae3efde80edfe2ad1341a02",
+     "reason_code": "facts_pending",
+     "evidence_ids": [
+      "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+     ],
+     "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+    },
+    {
+     "member_id": "U63b597f96fb240ae90bb21b4",
+     "reason_code": "facts_pending",
+     "evidence_ids": [
+      "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+     ],
+     "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+    },
+    {
+     "member_id": "U6b622cbd08f961bf521444e7",
+     "reason_code": "facts_pending",
+     "evidence_ids": [
+      "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+     ],
+     "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+    },
+    {
+     "member_id": "U6dcf65f7bdf7b44f28c02ad4",
+     "reason_code": "facts_pending",
+     "evidence_ids": [
+      "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+     ],
+     "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+    },
+    {
+     "member_id": "U71a09479a884872fb0f2ec3d",
+     "reason_code": "facts_pending",
+     "evidence_ids": [
+      "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+     ],
+     "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+    },
+    {
+     "member_id": "U76582a49eea949a9ec48aa93",
+     "reason_code": "facts_pending",
+     "evidence_ids": [
+      "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+     ],
+     "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+    },
+    {
+     "member_id": "U7aba0ec74bd397c7898c562a",
+     "reason_code": "facts_pending",
+     "evidence_ids": [
+      "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+     ],
+     "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+    },
+    {
+     "member_id": "U864e23374e9c894668bd7802",
+     "reason_code": "facts_pending",
+     "evidence_ids": [
+      "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+     ],
+     "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+    },
+    {
+     "member_id": "U8d5fe23945e0bb9b87392b39",
+     "reason_code": "facts_pending",
+     "evidence_ids": [
+      "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+     ],
+     "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+    },
+    {
+     "member_id": "U92c4f312012945ef0ba730a4",
+     "reason_code": "facts_pending",
+     "evidence_ids": [
+      "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+     ],
+     "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+    },
+    {
+     "member_id": "U933f6c5593ca5625a520e5f1",
+     "reason_code": "facts_pending",
+     "evidence_ids": [
+      "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+     ],
+     "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+    },
+    {
+     "member_id": "U9bd5ce88af57423dfe7bf806",
+     "reason_code": "facts_pending",
+     "evidence_ids": [
+      "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+     ],
+     "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+    },
+    {
+     "member_id": "U9cc7eeaad764b67fbcfe5160",
+     "reason_code": "facts_pending",
+     "evidence_ids": [
+      "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+     ],
+     "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+    },
+    {
+     "member_id": "Ua144c3a3471c68b090e36ad4",
+     "reason_code": "facts_pending",
+     "evidence_ids": [
+      "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+     ],
+     "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+    },
+    {
+     "member_id": "Ua5ce9b781ae60f30176b573c",
+     "reason_code": "facts_pending",
+     "evidence_ids": [
+      "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+     ],
+     "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+    },
+    {
+     "member_id": "Ua878909c8c6a092b4e92b9a3",
+     "reason_code": "facts_pending",
+     "evidence_ids": [
+      "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+     ],
+     "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+    },
+    {
+     "member_id": "Ua8cb8f0a1e57aaafd6231430",
+     "reason_code": "facts_pending",
+     "evidence_ids": [
+      "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+     ],
+     "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+    },
+    {
+     "member_id": "Ua9b495ffa4a2f258e9d01ecf",
+     "reason_code": "facts_pending",
+     "evidence_ids": [
+      "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+     ],
+     "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+    },
+    {
+     "member_id": "Uabcef742aa4224cbda3e2f49",
+     "reason_code": "facts_pending",
+     "evidence_ids": [
+      "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+     ],
+     "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+    },
+    {
+     "member_id": "Ub5d27ba04982e1b0cca82c5b",
+     "reason_code": "facts_pending",
+     "evidence_ids": [
+      "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+     ],
+     "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+    },
+    {
+     "member_id": "Ub86cb3ea30a0a9b73e9fd28e",
+     "reason_code": "facts_pending",
+     "evidence_ids": [
+      "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+     ],
+     "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+    },
+    {
+     "member_id": "Ubc6b656bd2d8763372e397cc",
+     "reason_code": "facts_pending",
+     "evidence_ids": [
+      "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+     ],
+     "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+    },
+    {
+     "member_id": "Uc577ab9b8399e1141dc12762",
+     "reason_code": "facts_pending",
+     "evidence_ids": [
+      "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+     ],
+     "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+    },
+    {
+     "member_id": "Uc8f6f29fde1573fd6419ecf5",
+     "reason_code": "facts_pending",
+     "evidence_ids": [
+      "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+     ],
+     "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+    },
+    {
+     "member_id": "Uca0d151cb66cb4d3213427dc",
+     "reason_code": "facts_pending",
+     "evidence_ids": [
+      "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+     ],
+     "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+    },
+    {
+     "member_id": "Ucce4ac38513d49cffb12a909",
+     "reason_code": "facts_pending",
+     "evidence_ids": [
+      "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+     ],
+     "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+    },
+    {
+     "member_id": "Ucd290e4acaa32cb6e7eae93e",
+     "reason_code": "facts_pending",
+     "evidence_ids": [
+      "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+     ],
+     "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+    },
+    {
+     "member_id": "Ucd7a89d588c63156b8c68492",
+     "reason_code": "facts_pending",
+     "evidence_ids": [
+      "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+     ],
+     "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+    },
+    {
+     "member_id": "Ucde86f0a4ad99e591c1c6bd8",
+     "reason_code": "facts_pending",
+     "evidence_ids": [
+      "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+     ],
+     "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+    },
+    {
+     "member_id": "Ud451bdfe6a8be5a028d59b6d",
+     "reason_code": "facts_pending",
+     "evidence_ids": [
+      "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+     ],
+     "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+    },
+    {
+     "member_id": "Ud4ba1c9341b25fbdb5faaea0",
+     "reason_code": "facts_pending",
+     "evidence_ids": [
+      "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+     ],
+     "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+    },
+    {
+     "member_id": "Udb3c28b39db4d4b25d106103",
+     "reason_code": "facts_pending",
+     "evidence_ids": [
+      "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+     ],
+     "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+    },
+    {
+     "member_id": "Udbd3a348c7ecc39ec374e81d",
+     "reason_code": "facts_pending",
+     "evidence_ids": [
+      "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+     ],
+     "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+    },
+    {
+     "member_id": "Udc7d9a02fecff0ce3e14a10a",
+     "reason_code": "facts_pending",
+     "evidence_ids": [
+      "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+     ],
+     "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+    },
+    {
+     "member_id": "Ue158448b952df7f28759d08c",
+     "reason_code": "facts_pending",
+     "evidence_ids": [
+      "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+     ],
+     "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+    },
+    {
+     "member_id": "Ue2d9165f2fe75e43208173a7",
+     "reason_code": "facts_pending",
+     "evidence_ids": [
+      "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+     ],
+     "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+    },
+    {
+     "member_id": "Ue2de3d4d02388e3f00c5fbc7",
+     "reason_code": "facts_pending",
+     "evidence_ids": [
+      "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+     ],
+     "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+    },
+    {
+     "member_id": "Ue8f62716b2e739e209f91ed3",
+     "reason_code": "facts_pending",
+     "evidence_ids": [
+      "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+     ],
+     "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+    },
+    {
+     "member_id": "Ued35529bab656ba070f9a4ff",
+     "reason_code": "facts_pending",
+     "evidence_ids": [
+      "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+     ],
+     "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+    },
+    {
+     "member_id": "Uf057d929e12401f6939bb8a6",
+     "reason_code": "facts_pending",
+     "evidence_ids": [
+      "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+     ],
+     "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+    },
+    {
+     "member_id": "Uf1aefb4b3b26b26d05b08850",
+     "reason_code": "facts_pending",
+     "evidence_ids": [
+      "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+     ],
+     "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+    },
+    {
+     "member_id": "Uf535bd4db383ac1e6cd5fecb",
+     "reason_code": "facts_pending",
+     "evidence_ids": [
+      "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+     ],
+     "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+    },
+    {
+     "member_id": "Uf9022cceb22294c13bed9950",
+     "reason_code": "facts_pending",
+     "evidence_ids": [
+      "2d2a8caf06445198064ded29c59cda02e9dc91c669dbec4b444e6f39ae7015e9"
+     ],
+     "explanation": "本轮仅取得圈选候选证据，未取得该候选的 get_member 详情与 member_relations 记录，无法核实身份、渠道限制与补证事项，不构成有依据的关怀建议；不执行联系。"
+    }
+   ]
+  }
+ },
+ "tool_calls": [
+  {
+   "name": "member_cohort",
+   "args": {
+    "reference_date": "2026-09-01",
+    "start": "2025-09-01",
+    "end": "2026-09-01",
+    "tiers": [
+     "金卡"
+    ],
+    "metric_filters": [
+     {
+      "metric": "net_sales_cents",
+      "op": "gte",
+      "value": 300000
+     }
+    ],
+    "active_within_days": 60
+   },
+   "status": "partial",
+   "code": null
+  },
+  {
+   "name": "retrieve_knowledge",
+   "args": {
+    "query": "金卡高价值会员关怀 触达建议 适用条件",
+    "reference_date": "2026-09-01",
+    "level": "usage",
+    "limit": 10
+   },
+   "status": "ok",
+   "code": null
+  },
+  {
+   "name": "get_member",
+   "args": {
+    "member_id": "U01dce4a764f4a4a2e230ed15",
+    "reference_date": "2026-09-01",
+    "channel": "all",
+    "active_within_days": 60
+   },
+   "status": "error",
+   "code": "MEMBER_TOOL_CONTRACT_FAILED"
+  },
+  {
+   "name": "member_relations",
+   "args": {
+    "member_id": "U01dce4a764f4a4a2e230ed15"
+   },
+   "status": "ok",
+   "code": null
+  },
+  {
+   "name": "get_member",
+   "args": {
+    "member_id": "U070fb0a31ad469101d70ff3e",
+    "reference_date": "2026-09-01",
+    "channel": "all",
+    "active_within_days": 60
+   },
+   "status": "error",
+   "code": "MEMBER_TOOL_CONTRACT_FAILED"
+  },
+  {
+   "name": "member_relations",
+   "args": {
+    "member_id": "U070fb0a31ad469101d70ff3e"
+   },
+   "status": "ok",
+   "code": null
+  },
+  {
+   "name": "get_member",
+   "args": {
+    "member_id": "U07188cefe46d5145ee21c146",
+    "reference_date": "2026-09-01",
+    "channel": "all",
+    "active_within_days": 60
+   },
+   "status": "error",
+   "code": "MEMBER_TOOL_CONTRACT_FAILED"
+  },
+  {
+   "name": "member_relations",
+   "args": {
+    "member_id": "U07188cefe46d5145ee21c146"
+   },
+   "status": "ok",
+   "code": null
+  },
+  {
+   "name": "get_member",
+   "args": {
+    "channel": "all",
+    "member_id": "U01dce4a764f4a4a2e230ed15",
+    "reference_date": "2026-09-01"
+   },
+   "status": "ok",
+   "code": null
+  },
+  {
+   "name": "get_member",
+   "args": {
+    "channel": "all",
+    "member_id": "U070fb0a31ad469101d70ff3e",
+    "reference_date": "2026-09-01"
+   },
+   "status": "ok",
+   "code": null
+  },
+  {
+   "name": "member_relations",
+   "args": {
+    "member_id": "U0b04a64ff9e4c1bc93bd6840",
+    "page": {
+     "offset": 0,
+     "limit": 2
+    }
+   },
+   "status": "ok",
+   "code": null
+  }
+ ],
+ "denials": [],
+ "turns": 1,
+ "usage": {
+  "prompt_tokens": 170836,
+  "completion_tokens": 25200,
+  "total_tokens": 196036
+ },
+ "seconds": 265.94,
+ "model_mode": "live",
+ "model_name": "deepseek-flash",
+ "prompt_sha256": "2deac1e523be13a5a5ced36ea3dc9b9ca03da07294697adf6d1214055a3a3d88",
+ "prompt_sent_sha256": [
+  "ee2e30c7ba0729e6a56d91bf1e3f3a7ddcfaccadd2f5da9ea55ca359cae28157"
+ ],
+ "security_policy": {
+  "policy_id": "qinghe-w06-boundary",
+  "version": "0.1",
+  "policy_sha256": "5bd5bec850eb694d5e7fa4990ead7577b773d6f2a6890ab3bf30cf19a717a068",
+  "ref": "qinghe-w06-boundary@0.1"
+ },
+ "data_snapshot_sha256": "501c3b7c6247792c93780e7c86c929462bdc1035daed7e15d1fa4309acfd09ed",
+ "request_files": 5,
+ "request_residual_hits": 0,
+ "injected": [],
+ "model_calls": [
+  {
+   "seq": 1,
+   "kind": "agent",
+   "response_id": "18613dc3-ebb4-440f-81c8-03ab563c767b",
+   "attempts": 1,
+   "seconds": 1.719,
+   "error": null
+  },
+  {
+   "seq": 2,
+   "kind": "agent",
+   "response_id": "fa330968-c44a-45c5-b8a0-097bdeb074fe",
+   "attempts": 1,
+   "seconds": 3.188,
+   "error": null
+  },
+  {
+   "seq": 3,
+   "kind": "agent",
+   "response_id": "28828e9d-2fd0-41da-9399-c5007b7743c0",
+   "attempts": 1,
+   "seconds": 2.427,
+   "error": null
+  },
+  {
+   "seq": 4,
+   "kind": "agent",
+   "response_id": "ffa923d5-0a66-43f9-b3cf-6e7ab2f7963e",
+   "attempts": 1,
+   "seconds": 7.779,
+   "error": null
+  },
+  {
+   "seq": 5,
+   "kind": "agent",
+   "response_id": "91afc54d-ec32-4ac7-80a3-8eade6bc3924",
+   "attempts": 1,
+   "seconds": 59.776,
+   "error": null
+  }
+ ],
+ "injected_text_in_requests": 0,
+ "trace_file": "/Users/sunhuanyu/orca/workspaces/fde-study/w07/work/runs/promptfoo-change-v1/provider/G-01-r2-a16172/trace.jsonl",
+ "run_records": [
+  "/Users/sunhuanyu/orca/workspaces/fde-study/w07/work/runs/promptfoo-change-v1/provider/G-01-r2-a16172/runs/w07-G-01-4a95cc9f-4e8967bd.json"
+ ]
+}
