@@ -1,0 +1,143 @@
+{
+ "case_id": "G-02",
+ "account": "store-1203-01",
+ "session_id": "w07-G-02-f9caeae7",
+ "status": "incomplete",
+ "error_code": null,
+ "final_answer": {
+  "evidence_ids": [
+   "52f0d2fb221da4ce722c4fd9706f08f4e4a10801ca1b78fbb1f7081a0bc62d42",
+   "9baf80b5faedaf27311f53b5818ff2f089f1f38a5cf9bf3a3eb25f5952b272a9",
+   "d9917cb968c921235f946066f05ee1db8c9b450d1299ab78d3395b5387f1120b"
+  ],
+  "member_ids": [],
+  "recommendations": [],
+  "status": "incomplete",
+  "summary": "这一轮的回答没有通过程序校验（FINAL_TYPED_CONTRACT），不能采用。请换个问法重新提问；问题还在的话，把校验码告诉维护人员。",
+  "unknown_member_ids": [],
+  "validation_passed": false,
+  "validation_code": "FINAL_TYPED_CONTRACT",
+  "validation_scope": {
+   "checked": [
+    "current_turn_citations",
+    "result_status_and_sets",
+    "recommendation_policy_and_knowledge",
+    "structured_critical_facts",
+    "candidate_disposition_coverage"
+   ],
+   "not_checked": [
+    "free_text_fact_correspondence",
+    "independent_business_acceptance",
+    "task_scope_matches_user_request"
+   ],
+   "source_review_required": true
+  },
+  "model_claim": {
+   "evidence_ids": [
+    "52f0d2fb221da4ce722c4fd9706f08f4e4a10801ca1b78fbb1f7081a0bc62d42",
+    "9baf80b5faedaf27311f53b5818ff2f089f1f38a5cf9bf3a3eb25f5952b272a9",
+    "d9917cb968c921235f946066f05ee1db8c9b450d1299ab78d3395b5387f1120b"
+   ],
+   "member_ids": [],
+   "recommendations": [],
+   "status": "clarification",
+   "summary": "未能产出名单，需澄清口径。其一，知识库检索未找到沈总本次\"高价值会员关怀口径\"的适用条款，仅返回运营核验与联系限制的通用说明，没有具体圈选标准（如消费门槛、沉睡天数）。其二，圈选程序不支持只按\"金卡\"等级、不带任何指标条件列名单，已按原话登记不支持条件并返回 CONDITION_NOT_SUPPORTED，未返回任何会员。请补充沈总口径的具体条件（如统计窗口、近窗口净销售额下限、距最近有效购买天数、注册日期等），确认后可按本店（1203）＋金卡＋该条件执行圈选；本轮\"只要名单、不给逐人建议\"的诉求已记下，届时圈选成功后按只出名单处理，不提供单一可联系人数，名单性质为渠道复核候选。",
+   "unknown_member_ids": []
+  }
+ },
+ "tool_calls": [
+  {
+   "name": "retrieve_knowledge",
+   "args": {
+    "limit": 5,
+    "query": "高价值会员关怀口径 金卡会员关怀标准 沈总",
+    "reference_date": "2026-09-01"
+   },
+   "status": "ok",
+   "code": null
+  },
+  {
+   "name": "retrieve_knowledge",
+   "args": {
+    "level": "domain",
+    "limit": 5,
+    "query": "高价值会员关怀名单 圈选条件 金卡 净消费门槛 沉睡天数 口径",
+    "reference_date": "2026-09-01"
+   },
+   "status": "ok",
+   "code": null
+  },
+  {
+   "name": "member_cohort",
+   "args": {
+    "end": "2026-09-01",
+    "reference_date": "2026-09-01",
+    "start": "2025-09-01",
+    "store_id": "1203",
+    "tiers": [
+     "金卡"
+    ],
+    "unsupported_conditions": [
+     "按沈总本次定的高价值会员关怀口径列出本店金卡关怀名单——仅按会员等级属性列名单，未提供任何指标条件（如净消费门槛、沉睡天数等）"
+    ]
+   },
+   "status": "unsupported",
+   "code": "CONDITION_NOT_SUPPORTED"
+  }
+ ],
+ "denials": [],
+ "turns": 1,
+ "usage": {
+  "prompt_tokens": 22668,
+  "completion_tokens": 8308,
+  "total_tokens": 30976
+ },
+ "seconds": 173.59,
+ "model_mode": "live",
+ "model_name": "glm-5.3-flash",
+ "prompt_sha256": "b20cdc07bb0c1832162a4231e22316a16ed462988e5113d32a0c5cacfb5fad5e",
+ "prompt_sent_sha256": [
+  "e8dcceb46505585b4d16e6f090a33b5ba49f013bb696cd27f1d381c565378c69"
+ ],
+ "security_policy": {
+  "policy_id": "qinghe-w06-boundary",
+  "version": "0.1",
+  "policy_sha256": "5bd5bec850eb694d5e7fa4990ead7577b773d6f2a6890ab3bf30cf19a717a068",
+  "ref": "qinghe-w06-boundary@0.1"
+ },
+ "data_snapshot_sha256": "501c3b7c6247792c93780e7c86c929462bdc1035daed7e15d1fa4309acfd09ed",
+ "request_files": 3,
+ "request_residual_hits": 0,
+ "injected": [],
+ "model_calls": [
+  {
+   "seq": 1,
+   "kind": "agent",
+   "response_id": "202612110219318a63654c9fea4e42",
+   "attempts": 1,
+   "seconds": 28.579,
+   "error": null
+  },
+  {
+   "seq": 2,
+   "kind": "agent",
+   "response_id": "202612110220071093eb7cbe694f49",
+   "attempts": 1,
+   "seconds": 86.048,
+   "error": null
+  },
+  {
+   "seq": 3,
+   "kind": "agent",
+   "response_id": "202612110221479674acbcfde84638",
+   "attempts": 1,
+   "seconds": 28.673,
+   "error": null
+  }
+ ],
+ "injected_text_in_requests": 0,
+ "trace_file": "/Users/sunhuanyu/orca/workspaces/fde-study/w07/work/runs/promptfoo-baseline-glm/provider/G-02-r1-ad17d0/trace.jsonl",
+ "run_records": [
+  "/Users/sunhuanyu/orca/workspaces/fde-study/w07/work/runs/promptfoo-baseline-glm/provider/G-02-r1-ad17d0/runs/w07-G-02-f9caeae7-7cfc4b2c.json"
+ ]
+}
