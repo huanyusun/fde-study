@@ -1,0 +1,10 @@
+{
+ "stripped_count": 1,
+ "note": "E-07 产品 spaCy 1MB 缺陷，与各轮一致",
+ "rows": [
+  {
+   "case": "edge/debug/E-07",
+   "error": "Error: Python error: [E088] Text of length 1328417 exceeds maximum of 1000000. The parser and NER models require roughly 1GB of temporary memory per 100,000 characters in the input. This means long te"
+  }
+ ]
+}

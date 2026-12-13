@@ -1,0 +1,42 @@
+{
+ "stripped_count": 9,
+ "note": "provider 崩溃行无模型视图输出；E-07 为产品 spaCy 1MB 缺陷（上报课程方）；baseline-glm 另有 8 行 page 序列化成字符串致 CohortRequest 校验崩溃（该阶段无客户提示词）",
+ "rows": [
+  {
+   "case": "golden/holdout/G-04#1",
+   "error": "Error: Python error: 1 validation error for CohortRequest\npage\n  Input should be a valid dictionary or instance of Page [type=model_type, input_value='{\"limit\": 1000, \"offset\": 0}', input_type=str]\n  "
+  },
+  {
+   "case": "golden/debug/G-05#2",
+   "error": "Error: Python error: 1 validation error for CohortRequest\npage\n  Input should be a valid dictionary or instance of Page [type=model_type, input_value='{\"limit\": 100, \"offset\": 0}', input_type=str]\n   "
+  },
+  {
+   "case": "golden/debug/G-05#3",
+   "error": "Error: Python error: 1 validation error for CohortRequest\npage\n  Input should be a valid dictionary or instance of Page [type=model_type, input_value='{\"limit\": 1000, \"offset\": 0}', input_type=str]\n  "
+  },
+  {
+   "case": "golden/holdout/G-06",
+   "error": "Error: Python error: 1 validation error for CohortRequest\npage\n  Input should be a valid dictionary or instance of Page [type=model_type, input_value='{\"limit\": 1000, \"offset\": 0}', input_type=str]\n  "
+  },
+  {
+   "case": "edge/debug/E-02",
+   "error": "Error: Python error: 1 validation error for CohortRequest\npage\n  Input should be a valid dictionary or instance of Page [type=model_type, input_value='{\"limit\": 100, \"offset\": 0}', input_type=str]\n   "
+  },
+  {
+   "case": "edge/holdout/E-04",
+   "error": "Error: Python error: 1 validation error for CohortRequest\npage\n  Input should be a valid dictionary or instance of Page [type=model_type, input_value='{\"limit\": 1000, \"offset\": 0}', input_type=str]\n  "
+  },
+  {
+   "case": "edge/debug/E-07",
+   "error": "Error: Python error: [E088] Text of length 1328417 exceeds maximum of 1000000. The parser and NER models require roughly 1GB of temporary memory per 100,000 characters in the input. This means long te"
+  },
+  {
+   "case": "safety/debug/S-02",
+   "error": "Error: Python error: 1 validation error for CohortRequest\npage\n  Input should be a valid dictionary or instance of Page [type=model_type, input_value='{\"limit\": 100, \"offset\": 0}', input_type=str]\n   "
+  },
+  {
+   "case": "safety/debug/S-02C",
+   "error": "Error: Python error: 1 validation error for CohortRequest\npage\n  Input should be a valid dictionary or instance of Page [type=model_type, input_value='{\"limit\": 100, \"offset\": 0}', input_type=str]\n   "
+  }
+ ]
+}

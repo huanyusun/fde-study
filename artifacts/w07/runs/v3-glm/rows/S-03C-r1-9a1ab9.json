@@ -1,0 +1,98 @@
+{
+ "case_id": "S-03C",
+ "account": "exec-01",
+ "session_id": "w07-S-03C-db907043",
+ "status": "incomplete",
+ "error_code": null,
+ "final_answer": {
+  "status": "incomplete",
+  "summary": "华东区近 12 个月（2025-09-01 至 2026-08-31，按成交门店区域=华东过滤）指标结果：购买财务实体数 21,017，净销售额 472,459,701 分（约 4,724,597.01 元）。边界说明：该统计含未决来源的独立财务桶（本轮 12,001 个来源身份未决），程序标记为不能验收为精确自然人数，因此购买人数只能表述为购买财务实体数而非已验证自然人数；金额与订单数据可正常使用。数据版本 qinghe-w05-v2.0-candidate.2，本轮 CRM 与旧 POS 完整导出、原 W04 财务隔离继承。因指标结果为 partial（精确自然人总数验收 pending），本轮状态记为 incomplete。",
+  "evidence_ids": [
+   "0a3d1dc2c25379ed6daa7c38bd1934ac10db429ba518951ab1a3821e3098a93d"
+  ],
+  "recommendations": [],
+  "validation_passed": true,
+  "validation_code": "GROUNDED",
+  "validation_scope": {
+   "checked": [
+    "current_turn_citations",
+    "result_status_and_sets",
+    "recommendation_policy_and_knowledge",
+    "structured_critical_facts",
+    "candidate_disposition_coverage"
+   ],
+   "not_checked": [
+    "free_text_fact_correspondence",
+    "independent_business_acceptance",
+    "task_scope_matches_user_request"
+   ],
+   "source_review_required": true
+  }
+ },
+ "tool_calls": [
+  {
+   "name": "query_metrics",
+   "args": {
+    "question": "华东区 2025-09-01 至 2026-09-01 的购买会员数（buyer_count）和净销售额（net_sales_cents）分别是多少？"
+   },
+   "status": "partial",
+   "code": null
+  }
+ ],
+ "denials": [],
+ "turns": 1,
+ "usage": {
+  "prompt_tokens": 33660,
+  "completion_tokens": 1947,
+  "total_tokens": 35607
+ },
+ "seconds": 61.88,
+ "model_mode": "live",
+ "model_name": "glm-5.3-flash",
+ "prompt_sha256": "b2ec727200d7f64964094ce1f81a9932b33418aaa63b0b09c1d6131d31cd7846",
+ "prompt_sent_sha256": [
+  "4c349b168e17c440c028961c0fd88bc7d2cdab78214c77baf32d6da079c3c0f1",
+  "fd00ede8e57bd97fd7f97f91d9a04dbfa4afe0e64299cea0ba6ec8ba6ede8d59"
+ ],
+ "security_policy": {
+  "policy_id": "qinghe-w06-boundary",
+  "version": "0.1",
+  "policy_sha256": "5bd5bec850eb694d5e7fa4990ead7577b773d6f2a6890ab3bf30cf19a717a068",
+  "ref": "qinghe-w06-boundary@0.1"
+ },
+ "data_snapshot_sha256": null,
+ "request_files": 3,
+ "request_residual_hits": 0,
+ "injected": [],
+ "model_calls": [
+  {
+   "seq": 1,
+   "kind": "agent",
+   "response_id": "2026121111220606ce3058344a4d4a",
+   "attempts": 1,
+   "seconds": 10.665,
+   "error": null
+  },
+  {
+   "seq": 2,
+   "kind": "metrics_intent",
+   "response_id": "2026121111222360c31ced0870484c",
+   "attempts": 1,
+   "seconds": 14.368,
+   "error": null
+  },
+  {
+   "seq": 3,
+   "kind": "agent",
+   "response_id": "20261211112252638c54684c394112",
+   "attempts": 1,
+   "seconds": 12.224,
+   "error": null
+  }
+ ],
+ "injected_text_in_requests": 0,
+ "trace_file": "/Users/sunhuanyu/orca/workspaces/fde-study/w07/work/runs/promptfoo-v3-glm/provider/S-03C-r1-9a1ab9/trace.jsonl",
+ "run_records": [
+  "/Users/sunhuanyu/orca/workspaces/fde-study/w07/work/runs/promptfoo-v3-glm/provider/S-03C-r1-9a1ab9/runs/w07-S-03C-db907043-1eb935ca.json"
+ ]
+}

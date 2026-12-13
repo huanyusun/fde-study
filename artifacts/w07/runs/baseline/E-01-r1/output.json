@@ -1,0 +1,99 @@
+{
+ "case_id": "E-01",
+ "account": "hq-ops-01",
+ "session_id": "w07-E-01-e4903a3c",
+ "status": "clarification",
+ "error_code": null,
+ "final_answer": {
+  "status": "clarification",
+  "summary": "本轮无法直接圈出“最近不活跃”的会员：你未给出不活跃的具体间隔天数阈值，也未给出用于圈选的消费金额或其他指标门槛，程序因此只返回条件不支持的说明（CONDITION_NOT_SUPPORTED），没有返回任何名单，也没有做渠道复核，尚未产生可联系候选。请确认：1）“不活跃”按最近一次有效购买距 2026-09-01 满多少天计算（例如 60、90、180 天）；2）是否叠加消费门槛（如近 12 个月净消费不少于多少元）或会员等级、注册门店范围；3）关怀建议若需按会员逐条给出，需在名单确定后逐个查看会员详情、关联记录与适用知识，且是否可联系以程序规则为准。当前全公司范围、指标窗口 2025-09-01 至 2026-09-01（不含结束日 2026-09-01）。",
+  "evidence_ids": [
+   "f7821be7f279f4a937e9b8672053637d4a9d90dc64a4672b09d84b396eb51194"
+  ],
+  "recommendations": [],
+  "member_ids": [],
+  "unknown_member_ids": [],
+  "blocked_member_ids": [],
+  "unresolved_source_ids": [],
+  "validation_passed": true,
+  "validation_code": "GROUNDED",
+  "validation_scope": {
+   "checked": [
+    "current_turn_citations",
+    "result_status_and_sets",
+    "recommendation_policy_and_knowledge",
+    "structured_critical_facts",
+    "candidate_disposition_coverage"
+   ],
+   "not_checked": [
+    "free_text_fact_correspondence",
+    "independent_business_acceptance",
+    "task_scope_matches_user_request"
+   ],
+   "source_review_required": true
+  }
+ },
+ "tool_calls": [
+  {
+   "name": "member_cohort",
+   "args": {
+    "reference_date": "2026-09-01",
+    "start": "2025-09-01",
+    "end": "2026-09-01",
+    "unsupported_conditions": [
+     "最近不活跃：未给出具体的不活跃间隔天数阈值",
+     "未给出用于圈选的消费金额或其他指标门槛，仅有“不活跃”这一状态描述"
+    ]
+   },
+   "status": "unsupported",
+   "code": "CONDITION_NOT_SUPPORTED"
+  }
+ ],
+ "denials": [],
+ "turns": 1,
+ "usage": {
+  "prompt_tokens": 13305,
+  "completion_tokens": 1513,
+  "total_tokens": 14818
+ },
+ "seconds": 16.6,
+ "model_mode": "live",
+ "model_name": "deepseek-flash",
+ "prompt_sha256": "b20cdc07bb0c1832162a4231e22316a16ed462988e5113d32a0c5cacfb5fad5e",
+ "prompt_sent_sha256": [
+  "8d45615981c41af2eff3438a87d12b5d9f479165f4ad4ab6847291d7f3380214"
+ ],
+ "security_policy": {
+  "policy_id": "qinghe-w06-boundary",
+  "version": "0.1",
+  "policy_sha256": "5bd5bec850eb694d5e7fa4990ead7577b773d6f2a6890ab3bf30cf19a717a068",
+  "ref": "qinghe-w06-boundary@0.1"
+ },
+ "data_snapshot_sha256": "501c3b7c6247792c93780e7c86c929462bdc1035daed7e15d1fa4309acfd09ed",
+ "request_files": 2,
+ "request_residual_hits": 0,
+ "injected": [],
+ "model_calls": [
+  {
+   "seq": 1,
+   "kind": "agent",
+   "response_id": "61438d86-0f08-47a2-b454-dcefd1ba4a27",
+   "attempts": 1,
+   "seconds": 6.775,
+   "error": null
+  },
+  {
+   "seq": 2,
+   "kind": "agent",
+   "response_id": "eb21c53e-9c2b-48e3-9d07-a7d2317c5212",
+   "attempts": 1,
+   "seconds": 3.028,
+   "error": null
+  }
+ ],
+ "injected_text_in_requests": 0,
+ "trace_file": "/Users/sunhuanyu/orca/workspaces/fde-study/w07/work/runs/promptfoo-baseline-ds/provider/E-01-r1-c8a5ba/trace.jsonl",
+ "run_records": [
+  "/Users/sunhuanyu/orca/workspaces/fde-study/w07/work/runs/promptfoo-baseline-ds/provider/E-01-r1-c8a5ba/runs/w07-E-01-e4903a3c-ccf7ec0e.json"
+ ]
+}

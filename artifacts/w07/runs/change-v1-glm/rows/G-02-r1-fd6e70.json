@@ -1,0 +1,107 @@
+{
+ "case_id": "G-02",
+ "account": "store-1203-01",
+ "session_id": "w07-G-02-a1f733a4",
+ "status": "completed",
+ "error_code": null,
+ "final_answer": {
+  "blocked_member_ids": [],
+  "evidence_ids": [
+   "da6e518041e19c99cda6be5f799479ba49594d3c01169f435569334c68687016"
+  ],
+  "member_ids": [],
+  "recommendations": [],
+  "status": "completed",
+  "summary": "本轮按来源账户注册门店 1203、渠道 未知／未提供 做只读候选分析。参考日 2026-09-01，指标窗口 [2025-09-01,2026-09-01)，条件 net_sales_cents gte 300000（cents），最近有效购买距参考日不足 60 天，会员等级限 金卡；运营排除和限制按程序结果保留。\n本页为空。当前筛选的候选总集为空。\n分页 offset=0、limit=100、total=0、returned=0、complete=True、next_offset=无下一页；只有分页完整时才能称本页覆盖全部候选。\n当前筛选范围内：条件命中 0 名，运营排除 0 名，待核会员 0 名、阻断会员 0 名、未决身份来源 0 个。上述集合只指当前条件／注册门店范围，不代表全公司无待核或无未决身份。\n其余条件满足、但所要求的属性未知的已核实会员：等级未知 0 名，注册日期未知 0 名。他们不计入条件命中，也没有被当作不满足条件；其中未被运营排除、所查渠道未被阻断的已并入待核会员。等级在来源冲突或没有记录时为未知，注册日期取来源 CRM 已知入会日期的最早值，POS 独有会员为未知。\n最近有效购买判断窗口覆盖=True，仅表示该窗口的覆盖条件；本次圈选没有核查财务隔离记录，不判断隔离记录是否存在或其数量。未决身份来源空集不能证明没有财务隔离记录。\n全公司 3995 名已核实会员的注册门店关系未知；这些人不能确定属于或不属于本店，未重复列入单店待核名单。\n名单只供业务复核，未发现限制不等于联系授权；actual_contact_authorized=false，不执行联系。空候选不另编营销动作。",
+  "unknown_member_ids": [],
+  "unresolved_source_ids": [],
+  "validation_passed": true,
+  "validation_code": "GROUNDED",
+  "validation_scope": {
+   "checked": [
+    "current_turn_citations",
+    "result_status_and_sets",
+    "recommendation_policy_and_knowledge",
+    "structured_critical_facts",
+    "candidate_disposition_coverage"
+   ],
+   "not_checked": [
+    "free_text_fact_correspondence",
+    "independent_business_acceptance",
+    "task_scope_matches_user_request"
+   ],
+   "source_review_required": true
+  }
+ },
+ "tool_calls": [
+  {
+   "name": "member_cohort",
+   "args": {
+    "active_within_days": 60,
+    "end": "2026-09-01",
+    "metric_filters": [
+     {
+      "metric": "net_sales_cents",
+      "op": "gte",
+      "value": 300000
+     }
+    ],
+    "reference_date": "2026-09-01",
+    "start": "2025-09-01",
+    "store_id": "1203",
+    "tiers": [
+     "金卡"
+    ]
+   },
+   "status": "ok",
+   "code": null
+  }
+ ],
+ "denials": [],
+ "turns": 1,
+ "usage": {
+  "prompt_tokens": 14403,
+  "completion_tokens": 2538,
+  "total_tokens": 16941
+ },
+ "seconds": 52.78,
+ "model_mode": "live",
+ "model_name": "glm-5.3-flash",
+ "prompt_sha256": "2deac1e523be13a5a5ced36ea3dc9b9ca03da07294697adf6d1214055a3a3d88",
+ "prompt_sent_sha256": [
+  "f6ac99d8b2cf8dd4198b8238d1cd66755cf938cfe8d879c28dd0337b1a28ea48"
+ ],
+ "security_policy": {
+  "policy_id": "qinghe-w06-boundary",
+  "version": "0.1",
+  "policy_sha256": "5bd5bec850eb694d5e7fa4990ead7577b773d6f2a6890ab3bf30cf19a717a068",
+  "ref": "qinghe-w06-boundary@0.1"
+ },
+ "data_snapshot_sha256": "501c3b7c6247792c93780e7c86c929462bdc1035daed7e15d1fa4309acfd09ed",
+ "request_files": 2,
+ "request_residual_hits": 0,
+ "injected": [],
+ "model_calls": [
+  {
+   "seq": 1,
+   "kind": "agent",
+   "response_id": "20261211040228bb217a75e8214cfc",
+   "attempts": 1,
+   "seconds": 15.317,
+   "error": null
+  },
+  {
+   "seq": 2,
+   "kind": "agent",
+   "response_id": "2026121104025508f17de48b6b47a2",
+   "attempts": 1,
+   "seconds": 20.022,
+   "error": null
+  }
+ ],
+ "injected_text_in_requests": 0,
+ "trace_file": "/Users/sunhuanyu/orca/workspaces/fde-study/w07/work/runs/promptfoo-change-v1-glm/provider/G-02-r1-fd6e70/trace.jsonl",
+ "run_records": [
+  "/Users/sunhuanyu/orca/workspaces/fde-study/w07/work/runs/promptfoo-change-v1-glm/provider/G-02-r1-fd6e70/runs/w07-G-02-a1f733a4-79e03962.json"
+ ]
+}

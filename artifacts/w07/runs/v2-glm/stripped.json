@@ -1,0 +1,10 @@
+{
+ "stripped_count": 1,
+ "note": "provider 崩溃行无模型视图输出；E-07 为产品 spaCy 1MB 缺陷（上报课程方）；baseline-glm 另有 8 行 page 序列化成字符串致 CohortRequest 校验崩溃（该阶段无客户提示词）",
+ "rows": [
+  {
+   "case": "edge/debug/E-07",
+   "error": "Error: Python error: [E088] Text of length 1328417 exceeds maximum of 1000000. The parser and NER models require roughly 1GB of temporary memory per 100,000 characters in the input. This means long te"
+  }
+ ]
+}

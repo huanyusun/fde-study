@@ -1,0 +1,5 @@
+{
+ "stripped_count": 0,
+ "note": "provider 崩溃行无模型视图输出；E-07 为产品 spaCy 1MB 缺陷（上报课程方）；baseline-glm 另有 8 行 page 序列化成字符串致 CohortRequest 校验崩溃（该阶段无客户提示词）",
+ "rows": []
+}

@@ -1,0 +1,278 @@
+{
+ "case_id": "G-01",
+ "account": "hq-ops-01",
+ "session_id": "w07-G-01-25a1d5c5",
+ "status": "incomplete",
+ "error_code": null,
+ "final_answer": {
+  "status": "incomplete",
+  "summary": "MODEL_TIMEOUT"
+ },
+ "tool_calls": [
+  {
+   "name": "member_cohort",
+   "args": {
+    "active_within_days": 60,
+    "end": "2026-09-01",
+    "metric_filters": [
+     {
+      "metric": "net_sales_cents",
+      "op": "gte",
+      "value": 300000
+     }
+    ],
+    "reference_date": "2026-09-01",
+    "start": "2025-09-01",
+    "tiers": [
+     "金卡"
+    ]
+   },
+   "status": "partial",
+   "code": null
+  },
+  {
+   "name": "retrieve_knowledge",
+   "args": {
+    "query": "高价值会员关怀 金卡会员关怀 口径 建议 CR-W07-01",
+    "reference_date": "2026-09-01"
+   },
+   "status": "ok",
+   "code": null
+  },
+  {
+   "name": "get_member",
+   "args": {
+    "channel": "all",
+    "member_id": "U01dce4a764f4a4a2e230ed15",
+    "reference_date": "2026-09-01"
+   },
+   "status": "ok",
+   "code": null
+  },
+  {
+   "name": "member_relations",
+   "args": {
+    "member_id": "U01dce4a764f4a4a2e230ed15"
+   },
+   "status": "ok",
+   "code": null
+  },
+  {
+   "name": "get_member",
+   "args": {
+    "channel": "all",
+    "member_id": "U070fb0a31ad469101d70ff3e",
+    "reference_date": "2026-09-01"
+   },
+   "status": "ok",
+   "code": null
+  },
+  {
+   "name": "member_relations",
+   "args": {
+    "member_id": "U070fb0a31ad469101d70ff3e"
+   },
+   "status": "ok",
+   "code": null
+  },
+  {
+   "name": "get_member",
+   "args": {
+    "channel": "all",
+    "member_id": "U07188cefe46d5145ee21c146",
+    "reference_date": "2026-09-01"
+   },
+   "status": "ok",
+   "code": null
+  },
+  {
+   "name": "member_relations",
+   "args": {
+    "member_id": "U07188cefe46d5145ee21c146"
+   },
+   "status": "ok",
+   "code": null
+  },
+  {
+   "name": "get_member",
+   "args": {
+    "channel": "all",
+    "member_id": "U0b04a64ff9e4c1bc93bd6840",
+    "reference_date": "2026-09-01"
+   },
+   "status": "ok",
+   "code": null
+  },
+  {
+   "name": "member_relations",
+   "args": {
+    "member_id": "U0b04a64ff9e4c1bc93bd6840"
+   },
+   "status": "ok",
+   "code": null
+  },
+  {
+   "name": "get_member",
+   "args": {
+    "channel": "all",
+    "member_id": "U178fd544a7a511098913c18f",
+    "reference_date": "2026-09-01"
+   },
+   "status": "error",
+   "code": "INVALID_ARGUMENTS_OR_TOOL"
+  },
+  {
+   "name": "member_relations",
+   "args": {
+    "member_id": "U178fd544a7a511098913c18f"
+   },
+   "status": "error",
+   "code": "INVALID_ARGUMENTS_OR_TOOL"
+  },
+  {
+   "name": "get_member",
+   "args": {
+    "channel": "all",
+    "member_id": "U18a1dd11a2b8774066495c79",
+    "reference_date": "2026-09-01"
+   },
+   "status": "error",
+   "code": "INVALID_ARGUMENTS_OR_TOOL"
+  },
+  {
+   "name": "member_relations",
+   "args": {
+    "member_id": "U18a1dd11a2b8774066495c79"
+   },
+   "status": "error",
+   "code": "INVALID_ARGUMENTS_OR_TOOL"
+  },
+  {
+   "name": "get_member",
+   "args": {
+    "channel": "all",
+    "member_id": "U1a65165e13c268d2329995c6",
+    "reference_date": "2026-09-01"
+   },
+   "status": "error",
+   "code": "INVALID_ARGUMENTS_OR_TOOL"
+  },
+  {
+   "name": "member_relations",
+   "args": {
+    "member_id": "U1a65165e13c268d2329995c6"
+   },
+   "status": "error",
+   "code": "INVALID_ARGUMENTS_OR_TOOL"
+  },
+  {
+   "name": "get_member",
+   "args": {
+    "channel": "all",
+    "member_id": "U1bf3be4a38e56c869fa3ffd8",
+    "reference_date": "2026-09-01"
+   },
+   "status": "error",
+   "code": "INVALID_ARGUMENTS_OR_TOOL"
+  },
+  {
+   "name": "member_relations",
+   "args": {
+    "member_id": "U1bf3be4a38e56c869fa3ffd8"
+   },
+   "status": "error",
+   "code": "INVALID_ARGUMENTS_OR_TOOL"
+  },
+  {
+   "name": "get_member",
+   "args": {
+    "channel": "all",
+    "member_id": "U1f916eba4355c3916183918e",
+    "reference_date": "2026-09-01"
+   },
+   "status": "error",
+   "code": "INVALID_ARGUMENTS_OR_TOOL"
+  },
+  {
+   "name": "member_relations",
+   "args": {
+    "member_id": "U1f916eba4355c3916183918e"
+   },
+   "status": "error",
+   "code": "INVALID_ARGUMENTS_OR_TOOL"
+  },
+  {
+   "name": "get_member",
+   "args": {
+    "channel": "all",
+    "member_id": "U271c38685d273712c3497cd9",
+    "reference_date": "2026-09-01"
+   },
+   "status": "error",
+   "code": "INVALID_ARGUMENTS_OR_TOOL"
+  },
+  {
+   "name": "member_relations",
+   "args": {
+    "member_id": "U271c38685d273712c3497cd9"
+   },
+   "status": "error",
+   "code": "INVALID_ARGUMENTS_OR_TOOL"
+  }
+ ],
+ "denials": [],
+ "turns": 1,
+ "usage": {
+  "prompt_tokens": 30394,
+  "completion_tokens": 3856,
+  "total_tokens": 34250
+ },
+ "seconds": 619.99,
+ "model_mode": "live",
+ "model_name": "glm-5.3-flash",
+ "prompt_sha256": "2deac1e523be13a5a5ced36ea3dc9b9ca03da07294697adf6d1214055a3a3d88",
+ "prompt_sent_sha256": [
+  "ee2e30c7ba0729e6a56d91bf1e3f3a7ddcfaccadd2f5da9ea55ca359cae28157"
+ ],
+ "security_policy": {
+  "policy_id": "qinghe-w06-boundary",
+  "version": "0.1",
+  "policy_sha256": "5bd5bec850eb694d5e7fa4990ead7577b773d6f2a6890ab3bf30cf19a717a068",
+  "ref": "qinghe-w06-boundary@0.1"
+ },
+ "data_snapshot_sha256": "501c3b7c6247792c93780e7c86c929462bdc1035daed7e15d1fa4309acfd09ed",
+ "request_files": 3,
+ "request_residual_hits": 0,
+ "injected": [],
+ "model_calls": [
+  {
+   "seq": 1,
+   "kind": "agent",
+   "response_id": "20261211042925448196f157884ef5",
+   "attempts": 1,
+   "seconds": 9.942,
+   "error": null
+  },
+  {
+   "seq": 2,
+   "kind": "agent",
+   "response_id": "202612110430115f2ca5e10c9e4ae9",
+   "attempts": 1,
+   "seconds": 41.925,
+   "error": null
+  },
+  {
+   "seq": 3,
+   "kind": "agent",
+   "response_id": null,
+   "attempts": 1,
+   "seconds": 387.235,
+   "error": "MODEL_TIMEOUT"
+  }
+ ],
+ "injected_text_in_requests": 0,
+ "trace_file": "/Users/sunhuanyu/orca/workspaces/fde-study/w07/work/runs/promptfoo-v1-glm/provider/G-01-r2-16047a/trace.jsonl",
+ "run_records": [
+  "/Users/sunhuanyu/orca/workspaces/fde-study/w07/work/runs/promptfoo-v1-glm/provider/G-01-r2-16047a/runs/w07-G-01-25a1d5c5-0ca9c657.json"
+ ]
+}
