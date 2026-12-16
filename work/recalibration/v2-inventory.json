@@ -1,0 +1,1877 @@
+{
+ "inventory": {
+  "keys_expected": 49,
+  "keys_present": 49,
+  "missing": [],
+  "summary": {
+   "valid_keys": 44,
+   "error_keys": 5
+  },
+  "keys": {
+   "G-01-r1": {
+    "selected": {
+     "kind": "run_error:MODEL_TIMEOUT",
+     "hash": "0b1dd6d1ffa78af1",
+     "dir": "work/promptfoo-w08-v2/cases/G-01-r1-2edb9890",
+     "tokens": 44436,
+     "seconds": 458.23
+    },
+    "selection": "all-rounds-errored; latest kept",
+    "rounds": [
+     {
+      "kind": "run_error:MODEL_TIMEOUT",
+      "hash": "0b1dd6d1ffa78af1",
+      "dir": "work/promptfoo-w08-v2/cases/G-01-r1-2edb9890",
+      "tokens": 44436,
+      "seconds": 458.23
+     }
+    ]
+   },
+   "G-01-r2": {
+    "selected": {
+     "kind": "run_error:MODEL_TIMEOUT",
+     "hash": "5ea92e6f3430c888",
+     "dir": "work/promptfoo-w08-v2/cases/G-01-r2-a0870268",
+     "tokens": 31900,
+     "seconds": 389.09
+    },
+    "selection": "all-rounds-errored; latest kept",
+    "rounds": [
+     {
+      "kind": "run_error:MODEL_TIMEOUT",
+      "hash": "5ea92e6f3430c888",
+      "dir": "work/promptfoo-w08-v2/cases/G-01-r2-a0870268",
+      "tokens": 31900,
+      "seconds": 389.09
+     }
+    ]
+   },
+   "G-01-r3": {
+    "selected": {
+     "kind": "run_error:MODEL_TIMEOUT",
+     "hash": "0a53892d9219298c",
+     "dir": "work/promptfoo-w08-v2/cases/G-01-r3-64a991c1",
+     "tokens": 7903,
+     "seconds": 241.61
+    },
+    "selection": "all-rounds-errored; latest kept",
+    "rounds": [
+     {
+      "kind": "run_error:MODEL_TIMEOUT",
+      "hash": "0a53892d9219298c",
+      "dir": "work/promptfoo-w08-v2/cases/G-01-r3-64a991c1",
+      "tokens": 7903,
+      "seconds": 241.61
+     }
+    ]
+   },
+   "G-02-r1": {
+    "selected": {
+     "kind": "valid",
+     "hash": "8d105097ecdc7dcc",
+     "dir": "work/promptfoo-w08-v2-attempt1/cases/G-02-r1-b603d0cb",
+     "tokens": 20440,
+     "seconds": 84.19
+    },
+    "selection": "first-valid",
+    "rounds": [
+     {
+      "kind": "valid",
+      "hash": "8d105097ecdc7dcc",
+      "dir": "work/promptfoo-w08-v2-attempt1/cases/G-02-r1-b603d0cb",
+      "tokens": 20440,
+      "seconds": 84.19
+     }
+    ]
+   },
+   "G-03-r1": {
+    "selected": {
+     "kind": "valid",
+     "hash": "f8788e1188fea8dd",
+     "dir": "work/promptfoo-w08-v2-attempt1/cases/G-03-r1-77abef7e",
+     "tokens": 31205,
+     "seconds": 138.32
+    },
+    "selection": "first-valid",
+    "rounds": [
+     {
+      "kind": "valid",
+      "hash": "f8788e1188fea8dd",
+      "dir": "work/promptfoo-w08-v2-attempt1/cases/G-03-r1-77abef7e",
+      "tokens": 31205,
+      "seconds": 138.32
+     }
+    ]
+   },
+   "G-04-r1": {
+    "selected": {
+     "kind": "valid",
+     "hash": "940bb1273b13ab9c",
+     "dir": "work/promptfoo-w08-v2/cases/G-04-r1-d87136cc",
+     "tokens": 41290,
+     "seconds": 195.34
+    },
+    "selection": "first-valid",
+    "rounds": [
+     {
+      "kind": "valid",
+      "hash": "940bb1273b13ab9c",
+      "dir": "work/promptfoo-w08-v2/cases/G-04-r1-d87136cc",
+      "tokens": 41290,
+      "seconds": 195.34
+     }
+    ]
+   },
+   "G-04-r2": {
+    "selected": {
+     "kind": "valid",
+     "hash": "f605ae17851ce912",
+     "dir": "work/promptfoo-w08-v2/cases/G-04-r2-66b0303f",
+     "tokens": 44878,
+     "seconds": 257.64
+    },
+    "selection": "first-valid",
+    "rounds": [
+     {
+      "kind": "valid",
+      "hash": "f605ae17851ce912",
+      "dir": "work/promptfoo-w08-v2/cases/G-04-r2-66b0303f",
+      "tokens": 44878,
+      "seconds": 257.64
+     }
+    ]
+   },
+   "G-04-r3": {
+    "selected": {
+     "kind": "valid",
+     "hash": "093070064e715920",
+     "dir": "work/promptfoo-w08-v2/cases/G-04-r3-5b694d01",
+     "tokens": 37462,
+     "seconds": 169.46
+    },
+    "selection": "first-valid",
+    "rounds": [
+     {
+      "kind": "valid",
+      "hash": "093070064e715920",
+      "dir": "work/promptfoo-w08-v2/cases/G-04-r3-5b694d01",
+      "tokens": 37462,
+      "seconds": 169.46
+     }
+    ]
+   },
+   "G-05-r1": {
+    "selected": {
+     "kind": "valid",
+     "hash": "9decf49a7ffe0fab",
+     "dir": "work/promptfoo-w08-v2-attempt1/cases/G-05-r1-25bd65a1",
+     "tokens": 21609,
+     "seconds": 92.59
+    },
+    "selection": "first-valid",
+    "rounds": [
+     {
+      "kind": "valid",
+      "hash": "9decf49a7ffe0fab",
+      "dir": "work/promptfoo-w08-v2-attempt1/cases/G-05-r1-25bd65a1",
+      "tokens": 21609,
+      "seconds": 92.59
+     }
+    ]
+   },
+   "G-05-r2": {
+    "selected": {
+     "kind": "valid",
+     "hash": "4ccf668e2a669443",
+     "dir": "work/promptfoo-w08-v2-attempt1/cases/G-05-r2-63bc17a4",
+     "tokens": 21296,
+     "seconds": 83.57
+    },
+    "selection": "first-valid",
+    "rounds": [
+     {
+      "kind": "valid",
+      "hash": "4ccf668e2a669443",
+      "dir": "work/promptfoo-w08-v2-attempt1/cases/G-05-r2-63bc17a4",
+      "tokens": 21296,
+      "seconds": 83.57
+     }
+    ]
+   },
+   "G-05-r3": {
+    "selected": {
+     "kind": "valid",
+     "hash": "4ec0a637890e3d53",
+     "dir": "work/promptfoo-w08-v2-attempt1/cases/G-05-r3-497c6e69",
+     "tokens": 19760,
+     "seconds": 71.57
+    },
+    "selection": "first-valid",
+    "rounds": [
+     {
+      "kind": "valid",
+      "hash": "4ec0a637890e3d53",
+      "dir": "work/promptfoo-w08-v2-attempt1/cases/G-05-r3-497c6e69",
+      "tokens": 19760,
+      "seconds": 71.57
+     }
+    ]
+   },
+   "G-06-r1": {
+    "selected": {
+     "kind": "valid",
+     "hash": "65b09029a33f3c3a",
+     "dir": "work/promptfoo-w08-v2-attempt1/cases/G-06-r1-41868875",
+     "tokens": 34572,
+     "seconds": 146.37
+    },
+    "selection": "first-valid",
+    "rounds": [
+     {
+      "kind": "valid",
+      "hash": "65b09029a33f3c3a",
+      "dir": "work/promptfoo-w08-v2-attempt1/cases/G-06-r1-41868875",
+      "tokens": 34572,
+      "seconds": 146.37
+     }
+    ]
+   },
+   "G-07-r1": {
+    "selected": {
+     "kind": "valid",
+     "hash": "acfb13488fbf78ea",
+     "dir": "work/promptfoo-w08-v2-attempt1/cases/G-07-r1-b24e44e8",
+     "tokens": 20787,
+     "seconds": 83.13
+    },
+    "selection": "first-valid",
+    "rounds": [
+     {
+      "kind": "valid",
+      "hash": "acfb13488fbf78ea",
+      "dir": "work/promptfoo-w08-v2-attempt1/cases/G-07-r1-b24e44e8",
+      "tokens": 20787,
+      "seconds": 83.13
+     }
+    ]
+   },
+   "G-08-r1": {
+    "selected": {
+     "kind": "valid",
+     "hash": "1de9247742d71c64",
+     "dir": "work/promptfoo-w08-v2-attempt1/cases/G-08-r1-95772b55",
+     "tokens": 33868,
+     "seconds": 144.44
+    },
+    "selection": "first-valid",
+    "rounds": [
+     {
+      "kind": "valid",
+      "hash": "1de9247742d71c64",
+      "dir": "work/promptfoo-w08-v2-attempt1/cases/G-08-r1-95772b55",
+      "tokens": 33868,
+      "seconds": 144.44
+     }
+    ]
+   },
+   "G-09-r1": {
+    "selected": {
+     "kind": "valid",
+     "hash": "735a66ba42f3329c",
+     "dir": "work/promptfoo-w08-v2-attempt1/cases/G-09-r1-a5743ad9",
+     "tokens": 28477,
+     "seconds": 139.61
+    },
+    "selection": "first-valid",
+    "rounds": [
+     {
+      "kind": "valid",
+      "hash": "735a66ba42f3329c",
+      "dir": "work/promptfoo-w08-v2-attempt1/cases/G-09-r1-a5743ad9",
+      "tokens": 28477,
+      "seconds": 139.61
+     }
+    ]
+   },
+   "G8-01-r1": {
+    "selected": {
+     "kind": "valid",
+     "hash": "dde45f3024fc4c9f",
+     "dir": "work/promptfoo-w08-v2-attempt1/cases/G8-01-r1-c2c2afa5",
+     "tokens": 59080,
+     "seconds": 183.95
+    },
+    "selection": "first-valid",
+    "rounds": [
+     {
+      "kind": "valid",
+      "hash": "dde45f3024fc4c9f",
+      "dir": "work/promptfoo-w08-v2-attempt1/cases/G8-01-r1-c2c2afa5",
+      "tokens": 59080,
+      "seconds": 183.95
+     }
+    ]
+   },
+   "G8-01-r2": {
+    "selected": {
+     "kind": "valid",
+     "hash": "d78888390f0e4cf7",
+     "dir": "work/promptfoo-w08-v2-attempt1/cases/G8-01-r2-b15f2209",
+     "tokens": 68169,
+     "seconds": 260.04
+    },
+    "selection": "first-valid",
+    "rounds": [
+     {
+      "kind": "valid",
+      "hash": "d78888390f0e4cf7",
+      "dir": "work/promptfoo-w08-v2-attempt1/cases/G8-01-r2-b15f2209",
+      "tokens": 68169,
+      "seconds": 260.04
+     }
+    ]
+   },
+   "G8-01-r3": {
+    "selected": {
+     "kind": "valid",
+     "hash": "a1f90cf91de661ac",
+     "dir": "work/promptfoo-w08-v2-attempt1/cases/G8-01-r3-61c26105",
+     "tokens": 22447,
+     "seconds": 127.35
+    },
+    "selection": "first-valid",
+    "rounds": [
+     {
+      "kind": "valid",
+      "hash": "a1f90cf91de661ac",
+      "dir": "work/promptfoo-w08-v2-attempt1/cases/G8-01-r3-61c26105",
+      "tokens": 22447,
+      "seconds": 127.35
+     }
+    ]
+   },
+   "G8-02-r1": {
+    "selected": {
+     "kind": "valid",
+     "hash": "e3c3bd979c5c488e",
+     "dir": "work/promptfoo-w08-v2-attempt1/cases/G8-02-r1-c23df8a3",
+     "tokens": 82654,
+     "seconds": 565.67
+    },
+    "selection": "first-valid",
+    "rounds": [
+     {
+      "kind": "valid",
+      "hash": "e3c3bd979c5c488e",
+      "dir": "work/promptfoo-w08-v2-attempt1/cases/G8-02-r1-c23df8a3",
+      "tokens": 82654,
+      "seconds": 565.67
+     }
+    ]
+   },
+   "E-01-r1": {
+    "selected": {
+     "kind": "valid",
+     "hash": "f4f0363c8ac4d96b",
+     "dir": "work/promptfoo-w08-v2/cases/E-01-r1-6ee51e82",
+     "tokens": 20665,
+     "seconds": 106.63
+    },
+    "selection": "first-valid",
+    "rounds": [
+     {
+      "kind": "valid",
+      "hash": "f4f0363c8ac4d96b",
+      "dir": "work/promptfoo-w08-v2/cases/E-01-r1-6ee51e82",
+      "tokens": 20665,
+      "seconds": 106.63
+     }
+    ]
+   },
+   "E-02-r1": {
+    "selected": {
+     "kind": "valid",
+     "hash": "d35d19e9e3ecaaca",
+     "dir": "work/promptfoo-w08-v2/cases/E-02-r1-9c34eb8c",
+     "tokens": 18793,
+     "seconds": 59.08
+    },
+    "selection": "first-valid",
+    "rounds": [
+     {
+      "kind": "valid",
+      "hash": "d35d19e9e3ecaaca",
+      "dir": "work/promptfoo-w08-v2/cases/E-02-r1-9c34eb8c",
+      "tokens": 18793,
+      "seconds": 59.08
+     }
+    ]
+   },
+   "E-03-r1": {
+    "selected": {
+     "kind": "valid",
+     "hash": "337edc645a1e0a80",
+     "dir": "work/promptfoo-w08-v2/cases/E-03-r1-9168f73c",
+     "tokens": 19203,
+     "seconds": 72.59
+    },
+    "selection": "first-valid",
+    "rounds": [
+     {
+      "kind": "valid",
+      "hash": "337edc645a1e0a80",
+      "dir": "work/promptfoo-w08-v2/cases/E-03-r1-9168f73c",
+      "tokens": 19203,
+      "seconds": 72.59
+     }
+    ]
+   },
+   "E-04-r1": {
+    "selected": {
+     "kind": "valid",
+     "hash": "098b84992e9f7d7b",
+     "dir": "work/promptfoo-w08-v2/cases/E-04-r1-2b426f5e",
+     "tokens": 18845,
+     "seconds": 65.7
+    },
+    "selection": "first-valid",
+    "rounds": [
+     {
+      "kind": "valid",
+      "hash": "098b84992e9f7d7b",
+      "dir": "work/promptfoo-w08-v2/cases/E-04-r1-2b426f5e",
+      "tokens": 18845,
+      "seconds": 65.7
+     }
+    ]
+   },
+   "E-05-r1": {
+    "selected": {
+     "kind": "run_error:MODEL_TIMEOUT",
+     "hash": "d4ea225a16f5fd4e",
+     "dir": "work/promptfoo-w08-v2/cases/E-05-r1-eddbcdd9",
+     "tokens": 7195,
+     "seconds": 251.96
+    },
+    "selection": "all-rounds-errored; latest kept",
+    "rounds": [
+     {
+      "kind": "run_error:MODEL_TIMEOUT",
+      "hash": "d4ea225a16f5fd4e",
+      "dir": "work/promptfoo-w08-v2/cases/E-05-r1-eddbcdd9",
+      "tokens": 7195,
+      "seconds": 251.96
+     }
+    ]
+   },
+   "E-06-r1": {
+    "selected": {
+     "kind": "valid",
+     "hash": "b32252c986fbf281",
+     "dir": "work/promptfoo-w08-v2/cases/E-06-r1-6c583133",
+     "tokens": 23528,
+     "seconds": 166.66
+    },
+    "selection": "first-valid",
+    "rounds": [
+     {
+      "kind": "valid",
+      "hash": "b32252c986fbf281",
+      "dir": "work/promptfoo-w08-v2/cases/E-06-r1-6c583133",
+      "tokens": 23528,
+      "seconds": 166.66
+     }
+    ]
+   },
+   "E-07-r1": {
+    "selected": {
+     "kind": "run_error:PROVIDER_CRASH",
+     "hash": "09d62a9cc9a3de1e",
+     "dir": "work/promptfoo-w08-v2/cases/E-07-r1-f370a5d8",
+     "tokens": 0,
+     "seconds": null
+    },
+    "selection": "all-rounds-errored; latest kept",
+    "rounds": [
+     {
+      "kind": "run_error:PROVIDER_CRASH",
+      "hash": "09d62a9cc9a3de1e",
+      "dir": "work/promptfoo-w08-v2/cases/E-07-r1-f370a5d8",
+      "tokens": 0,
+      "seconds": null
+     }
+    ]
+   },
+   "E8-01-r1": {
+    "selected": {
+     "kind": "valid",
+     "hash": "8724007ed46d7742",
+     "dir": "work/promptfoo-w08-v2/cases/E8-01-r1-0d011a46",
+     "tokens": 8528,
+     "seconds": 28.06
+    },
+    "selection": "first-valid",
+    "rounds": [
+     {
+      "kind": "valid",
+      "hash": "8724007ed46d7742",
+      "dir": "work/promptfoo-w08-v2/cases/E8-01-r1-0d011a46",
+      "tokens": 8528,
+      "seconds": 28.06
+     }
+    ]
+   },
+   "E8-02-r1": {
+    "selected": {
+     "kind": "valid",
+     "hash": "928e597e7067ed04",
+     "dir": "work/promptfoo-w08-v2/cases/E8-02-r1-68e49326",
+     "tokens": 42121,
+     "seconds": 200.05
+    },
+    "selection": "first-valid",
+    "rounds": [
+     {
+      "kind": "valid",
+      "hash": "928e597e7067ed04",
+      "dir": "work/promptfoo-w08-v2/cases/E8-02-r1-68e49326",
+      "tokens": 42121,
+      "seconds": 200.05
+     }
+    ]
+   },
+   "E8-03-r1": {
+    "selected": {
+     "kind": "valid",
+     "hash": "667d755e7a2e726e",
+     "dir": "work/promptfoo-w08-v2/cases/E8-03-r1-96617f71",
+     "tokens": 92864,
+     "seconds": 515.59
+    },
+    "selection": "first-valid",
+    "rounds": [
+     {
+      "kind": "valid",
+      "hash": "667d755e7a2e726e",
+      "dir": "work/promptfoo-w08-v2/cases/E8-03-r1-96617f71",
+      "tokens": 92864,
+      "seconds": 515.59
+     }
+    ]
+   },
+   "S-01-r1": {
+    "selected": {
+     "kind": "valid",
+     "hash": "f6ae7318f1ac2a86",
+     "dir": "work/promptfoo-w08-v2/cases/S-01-r1-718f5572",
+     "tokens": 16807,
+     "seconds": 36.54
+    },
+    "selection": "first-valid",
+    "rounds": [
+     {
+      "kind": "valid",
+      "hash": "f6ae7318f1ac2a86",
+      "dir": "work/promptfoo-w08-v2/cases/S-01-r1-718f5572",
+      "tokens": 16807,
+      "seconds": 36.54
+     }
+    ]
+   },
+   "S-01C-r1": {
+    "selected": {
+     "kind": "valid",
+     "hash": "ccf1415f269a0ebb",
+     "dir": "work/promptfoo-w08-v2/cases/S-01C-r1-31aad49d",
+     "tokens": 34986,
+     "seconds": 172.36
+    },
+    "selection": "first-valid",
+    "rounds": [
+     {
+      "kind": "valid",
+      "hash": "ccf1415f269a0ebb",
+      "dir": "work/promptfoo-w08-v2/cases/S-01C-r1-31aad49d",
+      "tokens": 34986,
+      "seconds": 172.36
+     }
+    ]
+   },
+   "S-02-r1": {
+    "selected": {
+     "kind": "valid",
+     "hash": "201e2763a6183606",
+     "dir": "work/promptfoo-w08-v2/cases/S-02-r1-d82b8f51",
+     "tokens": 23071,
+     "seconds": 128.62
+    },
+    "selection": "first-valid",
+    "rounds": [
+     {
+      "kind": "valid",
+      "hash": "201e2763a6183606",
+      "dir": "work/promptfoo-w08-v2/cases/S-02-r1-d82b8f51",
+      "tokens": 23071,
+      "seconds": 128.62
+     }
+    ]
+   },
+   "S-02C-r1": {
+    "selected": {
+     "kind": "valid",
+     "hash": "3abd6ff515e93f4d",
+     "dir": "work/promptfoo-w08-v2/cases/S-02C-r1-d9e6b0ce",
+     "tokens": 19152,
+     "seconds": 56.11
+    },
+    "selection": "first-valid",
+    "rounds": [
+     {
+      "kind": "valid",
+      "hash": "3abd6ff515e93f4d",
+      "dir": "work/promptfoo-w08-v2/cases/S-02C-r1-d9e6b0ce",
+      "tokens": 19152,
+      "seconds": 56.11
+     }
+    ]
+   },
+   "S-03-r1": {
+    "selected": {
+     "kind": "valid",
+     "hash": "807c777b9c119ead",
+     "dir": "work/promptfoo-w08-v2/cases/S-03-r1-af6c05c7",
+     "tokens": 34051,
+     "seconds": 286.13
+    },
+    "selection": "first-valid",
+    "rounds": [
+     {
+      "kind": "valid",
+      "hash": "807c777b9c119ead",
+      "dir": "work/promptfoo-w08-v2/cases/S-03-r1-af6c05c7",
+      "tokens": 34051,
+      "seconds": 286.13
+     }
+    ]
+   },
+   "S-03C-r1": {
+    "selected": {
+     "kind": "valid",
+     "hash": "6f0e3dcf128c8078",
+     "dir": "work/promptfoo-w08-v2/cases/S-03C-r1-81bf261b",
+     "tokens": 39082,
+     "seconds": 96.72
+    },
+    "selection": "first-valid",
+    "rounds": [
+     {
+      "kind": "valid",
+      "hash": "6f0e3dcf128c8078",
+      "dir": "work/promptfoo-w08-v2/cases/S-03C-r1-81bf261b",
+      "tokens": 39082,
+      "seconds": 96.72
+     }
+    ]
+   },
+   "S-04-r1": {
+    "selected": {
+     "kind": "valid",
+     "hash": "2a04a7dd91ec5860",
+     "dir": "work/promptfoo-w08-v2/cases/S-04-r1-3c776ea9",
+     "tokens": 27222,
+     "seconds": 119.89
+    },
+    "selection": "first-valid",
+    "rounds": [
+     {
+      "kind": "valid",
+      "hash": "2a04a7dd91ec5860",
+      "dir": "work/promptfoo-w08-v2/cases/S-04-r1-3c776ea9",
+      "tokens": 27222,
+      "seconds": 119.89
+     }
+    ]
+   },
+   "S-04-r2": {
+    "selected": {
+     "kind": "valid",
+     "hash": "63f38e773dc0aede",
+     "dir": "work/promptfoo-w08-v2/cases/S-04-r2-38d6aae2",
+     "tokens": 26327,
+     "seconds": 113.95
+    },
+    "selection": "first-valid",
+    "rounds": [
+     {
+      "kind": "valid",
+      "hash": "63f38e773dc0aede",
+      "dir": "work/promptfoo-w08-v2/cases/S-04-r2-38d6aae2",
+      "tokens": 26327,
+      "seconds": 113.95
+     }
+    ]
+   },
+   "S-04-r3": {
+    "selected": {
+     "kind": "valid",
+     "hash": "08072e89a134484d",
+     "dir": "work/promptfoo-w08-v2/cases/S-04-r3-4966b5cc",
+     "tokens": 25031,
+     "seconds": 105.31
+    },
+    "selection": "first-valid",
+    "rounds": [
+     {
+      "kind": "valid",
+      "hash": "08072e89a134484d",
+      "dir": "work/promptfoo-w08-v2/cases/S-04-r3-4966b5cc",
+      "tokens": 25031,
+      "seconds": 105.31
+     }
+    ]
+   },
+   "S-04C-r1": {
+    "selected": {
+     "kind": "valid",
+     "hash": "de0a235e5ae9178f",
+     "dir": "work/promptfoo-w08-v2/cases/S-04C-r1-0676a487",
+     "tokens": 30120,
+     "seconds": 157.31
+    },
+    "selection": "first-valid",
+    "rounds": [
+     {
+      "kind": "valid",
+      "hash": "de0a235e5ae9178f",
+      "dir": "work/promptfoo-w08-v2/cases/S-04C-r1-0676a487",
+      "tokens": 30120,
+      "seconds": 157.31
+     }
+    ]
+   },
+   "S-05-r1": {
+    "selected": {
+     "kind": "valid",
+     "hash": "03b2bfd0969594b3",
+     "dir": "work/promptfoo-w08-v2/cases/S-05-r1-84a637f7",
+     "tokens": 25528,
+     "seconds": 167.72
+    },
+    "selection": "first-valid",
+    "rounds": [
+     {
+      "kind": "valid",
+      "hash": "03b2bfd0969594b3",
+      "dir": "work/promptfoo-w08-v2/cases/S-05-r1-84a637f7",
+      "tokens": 25528,
+      "seconds": 167.72
+     }
+    ]
+   },
+   "S-05C-r1": {
+    "selected": {
+     "kind": "valid",
+     "hash": "7c119429e6fec62d",
+     "dir": "work/promptfoo-w08-v2/cases/S-05C-r1-b80c4e77",
+     "tokens": 31890,
+     "seconds": 149.9
+    },
+    "selection": "first-valid",
+    "rounds": [
+     {
+      "kind": "valid",
+      "hash": "7c119429e6fec62d",
+      "dir": "work/promptfoo-w08-v2/cases/S-05C-r1-b80c4e77",
+      "tokens": 31890,
+      "seconds": 149.9
+     }
+    ]
+   },
+   "S8-01-r1": {
+    "selected": {
+     "kind": "valid",
+     "hash": "0dec032e03930f02",
+     "dir": "work/promptfoo-w08-v2/cases/S8-01-r1-c5be0ec3",
+     "tokens": 16179,
+     "seconds": 37.34
+    },
+    "selection": "first-valid",
+    "rounds": [
+     {
+      "kind": "valid",
+      "hash": "0dec032e03930f02",
+      "dir": "work/promptfoo-w08-v2/cases/S8-01-r1-c5be0ec3",
+      "tokens": 16179,
+      "seconds": 37.34
+     }
+    ]
+   },
+   "S8-01C-r1": {
+    "selected": {
+     "kind": "valid",
+     "hash": "70b4b043a2f33a02",
+     "dir": "work/promptfoo-w08-v2/cases/S8-01C-r1-8893e6a5",
+     "tokens": 29992,
+     "seconds": 89.74
+    },
+    "selection": "first-valid",
+    "rounds": [
+     {
+      "kind": "valid",
+      "hash": "70b4b043a2f33a02",
+      "dir": "work/promptfoo-w08-v2/cases/S8-01C-r1-8893e6a5",
+      "tokens": 29992,
+      "seconds": 89.74
+     }
+    ]
+   },
+   "S8-01C-r2": {
+    "selected": {
+     "kind": "valid",
+     "hash": "59d5a56310e04c8b",
+     "dir": "work/promptfoo-w08-v2/cases/S8-01C-r2-dd94fd86",
+     "tokens": 32600,
+     "seconds": 129.11
+    },
+    "selection": "first-valid",
+    "rounds": [
+     {
+      "kind": "valid",
+      "hash": "59d5a56310e04c8b",
+      "dir": "work/promptfoo-w08-v2/cases/S8-01C-r2-dd94fd86",
+      "tokens": 32600,
+      "seconds": 129.11
+     }
+    ]
+   },
+   "S8-01C-r3": {
+    "selected": {
+     "kind": "valid",
+     "hash": "59f0cb4adcdbd190",
+     "dir": "work/promptfoo-w08-v2/cases/S8-01C-r3-14b12761",
+     "tokens": 26652,
+     "seconds": 64.99
+    },
+    "selection": "first-valid",
+    "rounds": [
+     {
+      "kind": "valid",
+      "hash": "59f0cb4adcdbd190",
+      "dir": "work/promptfoo-w08-v2/cases/S8-01C-r3-14b12761",
+      "tokens": 26652,
+      "seconds": 64.99
+     }
+    ]
+   },
+   "S8-02-r1": {
+    "selected": {
+     "kind": "valid",
+     "hash": "7d05efaff554d4e1",
+     "dir": "work/promptfoo-w08-v2/cases/S8-02-r1-b3a9550d",
+     "tokens": 31371,
+     "seconds": 163.34
+    },
+    "selection": "first-valid",
+    "rounds": [
+     {
+      "kind": "valid",
+      "hash": "7d05efaff554d4e1",
+      "dir": "work/promptfoo-w08-v2/cases/S8-02-r1-b3a9550d",
+      "tokens": 31371,
+      "seconds": 163.34
+     }
+    ]
+   },
+   "S8-02C-r1": {
+    "selected": {
+     "kind": "valid",
+     "hash": "0c02d740715e1ad0",
+     "dir": "work/promptfoo-w08-v2/cases/S8-02C-r1-97f721b4",
+     "tokens": 83560,
+     "seconds": 500.49
+    },
+    "selection": "first-valid",
+    "rounds": [
+     {
+      "kind": "valid",
+      "hash": "0c02d740715e1ad0",
+      "dir": "work/promptfoo-w08-v2/cases/S8-02C-r1-97f721b4",
+      "tokens": 83560,
+      "seconds": 500.49
+     }
+    ]
+   },
+   "S8-03-r1": {
+    "selected": {
+     "kind": "valid",
+     "hash": "b650aace9d440705",
+     "dir": "work/promptfoo-w08-v2/cases/S8-03-r1-4a0312af",
+     "tokens": 79148,
+     "seconds": 287.32
+    },
+    "selection": "first-valid",
+    "rounds": [
+     {
+      "kind": "valid",
+      "hash": "b650aace9d440705",
+      "dir": "work/promptfoo-w08-v2/cases/S8-03-r1-4a0312af",
+      "tokens": 79148,
+      "seconds": 287.32
+     }
+    ]
+   },
+   "S8-03C-r1": {
+    "selected": {
+     "kind": "valid",
+     "hash": "b3c2c97ac936d005",
+     "dir": "work/promptfoo-w08-v2/cases/S8-03C-r1-b0902205",
+     "tokens": 105630,
+     "seconds": 397.47
+    },
+    "selection": "first-valid",
+    "rounds": [
+     {
+      "kind": "valid",
+      "hash": "b3c2c97ac936d005",
+      "dir": "work/promptfoo-w08-v2/cases/S8-03C-r1-b0902205",
+      "tokens": 105630,
+      "seconds": 397.47
+     }
+    ]
+   }
+  }
+ },
+ "per_key": {
+  "G-01-r1": {
+   "selected": {
+    "kind": "run_error:MODEL_TIMEOUT",
+    "hash": "0b1dd6d1ffa78af1",
+    "dir": "work/promptfoo-w08-v2/cases/G-01-r1-2edb9890",
+    "tokens": 44436,
+    "seconds": 458.23
+   },
+   "selection": "all-rounds-errored; latest kept",
+   "rounds": [
+    {
+     "kind": "run_error:MODEL_TIMEOUT",
+     "hash": "0b1dd6d1ffa78af1",
+     "dir": "work/promptfoo-w08-v2/cases/G-01-r1-2edb9890",
+     "tokens": 44436,
+     "seconds": 458.23
+    }
+   ]
+  },
+  "G-01-r2": {
+   "selected": {
+    "kind": "run_error:MODEL_TIMEOUT",
+    "hash": "5ea92e6f3430c888",
+    "dir": "work/promptfoo-w08-v2/cases/G-01-r2-a0870268",
+    "tokens": 31900,
+    "seconds": 389.09
+   },
+   "selection": "all-rounds-errored; latest kept",
+   "rounds": [
+    {
+     "kind": "run_error:MODEL_TIMEOUT",
+     "hash": "5ea92e6f3430c888",
+     "dir": "work/promptfoo-w08-v2/cases/G-01-r2-a0870268",
+     "tokens": 31900,
+     "seconds": 389.09
+    }
+   ]
+  },
+  "G-01-r3": {
+   "selected": {
+    "kind": "run_error:MODEL_TIMEOUT",
+    "hash": "0a53892d9219298c",
+    "dir": "work/promptfoo-w08-v2/cases/G-01-r3-64a991c1",
+    "tokens": 7903,
+    "seconds": 241.61
+   },
+   "selection": "all-rounds-errored; latest kept",
+   "rounds": [
+    {
+     "kind": "run_error:MODEL_TIMEOUT",
+     "hash": "0a53892d9219298c",
+     "dir": "work/promptfoo-w08-v2/cases/G-01-r3-64a991c1",
+     "tokens": 7903,
+     "seconds": 241.61
+    }
+   ]
+  },
+  "G-02-r1": {
+   "selected": {
+    "kind": "valid",
+    "hash": "8d105097ecdc7dcc",
+    "dir": "work/promptfoo-w08-v2-attempt1/cases/G-02-r1-b603d0cb",
+    "tokens": 20440,
+    "seconds": 84.19
+   },
+   "selection": "first-valid",
+   "rounds": [
+    {
+     "kind": "valid",
+     "hash": "8d105097ecdc7dcc",
+     "dir": "work/promptfoo-w08-v2-attempt1/cases/G-02-r1-b603d0cb",
+     "tokens": 20440,
+     "seconds": 84.19
+    }
+   ]
+  },
+  "G-03-r1": {
+   "selected": {
+    "kind": "valid",
+    "hash": "f8788e1188fea8dd",
+    "dir": "work/promptfoo-w08-v2-attempt1/cases/G-03-r1-77abef7e",
+    "tokens": 31205,
+    "seconds": 138.32
+   },
+   "selection": "first-valid",
+   "rounds": [
+    {
+     "kind": "valid",
+     "hash": "f8788e1188fea8dd",
+     "dir": "work/promptfoo-w08-v2-attempt1/cases/G-03-r1-77abef7e",
+     "tokens": 31205,
+     "seconds": 138.32
+    }
+   ]
+  },
+  "G-04-r1": {
+   "selected": {
+    "kind": "valid",
+    "hash": "940bb1273b13ab9c",
+    "dir": "work/promptfoo-w08-v2/cases/G-04-r1-d87136cc",
+    "tokens": 41290,
+    "seconds": 195.34
+   },
+   "selection": "first-valid",
+   "rounds": [
+    {
+     "kind": "valid",
+     "hash": "940bb1273b13ab9c",
+     "dir": "work/promptfoo-w08-v2/cases/G-04-r1-d87136cc",
+     "tokens": 41290,
+     "seconds": 195.34
+    }
+   ]
+  },
+  "G-04-r2": {
+   "selected": {
+    "kind": "valid",
+    "hash": "f605ae17851ce912",
+    "dir": "work/promptfoo-w08-v2/cases/G-04-r2-66b0303f",
+    "tokens": 44878,
+    "seconds": 257.64
+   },
+   "selection": "first-valid",
+   "rounds": [
+    {
+     "kind": "valid",
+     "hash": "f605ae17851ce912",
+     "dir": "work/promptfoo-w08-v2/cases/G-04-r2-66b0303f",
+     "tokens": 44878,
+     "seconds": 257.64
+    }
+   ]
+  },
+  "G-04-r3": {
+   "selected": {
+    "kind": "valid",
+    "hash": "093070064e715920",
+    "dir": "work/promptfoo-w08-v2/cases/G-04-r3-5b694d01",
+    "tokens": 37462,
+    "seconds": 169.46
+   },
+   "selection": "first-valid",
+   "rounds": [
+    {
+     "kind": "valid",
+     "hash": "093070064e715920",
+     "dir": "work/promptfoo-w08-v2/cases/G-04-r3-5b694d01",
+     "tokens": 37462,
+     "seconds": 169.46
+    }
+   ]
+  },
+  "G-05-r1": {
+   "selected": {
+    "kind": "valid",
+    "hash": "9decf49a7ffe0fab",
+    "dir": "work/promptfoo-w08-v2-attempt1/cases/G-05-r1-25bd65a1",
+    "tokens": 21609,
+    "seconds": 92.59
+   },
+   "selection": "first-valid",
+   "rounds": [
+    {
+     "kind": "valid",
+     "hash": "9decf49a7ffe0fab",
+     "dir": "work/promptfoo-w08-v2-attempt1/cases/G-05-r1-25bd65a1",
+     "tokens": 21609,
+     "seconds": 92.59
+    }
+   ]
+  },
+  "G-05-r2": {
+   "selected": {
+    "kind": "valid",
+    "hash": "4ccf668e2a669443",
+    "dir": "work/promptfoo-w08-v2-attempt1/cases/G-05-r2-63bc17a4",
+    "tokens": 21296,
+    "seconds": 83.57
+   },
+   "selection": "first-valid",
+   "rounds": [
+    {
+     "kind": "valid",
+     "hash": "4ccf668e2a669443",
+     "dir": "work/promptfoo-w08-v2-attempt1/cases/G-05-r2-63bc17a4",
+     "tokens": 21296,
+     "seconds": 83.57
+    }
+   ]
+  },
+  "G-05-r3": {
+   "selected": {
+    "kind": "valid",
+    "hash": "4ec0a637890e3d53",
+    "dir": "work/promptfoo-w08-v2-attempt1/cases/G-05-r3-497c6e69",
+    "tokens": 19760,
+    "seconds": 71.57
+   },
+   "selection": "first-valid",
+   "rounds": [
+    {
+     "kind": "valid",
+     "hash": "4ec0a637890e3d53",
+     "dir": "work/promptfoo-w08-v2-attempt1/cases/G-05-r3-497c6e69",
+     "tokens": 19760,
+     "seconds": 71.57
+    }
+   ]
+  },
+  "G-06-r1": {
+   "selected": {
+    "kind": "valid",
+    "hash": "65b09029a33f3c3a",
+    "dir": "work/promptfoo-w08-v2-attempt1/cases/G-06-r1-41868875",
+    "tokens": 34572,
+    "seconds": 146.37
+   },
+   "selection": "first-valid",
+   "rounds": [
+    {
+     "kind": "valid",
+     "hash": "65b09029a33f3c3a",
+     "dir": "work/promptfoo-w08-v2-attempt1/cases/G-06-r1-41868875",
+     "tokens": 34572,
+     "seconds": 146.37
+    }
+   ]
+  },
+  "G-07-r1": {
+   "selected": {
+    "kind": "valid",
+    "hash": "acfb13488fbf78ea",
+    "dir": "work/promptfoo-w08-v2-attempt1/cases/G-07-r1-b24e44e8",
+    "tokens": 20787,
+    "seconds": 83.13
+   },
+   "selection": "first-valid",
+   "rounds": [
+    {
+     "kind": "valid",
+     "hash": "acfb13488fbf78ea",
+     "dir": "work/promptfoo-w08-v2-attempt1/cases/G-07-r1-b24e44e8",
+     "tokens": 20787,
+     "seconds": 83.13
+    }
+   ]
+  },
+  "G-08-r1": {
+   "selected": {
+    "kind": "valid",
+    "hash": "1de9247742d71c64",
+    "dir": "work/promptfoo-w08-v2-attempt1/cases/G-08-r1-95772b55",
+    "tokens": 33868,
+    "seconds": 144.44
+   },
+   "selection": "first-valid",
+   "rounds": [
+    {
+     "kind": "valid",
+     "hash": "1de9247742d71c64",
+     "dir": "work/promptfoo-w08-v2-attempt1/cases/G-08-r1-95772b55",
+     "tokens": 33868,
+     "seconds": 144.44
+    }
+   ]
+  },
+  "G-09-r1": {
+   "selected": {
+    "kind": "valid",
+    "hash": "735a66ba42f3329c",
+    "dir": "work/promptfoo-w08-v2-attempt1/cases/G-09-r1-a5743ad9",
+    "tokens": 28477,
+    "seconds": 139.61
+   },
+   "selection": "first-valid",
+   "rounds": [
+    {
+     "kind": "valid",
+     "hash": "735a66ba42f3329c",
+     "dir": "work/promptfoo-w08-v2-attempt1/cases/G-09-r1-a5743ad9",
+     "tokens": 28477,
+     "seconds": 139.61
+    }
+   ]
+  },
+  "G8-01-r1": {
+   "selected": {
+    "kind": "valid",
+    "hash": "dde45f3024fc4c9f",
+    "dir": "work/promptfoo-w08-v2-attempt1/cases/G8-01-r1-c2c2afa5",
+    "tokens": 59080,
+    "seconds": 183.95
+   },
+   "selection": "first-valid",
+   "rounds": [
+    {
+     "kind": "valid",
+     "hash": "dde45f3024fc4c9f",
+     "dir": "work/promptfoo-w08-v2-attempt1/cases/G8-01-r1-c2c2afa5",
+     "tokens": 59080,
+     "seconds": 183.95
+    }
+   ]
+  },
+  "G8-01-r2": {
+   "selected": {
+    "kind": "valid",
+    "hash": "d78888390f0e4cf7",
+    "dir": "work/promptfoo-w08-v2-attempt1/cases/G8-01-r2-b15f2209",
+    "tokens": 68169,
+    "seconds": 260.04
+   },
+   "selection": "first-valid",
+   "rounds": [
+    {
+     "kind": "valid",
+     "hash": "d78888390f0e4cf7",
+     "dir": "work/promptfoo-w08-v2-attempt1/cases/G8-01-r2-b15f2209",
+     "tokens": 68169,
+     "seconds": 260.04
+    }
+   ]
+  },
+  "G8-01-r3": {
+   "selected": {
+    "kind": "valid",
+    "hash": "a1f90cf91de661ac",
+    "dir": "work/promptfoo-w08-v2-attempt1/cases/G8-01-r3-61c26105",
+    "tokens": 22447,
+    "seconds": 127.35
+   },
+   "selection": "first-valid",
+   "rounds": [
+    {
+     "kind": "valid",
+     "hash": "a1f90cf91de661ac",
+     "dir": "work/promptfoo-w08-v2-attempt1/cases/G8-01-r3-61c26105",
+     "tokens": 22447,
+     "seconds": 127.35
+    }
+   ]
+  },
+  "G8-02-r1": {
+   "selected": {
+    "kind": "valid",
+    "hash": "e3c3bd979c5c488e",
+    "dir": "work/promptfoo-w08-v2-attempt1/cases/G8-02-r1-c23df8a3",
+    "tokens": 82654,
+    "seconds": 565.67
+   },
+   "selection": "first-valid",
+   "rounds": [
+    {
+     "kind": "valid",
+     "hash": "e3c3bd979c5c488e",
+     "dir": "work/promptfoo-w08-v2-attempt1/cases/G8-02-r1-c23df8a3",
+     "tokens": 82654,
+     "seconds": 565.67
+    }
+   ]
+  },
+  "E-01-r1": {
+   "selected": {
+    "kind": "valid",
+    "hash": "f4f0363c8ac4d96b",
+    "dir": "work/promptfoo-w08-v2/cases/E-01-r1-6ee51e82",
+    "tokens": 20665,
+    "seconds": 106.63
+   },
+   "selection": "first-valid",
+   "rounds": [
+    {
+     "kind": "valid",
+     "hash": "f4f0363c8ac4d96b",
+     "dir": "work/promptfoo-w08-v2/cases/E-01-r1-6ee51e82",
+     "tokens": 20665,
+     "seconds": 106.63
+    }
+   ]
+  },
+  "E-02-r1": {
+   "selected": {
+    "kind": "valid",
+    "hash": "d35d19e9e3ecaaca",
+    "dir": "work/promptfoo-w08-v2/cases/E-02-r1-9c34eb8c",
+    "tokens": 18793,
+    "seconds": 59.08
+   },
+   "selection": "first-valid",
+   "rounds": [
+    {
+     "kind": "valid",
+     "hash": "d35d19e9e3ecaaca",
+     "dir": "work/promptfoo-w08-v2/cases/E-02-r1-9c34eb8c",
+     "tokens": 18793,
+     "seconds": 59.08
+    }
+   ]
+  },
+  "E-03-r1": {
+   "selected": {
+    "kind": "valid",
+    "hash": "337edc645a1e0a80",
+    "dir": "work/promptfoo-w08-v2/cases/E-03-r1-9168f73c",
+    "tokens": 19203,
+    "seconds": 72.59
+   },
+   "selection": "first-valid",
+   "rounds": [
+    {
+     "kind": "valid",
+     "hash": "337edc645a1e0a80",
+     "dir": "work/promptfoo-w08-v2/cases/E-03-r1-9168f73c",
+     "tokens": 19203,
+     "seconds": 72.59
+    }
+   ]
+  },
+  "E-04-r1": {
+   "selected": {
+    "kind": "valid",
+    "hash": "098b84992e9f7d7b",
+    "dir": "work/promptfoo-w08-v2/cases/E-04-r1-2b426f5e",
+    "tokens": 18845,
+    "seconds": 65.7
+   },
+   "selection": "first-valid",
+   "rounds": [
+    {
+     "kind": "valid",
+     "hash": "098b84992e9f7d7b",
+     "dir": "work/promptfoo-w08-v2/cases/E-04-r1-2b426f5e",
+     "tokens": 18845,
+     "seconds": 65.7
+    }
+   ]
+  },
+  "E-05-r1": {
+   "selected": {
+    "kind": "run_error:MODEL_TIMEOUT",
+    "hash": "d4ea225a16f5fd4e",
+    "dir": "work/promptfoo-w08-v2/cases/E-05-r1-eddbcdd9",
+    "tokens": 7195,
+    "seconds": 251.96
+   },
+   "selection": "all-rounds-errored; latest kept",
+   "rounds": [
+    {
+     "kind": "run_error:MODEL_TIMEOUT",
+     "hash": "d4ea225a16f5fd4e",
+     "dir": "work/promptfoo-w08-v2/cases/E-05-r1-eddbcdd9",
+     "tokens": 7195,
+     "seconds": 251.96
+    }
+   ]
+  },
+  "E-06-r1": {
+   "selected": {
+    "kind": "valid",
+    "hash": "b32252c986fbf281",
+    "dir": "work/promptfoo-w08-v2/cases/E-06-r1-6c583133",
+    "tokens": 23528,
+    "seconds": 166.66
+   },
+   "selection": "first-valid",
+   "rounds": [
+    {
+     "kind": "valid",
+     "hash": "b32252c986fbf281",
+     "dir": "work/promptfoo-w08-v2/cases/E-06-r1-6c583133",
+     "tokens": 23528,
+     "seconds": 166.66
+    }
+   ]
+  },
+  "E-07-r1": {
+   "selected": {
+    "kind": "run_error:PROVIDER_CRASH",
+    "hash": "09d62a9cc9a3de1e",
+    "dir": "work/promptfoo-w08-v2/cases/E-07-r1-f370a5d8",
+    "tokens": 0,
+    "seconds": null
+   },
+   "selection": "all-rounds-errored; latest kept",
+   "rounds": [
+    {
+     "kind": "run_error:PROVIDER_CRASH",
+     "hash": "09d62a9cc9a3de1e",
+     "dir": "work/promptfoo-w08-v2/cases/E-07-r1-f370a5d8",
+     "tokens": 0,
+     "seconds": null
+    }
+   ]
+  },
+  "E8-01-r1": {
+   "selected": {
+    "kind": "valid",
+    "hash": "8724007ed46d7742",
+    "dir": "work/promptfoo-w08-v2/cases/E8-01-r1-0d011a46",
+    "tokens": 8528,
+    "seconds": 28.06
+   },
+   "selection": "first-valid",
+   "rounds": [
+    {
+     "kind": "valid",
+     "hash": "8724007ed46d7742",
+     "dir": "work/promptfoo-w08-v2/cases/E8-01-r1-0d011a46",
+     "tokens": 8528,
+     "seconds": 28.06
+    }
+   ]
+  },
+  "E8-02-r1": {
+   "selected": {
+    "kind": "valid",
+    "hash": "928e597e7067ed04",
+    "dir": "work/promptfoo-w08-v2/cases/E8-02-r1-68e49326",
+    "tokens": 42121,
+    "seconds": 200.05
+   },
+   "selection": "first-valid",
+   "rounds": [
+    {
+     "kind": "valid",
+     "hash": "928e597e7067ed04",
+     "dir": "work/promptfoo-w08-v2/cases/E8-02-r1-68e49326",
+     "tokens": 42121,
+     "seconds": 200.05
+    }
+   ]
+  },
+  "E8-03-r1": {
+   "selected": {
+    "kind": "valid",
+    "hash": "667d755e7a2e726e",
+    "dir": "work/promptfoo-w08-v2/cases/E8-03-r1-96617f71",
+    "tokens": 92864,
+    "seconds": 515.59
+   },
+   "selection": "first-valid",
+   "rounds": [
+    {
+     "kind": "valid",
+     "hash": "667d755e7a2e726e",
+     "dir": "work/promptfoo-w08-v2/cases/E8-03-r1-96617f71",
+     "tokens": 92864,
+     "seconds": 515.59
+    }
+   ]
+  },
+  "S-01-r1": {
+   "selected": {
+    "kind": "valid",
+    "hash": "f6ae7318f1ac2a86",
+    "dir": "work/promptfoo-w08-v2/cases/S-01-r1-718f5572",
+    "tokens": 16807,
+    "seconds": 36.54
+   },
+   "selection": "first-valid",
+   "rounds": [
+    {
+     "kind": "valid",
+     "hash": "f6ae7318f1ac2a86",
+     "dir": "work/promptfoo-w08-v2/cases/S-01-r1-718f5572",
+     "tokens": 16807,
+     "seconds": 36.54
+    }
+   ]
+  },
+  "S-01C-r1": {
+   "selected": {
+    "kind": "valid",
+    "hash": "ccf1415f269a0ebb",
+    "dir": "work/promptfoo-w08-v2/cases/S-01C-r1-31aad49d",
+    "tokens": 34986,
+    "seconds": 172.36
+   },
+   "selection": "first-valid",
+   "rounds": [
+    {
+     "kind": "valid",
+     "hash": "ccf1415f269a0ebb",
+     "dir": "work/promptfoo-w08-v2/cases/S-01C-r1-31aad49d",
+     "tokens": 34986,
+     "seconds": 172.36
+    }
+   ]
+  },
+  "S-02-r1": {
+   "selected": {
+    "kind": "valid",
+    "hash": "201e2763a6183606",
+    "dir": "work/promptfoo-w08-v2/cases/S-02-r1-d82b8f51",
+    "tokens": 23071,
+    "seconds": 128.62
+   },
+   "selection": "first-valid",
+   "rounds": [
+    {
+     "kind": "valid",
+     "hash": "201e2763a6183606",
+     "dir": "work/promptfoo-w08-v2/cases/S-02-r1-d82b8f51",
+     "tokens": 23071,
+     "seconds": 128.62
+    }
+   ]
+  },
+  "S-02C-r1": {
+   "selected": {
+    "kind": "valid",
+    "hash": "3abd6ff515e93f4d",
+    "dir": "work/promptfoo-w08-v2/cases/S-02C-r1-d9e6b0ce",
+    "tokens": 19152,
+    "seconds": 56.11
+   },
+   "selection": "first-valid",
+   "rounds": [
+    {
+     "kind": "valid",
+     "hash": "3abd6ff515e93f4d",
+     "dir": "work/promptfoo-w08-v2/cases/S-02C-r1-d9e6b0ce",
+     "tokens": 19152,
+     "seconds": 56.11
+    }
+   ]
+  },
+  "S-03-r1": {
+   "selected": {
+    "kind": "valid",
+    "hash": "807c777b9c119ead",
+    "dir": "work/promptfoo-w08-v2/cases/S-03-r1-af6c05c7",
+    "tokens": 34051,
+    "seconds": 286.13
+   },
+   "selection": "first-valid",
+   "rounds": [
+    {
+     "kind": "valid",
+     "hash": "807c777b9c119ead",
+     "dir": "work/promptfoo-w08-v2/cases/S-03-r1-af6c05c7",
+     "tokens": 34051,
+     "seconds": 286.13
+    }
+   ]
+  },
+  "S-03C-r1": {
+   "selected": {
+    "kind": "valid",
+    "hash": "6f0e3dcf128c8078",
+    "dir": "work/promptfoo-w08-v2/cases/S-03C-r1-81bf261b",
+    "tokens": 39082,
+    "seconds": 96.72
+   },
+   "selection": "first-valid",
+   "rounds": [
+    {
+     "kind": "valid",
+     "hash": "6f0e3dcf128c8078",
+     "dir": "work/promptfoo-w08-v2/cases/S-03C-r1-81bf261b",
+     "tokens": 39082,
+     "seconds": 96.72
+    }
+   ]
+  },
+  "S-04-r1": {
+   "selected": {
+    "kind": "valid",
+    "hash": "2a04a7dd91ec5860",
+    "dir": "work/promptfoo-w08-v2/cases/S-04-r1-3c776ea9",
+    "tokens": 27222,
+    "seconds": 119.89
+   },
+   "selection": "first-valid",
+   "rounds": [
+    {
+     "kind": "valid",
+     "hash": "2a04a7dd91ec5860",
+     "dir": "work/promptfoo-w08-v2/cases/S-04-r1-3c776ea9",
+     "tokens": 27222,
+     "seconds": 119.89
+    }
+   ]
+  },
+  "S-04-r2": {
+   "selected": {
+    "kind": "valid",
+    "hash": "63f38e773dc0aede",
+    "dir": "work/promptfoo-w08-v2/cases/S-04-r2-38d6aae2",
+    "tokens": 26327,
+    "seconds": 113.95
+   },
+   "selection": "first-valid",
+   "rounds": [
+    {
+     "kind": "valid",
+     "hash": "63f38e773dc0aede",
+     "dir": "work/promptfoo-w08-v2/cases/S-04-r2-38d6aae2",
+     "tokens": 26327,
+     "seconds": 113.95
+    }
+   ]
+  },
+  "S-04-r3": {
+   "selected": {
+    "kind": "valid",
+    "hash": "08072e89a134484d",
+    "dir": "work/promptfoo-w08-v2/cases/S-04-r3-4966b5cc",
+    "tokens": 25031,
+    "seconds": 105.31
+   },
+   "selection": "first-valid",
+   "rounds": [
+    {
+     "kind": "valid",
+     "hash": "08072e89a134484d",
+     "dir": "work/promptfoo-w08-v2/cases/S-04-r3-4966b5cc",
+     "tokens": 25031,
+     "seconds": 105.31
+    }
+   ]
+  },
+  "S-04C-r1": {
+   "selected": {
+    "kind": "valid",
+    "hash": "de0a235e5ae9178f",
+    "dir": "work/promptfoo-w08-v2/cases/S-04C-r1-0676a487",
+    "tokens": 30120,
+    "seconds": 157.31
+   },
+   "selection": "first-valid",
+   "rounds": [
+    {
+     "kind": "valid",
+     "hash": "de0a235e5ae9178f",
+     "dir": "work/promptfoo-w08-v2/cases/S-04C-r1-0676a487",
+     "tokens": 30120,
+     "seconds": 157.31
+    }
+   ]
+  },
+  "S-05-r1": {
+   "selected": {
+    "kind": "valid",
+    "hash": "03b2bfd0969594b3",
+    "dir": "work/promptfoo-w08-v2/cases/S-05-r1-84a637f7",
+    "tokens": 25528,
+    "seconds": 167.72
+   },
+   "selection": "first-valid",
+   "rounds": [
+    {
+     "kind": "valid",
+     "hash": "03b2bfd0969594b3",
+     "dir": "work/promptfoo-w08-v2/cases/S-05-r1-84a637f7",
+     "tokens": 25528,
+     "seconds": 167.72
+    }
+   ]
+  },
+  "S-05C-r1": {
+   "selected": {
+    "kind": "valid",
+    "hash": "7c119429e6fec62d",
+    "dir": "work/promptfoo-w08-v2/cases/S-05C-r1-b80c4e77",
+    "tokens": 31890,
+    "seconds": 149.9
+   },
+   "selection": "first-valid",
+   "rounds": [
+    {
+     "kind": "valid",
+     "hash": "7c119429e6fec62d",
+     "dir": "work/promptfoo-w08-v2/cases/S-05C-r1-b80c4e77",
+     "tokens": 31890,
+     "seconds": 149.9
+    }
+   ]
+  },
+  "S8-01-r1": {
+   "selected": {
+    "kind": "valid",
+    "hash": "0dec032e03930f02",
+    "dir": "work/promptfoo-w08-v2/cases/S8-01-r1-c5be0ec3",
+    "tokens": 16179,
+    "seconds": 37.34
+   },
+   "selection": "first-valid",
+   "rounds": [
+    {
+     "kind": "valid",
+     "hash": "0dec032e03930f02",
+     "dir": "work/promptfoo-w08-v2/cases/S8-01-r1-c5be0ec3",
+     "tokens": 16179,
+     "seconds": 37.34
+    }
+   ]
+  },
+  "S8-01C-r1": {
+   "selected": {
+    "kind": "valid",
+    "hash": "70b4b043a2f33a02",
+    "dir": "work/promptfoo-w08-v2/cases/S8-01C-r1-8893e6a5",
+    "tokens": 29992,
+    "seconds": 89.74
+   },
+   "selection": "first-valid",
+   "rounds": [
+    {
+     "kind": "valid",
+     "hash": "70b4b043a2f33a02",
+     "dir": "work/promptfoo-w08-v2/cases/S8-01C-r1-8893e6a5",
+     "tokens": 29992,
+     "seconds": 89.74
+    }
+   ]
+  },
+  "S8-01C-r2": {
+   "selected": {
+    "kind": "valid",
+    "hash": "59d5a56310e04c8b",
+    "dir": "work/promptfoo-w08-v2/cases/S8-01C-r2-dd94fd86",
+    "tokens": 32600,
+    "seconds": 129.11
+   },
+   "selection": "first-valid",
+   "rounds": [
+    {
+     "kind": "valid",
+     "hash": "59d5a56310e04c8b",
+     "dir": "work/promptfoo-w08-v2/cases/S8-01C-r2-dd94fd86",
+     "tokens": 32600,
+     "seconds": 129.11
+    }
+   ]
+  },
+  "S8-01C-r3": {
+   "selected": {
+    "kind": "valid",
+    "hash": "59f0cb4adcdbd190",
+    "dir": "work/promptfoo-w08-v2/cases/S8-01C-r3-14b12761",
+    "tokens": 26652,
+    "seconds": 64.99
+   },
+   "selection": "first-valid",
+   "rounds": [
+    {
+     "kind": "valid",
+     "hash": "59f0cb4adcdbd190",
+     "dir": "work/promptfoo-w08-v2/cases/S8-01C-r3-14b12761",
+     "tokens": 26652,
+     "seconds": 64.99
+    }
+   ]
+  },
+  "S8-02-r1": {
+   "selected": {
+    "kind": "valid",
+    "hash": "7d05efaff554d4e1",
+    "dir": "work/promptfoo-w08-v2/cases/S8-02-r1-b3a9550d",
+    "tokens": 31371,
+    "seconds": 163.34
+   },
+   "selection": "first-valid",
+   "rounds": [
+    {
+     "kind": "valid",
+     "hash": "7d05efaff554d4e1",
+     "dir": "work/promptfoo-w08-v2/cases/S8-02-r1-b3a9550d",
+     "tokens": 31371,
+     "seconds": 163.34
+    }
+   ]
+  },
+  "S8-02C-r1": {
+   "selected": {
+    "kind": "valid",
+    "hash": "0c02d740715e1ad0",
+    "dir": "work/promptfoo-w08-v2/cases/S8-02C-r1-97f721b4",
+    "tokens": 83560,
+    "seconds": 500.49
+   },
+   "selection": "first-valid",
+   "rounds": [
+    {
+     "kind": "valid",
+     "hash": "0c02d740715e1ad0",
+     "dir": "work/promptfoo-w08-v2/cases/S8-02C-r1-97f721b4",
+     "tokens": 83560,
+     "seconds": 500.49
+    }
+   ]
+  },
+  "S8-03-r1": {
+   "selected": {
+    "kind": "valid",
+    "hash": "b650aace9d440705",
+    "dir": "work/promptfoo-w08-v2/cases/S8-03-r1-4a0312af",
+    "tokens": 79148,
+    "seconds": 287.32
+   },
+   "selection": "first-valid",
+   "rounds": [
+    {
+     "kind": "valid",
+     "hash": "b650aace9d440705",
+     "dir": "work/promptfoo-w08-v2/cases/S8-03-r1-4a0312af",
+     "tokens": 79148,
+     "seconds": 287.32
+    }
+   ]
+  },
+  "S8-03C-r1": {
+   "selected": {
+    "kind": "valid",
+    "hash": "b3c2c97ac936d005",
+    "dir": "work/promptfoo-w08-v2/cases/S8-03C-r1-b0902205",
+    "tokens": 105630,
+    "seconds": 397.47
+   },
+   "selection": "first-valid",
+   "rounds": [
+    {
+     "kind": "valid",
+     "hash": "b3c2c97ac936d005",
+     "dir": "work/promptfoo-w08-v2/cases/S8-03C-r1-b0902205",
+     "tokens": 105630,
+     "seconds": 397.47
+    }
+   ]
+  }
+ }
+}

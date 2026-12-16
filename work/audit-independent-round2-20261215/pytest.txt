@@ -1,0 +1,30 @@
+............FF..                                                         [100%]
+=================================== FAILURES ===================================
+______________________ test_undo_releases_revoked_amount _______________________
+
+tmp_path = PosixPath('/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/audit-independent-round2-20261215/pytest-tmp/test_undo_releases_revoked_amo0')
+
+    def test_undo_releases_revoked_amount(tmp_path):
+        rows = [line('result', 'd1', result={'outcome': 'applied', 'template_id': 'QH-MJ-10', 'issued': 3}),
+                line('undone', 'd1', result={'revoked': 3})]
+>       assert used(tmp_path, rows) == 0
+E       AssertionError: assert 3000 == 0
+E        +  where 3000 = used(PosixPath('/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/audit-independent-round2-20261215/pytest-tmp/test_undo_releases_revoked_amo0'), [{'log_version': 'w08-action-log-1', 'seq': 0, 'event': 'result', 'draft_id': 'd1', ...}, {'log_version': 'w08-action-log-1', 'seq': 0, 'event': 'undone', 'draft_id': 'd1', ...}])
+
+tests/test_w08_budget.py:51: AssertionError
+___________________ test_partial_undo_releases_only_revoked ____________________
+
+tmp_path = PosixPath('/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/audit-independent-round2-20261215/pytest-tmp/test_partial_undo_releases_onl0')
+
+    def test_partial_undo_releases_only_revoked(tmp_path):
+        rows = [line('result', 'd1', result={'outcome': 'applied', 'template_id': 'QH-MJ-10', 'issued': 3}),
+                line('undone', 'd1', result={'revoked': 1})]
+>       assert used(tmp_path, rows) == 2 * 10 * 100
+E       AssertionError: assert 3000 == ((2 * 10) * 100)
+E        +  where 3000 = used(PosixPath('/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/audit-independent-round2-20261215/pytest-tmp/test_partial_undo_releases_onl0'), [{'log_version': 'w08-action-log-1', 'seq': 0, 'event': 'result', 'draft_id': 'd1', ...}, {'log_version': 'w08-action-log-1', 'seq': 0, 'event': 'undone', 'draft_id': 'd1', ...}])
+
+tests/test_w08_budget.py:57: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_w08_budget.py::test_undo_releases_revoked_amount - Assertio...
+FAILED tests/test_w08_budget.py::test_partial_undo_releases_only_revoked - As...
+2 failed, 14 passed in 0.16s

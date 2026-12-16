@@ -1,0 +1,19 @@
+{
+  "binding_matches": {
+    "../../contracts/w08/qinghe_actions.json": true,
+    "../../customer/w05/member.linkml.yaml": true,
+    "../../customer/w08/confirmation.py": true,
+    "../../customer/w08/connectors.py": true,
+    "../../customer/w08/limits.yaml": true
+  },
+  "formal_equal": true,
+  "policy": {
+    "issue_coupons": "deny",
+    "tag_members": "deny"
+  },
+  "old_logs_budget": {
+    "work/scenarios/duplicate_request": 3000,
+    "work/scenarios/undo_coupons": 1000,
+    "work/audit-independent-round2-20261215/budget-unknown": 3000
+  }
+}

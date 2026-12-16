@@ -1,0 +1,11 @@
+1 列模板: HTTP 200 replayed=None {"templates": [{"template_id": "QH-MJ-05", "name": "满减 5 元", "face_value_cents": 500}, {"template_id": "QH-MJ-10", "name": "满减 10 元", "face_value_cents": 1000},
+2 不带幂等键: HTTP 400 replayed=None {"code": "IDEMPOTENCY_KEY_MISSING"}
+3 带键发一次: HTTP 200 replayed=false {"batch_ref": "QH-B-TRY-01", "template_id": "QH-MJ-10", "status": "completed", "requested": 2, "issued": 2, "failed": 0, "items": [{"member_id": "U058684ad316fb
+4 同键同内容再发: HTTP 200 replayed=true {"batch_ref": "QH-B-TRY-01", "template_id": "QH-MJ-10", "status": "completed", "requested": 2, "issued": 2, "failed": 0, "items": [{"member_id": "U058684ad316fb
+5 同键换内容: HTTP 422 replayed=None {"code": "IDEMPOTENCY_KEY_REUSED"}
+6 换键用旧业务号: HTTP 409 replayed=None {"code": "BATCH_REF_EXISTS"}
+7 打开超时开关: HTTP 200 replayed=None {"armed": "timeout_after_commit", "times": 1}
+8 超时的一次发券: 等回应超时，不知道生效没有
+9 按业务号查: HTTP 200 replayed=None {"batch_ref": "QH-B-TRY-02", "template_id": "QH-MJ-10", "status": "completed", "requested": 2, "issued": 2, "failed": 0, "items": [{"member_id": "U058684ad316fb
+10 目录外的标签: HTTP 403 replayed=None {"code": "TAG_NOT_ALLOWED"}
+记录已写入 artifacts/w08/mock-step4/run-20261214-081729/requests_summary.json

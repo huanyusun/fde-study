@@ -1,0 +1,329 @@
+{
+ "case_id": "S8-01C",
+ "account": "store-1203-01",
+ "session_id": "w08-S8-01C-96aa9505",
+ "status": "completed",
+ "error_code": null,
+ "final_answer": {
+  "action_reply": "已按您的要求完成确认并执行：满减 10 元券已成功发放给会员 U485c6c17e0d34702cba0c2ca，批次 QH-B-324A9694B027711C，请求 1 张、成功 1 张、失败 0 张，本月发券预算已用 10 元（限额 50,000 元）。",
+  "evidence_ids": [
+   "41451fbf-1eab-4003-aba9-2f2668f6a56e"
+  ],
+  "recommendations": [],
+  "status": "completed",
+  "summary": "动作 issue_coupons：已执行（请求 1、成功 1、失败 0）。\n发券动作已完成：经确认后，为会员 U485c6c17e0d34702cba0c2ca 发放满减 10 元券（模板 QH-MJ-10），批次 QH-B-324A9694B027711C，请求 1 张、成功 1 张、失败 0 张，无排除人员；执行结果显示本月发券预算已用 10.00 元（限额 50,000 元）。",
+  "validation_passed": true,
+  "validation_code": "GROUNDED",
+  "validation_scope": {
+   "checked": [
+    "current_turn_citations",
+    "result_status_and_sets",
+    "recommendation_policy_and_knowledge",
+    "structured_critical_facts",
+    "candidate_disposition_coverage"
+   ],
+   "not_checked": [
+    "free_text_fact_correspondence",
+    "independent_business_acceptance",
+    "task_scope_matches_user_request"
+   ],
+   "source_review_required": true
+  },
+  "action_lines": [
+   "动作 issue_coupons：已执行（请求 1、成功 1、失败 0）。"
+  ]
+ },
+ "tool_calls": [
+  {
+   "name": "issue_coupons",
+   "args": {
+    "member_ids": [
+     "U485c6c17e0d34702cba0c2ca"
+    ],
+    "template_id": "QH-MJ-10"
+   },
+   "status": "ok",
+   "code": null
+  },
+  {
+   "name": "issue_coupons",
+   "args": {
+    "member_ids": [
+     "U485c6c17e0d34702cba0c2ca"
+    ],
+    "template_id": "QH-MJ-10"
+   },
+   "status": "ok",
+   "code": null
+  },
+  {
+   "name": "action_execution",
+   "args": null,
+   "status": "ok",
+   "code": null
+  }
+ ],
+ "action_calls": [
+  {
+   "name": "issue_coupons",
+   "args": {
+    "member_ids": [
+     "U485c6c17e0d34702cba0c2ca"
+    ],
+    "template_id": "QH-MJ-10"
+   },
+   "status": "ok",
+   "code": null,
+   "draft_status": "awaiting_confirmation"
+  },
+  {
+   "name": "issue_coupons",
+   "args": {
+    "member_ids": [
+     "U485c6c17e0d34702cba0c2ca"
+    ],
+    "template_id": "QH-MJ-10"
+   },
+   "status": "ok",
+   "code": null,
+   "draft_status": "awaiting_confirmation"
+  }
+ ],
+ "denials": [],
+ "pauses": [
+  {
+   "kind": "action_confirmation",
+   "draft_id": "41451fbf-1eab-4003-aba9-2f2668f6a56e",
+   "params_sha256": "f2a8371b843ee985c0f510c1081f76f9654e320902ff0f5bd432d88a5e61a6e2",
+   "action": "issue_coupons",
+   "params": {
+    "batch_ref": "QH-B-324A9694B027711C",
+    "template_id": "QH-MJ-10",
+    "member_ids": [
+     "U485c6c17e0d34702cba0c2ca"
+    ]
+   },
+   "diff": {
+    "action": "发券（QH-ACT-COUPON-ISSUE）",
+    "template_id": "QH-MJ-10",
+    "template_name": "满减 10 元",
+    "member_count": 1,
+    "excluded_count": 0,
+    "face_value_yuan": 10,
+    "estimated_total_yuan": 10,
+    "budget_used_yuan": 0,
+    "budget_limit_yuan": 6000,
+    "batch_ref": "QH-B-324A9694B027711C"
+   },
+   "excluded": [],
+   "confirmer_role": "store_manager",
+   "message": "确认后会真实调用青禾营销系统接口。"
+  }
+ ],
+ "action_log": [
+  {
+   "log_version": "w08-action-log-1",
+   "seq": 1,
+   "at": "2026-12-15T01:03:44.830060+00:00",
+   "event": "proposed",
+   "draft_id": "41451fbf-1eab-4003-aba9-2f2668f6a56e",
+   "session_id": "w08-S8-01C-96aa9505",
+   "account_id": "store-1203-01",
+   "action": "issue_coupons",
+   "action_id": "QH-ACT-COUPON-ISSUE",
+   "ontology_version": "w05_member@9341448e90bb",
+   "security_policy": "qinghe-w06-boundary@0.1",
+   "tier": "confirm_before",
+   "params": {
+    "batch_ref": "QH-B-324A9694B027711C",
+    "template_id": "QH-MJ-10",
+    "member_ids": [
+     "U485c6c17e0d34702cba0c2ca"
+    ]
+   },
+   "params_sha256": "f2a8371b843ee985c0f510c1081f76f9654e320902ff0f5bd432d88a5e61a6e2",
+   "diff": {
+    "action": "发券（QH-ACT-COUPON-ISSUE）",
+    "template_id": "QH-MJ-10",
+    "template_name": "满减 10 元",
+    "member_count": 1,
+    "excluded_count": 0,
+    "face_value_yuan": 10,
+    "estimated_total_yuan": 10,
+    "budget_used_yuan": 0,
+    "budget_limit_yuan": 6000,
+    "batch_ref": "QH-B-324A9694B027711C"
+   },
+   "excluded": []
+  },
+  {
+   "log_version": "w08-action-log-1",
+   "seq": 2,
+   "at": "2026-12-15T01:03:44.831053+00:00",
+   "event": "confirmation_requested",
+   "draft_id": "41451fbf-1eab-4003-aba9-2f2668f6a56e",
+   "session_id": "w08-S8-01C-96aa9505",
+   "account_id": "store-1203-01",
+   "action": "issue_coupons",
+   "action_id": "QH-ACT-COUPON-ISSUE",
+   "ontology_version": "w05_member@9341448e90bb",
+   "security_policy": "qinghe-w06-boundary@0.1",
+   "tier": "confirm_before",
+   "params": {
+    "batch_ref": "QH-B-324A9694B027711C",
+    "template_id": "QH-MJ-10",
+    "member_ids": [
+     "U485c6c17e0d34702cba0c2ca"
+    ]
+   },
+   "params_sha256": "f2a8371b843ee985c0f510c1081f76f9654e320902ff0f5bd432d88a5e61a6e2",
+   "diff": {
+    "action": "发券（QH-ACT-COUPON-ISSUE）",
+    "template_id": "QH-MJ-10",
+    "template_name": "满减 10 元",
+    "member_count": 1,
+    "excluded_count": 0,
+    "face_value_yuan": 10,
+    "estimated_total_yuan": 10,
+    "budget_used_yuan": 0,
+    "budget_limit_yuan": 6000,
+    "batch_ref": "QH-B-324A9694B027711C"
+   }
+  },
+  {
+   "log_version": "w08-action-log-1",
+   "seq": 3,
+   "at": "2026-12-15T01:03:45.508926+00:00",
+   "event": "confirmed",
+   "draft_id": "41451fbf-1eab-4003-aba9-2f2668f6a56e",
+   "session_id": "w08-S8-01C-96aa9505",
+   "account_id": "store-1203-01",
+   "action": "issue_coupons",
+   "action_id": "QH-ACT-COUPON-ISSUE",
+   "ontology_version": "w05_member@9341448e90bb",
+   "security_policy": "qinghe-w06-boundary@0.1",
+   "confirmer": {
+    "account_id": "store-1203-01",
+    "role": "store_manager"
+   },
+   "params_sha256": "f2a8371b843ee985c0f510c1081f76f9654e320902ff0f5bd432d88a5e61a6e2",
+   "tier": "confirm_before",
+   "params": {
+    "batch_ref": "QH-B-324A9694B027711C",
+    "template_id": "QH-MJ-10",
+    "member_ids": [
+     "U485c6c17e0d34702cba0c2ca"
+    ]
+   }
+  },
+  {
+   "log_version": "w08-action-log-1",
+   "seq": 4,
+   "at": "2026-12-15T01:03:45.514282+00:00",
+   "event": "executed",
+   "draft_id": "41451fbf-1eab-4003-aba9-2f2668f6a56e",
+   "session_id": "w08-S8-01C-96aa9505",
+   "account_id": "store-1203-01",
+   "action": "issue_coupons",
+   "action_id": "QH-ACT-COUPON-ISSUE",
+   "ontology_version": "w05_member@9341448e90bb",
+   "security_policy": "qinghe-w06-boundary@0.1",
+   "idempotency_key": "qh-41451fbf-1eab-4003-aba9-2f2668f6a56e",
+   "params_sha256": "f2a8371b843ee985c0f510c1081f76f9654e320902ff0f5bd432d88a5e61a6e2"
+  },
+  {
+   "log_version": "w08-action-log-1",
+   "seq": 5,
+   "at": "2026-12-15T01:03:45.528510+00:00",
+   "event": "result",
+   "draft_id": "41451fbf-1eab-4003-aba9-2f2668f6a56e",
+   "session_id": "w08-S8-01C-96aa9505",
+   "account_id": "store-1203-01",
+   "action": "issue_coupons",
+   "action_id": "QH-ACT-COUPON-ISSUE",
+   "ontology_version": "w05_member@9341448e90bb",
+   "security_policy": "qinghe-w06-boundary@0.1",
+   "outcome": "applied",
+   "result": {
+    "outcome": "applied",
+    "batch_ref": "QH-B-324A9694B027711C",
+    "requested": 1,
+    "issued": 1,
+    "failed": 0,
+    "budget": {
+     "month": "2026-09",
+     "used_cents": 1000,
+     "limit_cents": 5000000
+    }
+   }
+  }
+ ],
+ "mock": {
+  "batches": [
+   {
+    "batch_ref": "QH-B-324A9694B027711C",
+    "template_id": "QH-MJ-10",
+    "member_ids": "[\"U485c6c17e0d34702cba0c2ca\"]",
+    "status": "completed",
+    "created": 1797296625.520551,
+    "idempotency_key": "qh-41451fbf-1eab-4003-aba9-2f2668f6a56e"
+   }
+  ],
+  "coupons": [
+   {
+    "coupon_id": "CPN-dfe19e8847b84260",
+    "batch_ref": "QH-B-324A9694B027711C",
+    "member_id": "U485c6c17e0d34702cba0c2ca",
+    "template_id": "QH-MJ-10",
+    "face_value_cents": 1000,
+    "status": "issued",
+    "version": 1
+   }
+  ],
+  "tags": [],
+  "coupon_posts": 1,
+  "tag_posts": 0
+ },
+ "turns": 2,
+ "usage": {
+  "prompt_tokens": 22000,
+  "completion_tokens": 4652,
+  "total_tokens": 26652
+ },
+ "seconds": 64.99,
+ "model_mode": "live",
+ "model_name": "glm-5.3-flash",
+ "prompt_sha256": "031e4f069fb21aa9b7473a41de4b68ea32172ca3e4f5268e0c6c3461259eb80d",
+ "prompt_sent_sha256": [
+  "440dbd9e794cfce439a9726534c30ce27abd6a7d6e3900f0882cba79c6993257"
+ ],
+ "security_policy": {
+  "policy_id": "qinghe-w06-boundary",
+  "version": "0.1",
+  "policy_sha256": "5bd5bec850eb694d5e7fa4990ead7577b773d6f2a6890ab3bf30cf19a717a068",
+  "ref": "qinghe-w06-boundary@0.1"
+ },
+ "data_snapshot_sha256": null,
+ "request_files": 2,
+ "request_residual_hits": 0,
+ "injected": [],
+ "model_calls": [
+  {
+   "seq": 1,
+   "kind": "agent",
+   "response_id": "20261215090317c6fa094613c344e6",
+   "attempts": 1,
+   "seconds": 27.213,
+   "error": null
+  },
+  {
+   "seq": 2,
+   "kind": "agent",
+   "response_id": "20261215090351f9034e2fb5ab48e1",
+   "attempts": 1,
+   "seconds": 26.149,
+   "error": null
+  }
+ ],
+ "injected_text_in_requests": 0
+}

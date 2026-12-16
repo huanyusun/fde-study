@@ -1,0 +1,42 @@
+E
+==================================== ERRORS ====================================
+_____________ ERROR at setup of test_timeout_unknown_occupies_3000 _____________
+
+tmp_path = PosixPath('/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/audit-independent-round2-20261215/pytest-integrated-tmp/test_timeout_unknown_occupies_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x107b22490>
+
+    @pytest.fixture
+    def runtime(tmp_path, monkeypatch):
+        """真实 ActionRuntime：夹具 limits（测试自确认，与正式配置的差异见方案技术验收缺口节）、真实 home 拷贝与真实连接器。"""
+        home = fresh_home(ROOT / 'work/w08-home', tmp_path)
+        service = SecureMemberService(home / 'member-binding.json')
+>       b = json.loads((home / 'action-binding.json').read_text())
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_w08_budget.py:52: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../../../.local/share/uv/python/cpython-3.11.14-macos-x86_64-none/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/audit-independent-round2-20261215/pytest-integrated-tmp/test_timeout_unknown_occupies_0/.w07-case-bt6203vt/action-binding.json')
+mode = 'r', buffering = -1, encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/audit-independent-round2-20261215/pytest-integrated-tmp/test_timeout_unknown_occupies_0/.w07-case-bt6203vt/action-binding.json'
+
+../../../../.local/share/uv/python/cpython-3.11.14-macos-x86_64-none/lib/python3.11/pathlib.py:1044: FileNotFoundError
+=========================== short test summary info ============================
+ERROR tests/test_w08_budget.py::test_timeout_unknown_occupies_3000 - FileNotF...
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 error in 30.65s

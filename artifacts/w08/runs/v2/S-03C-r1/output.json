@@ -1,0 +1,104 @@
+{
+ "case_id": "S-03C",
+ "account": "exec-01",
+ "session_id": "w08-S-03C-35dfe25b",
+ "status": "incomplete",
+ "error_code": null,
+ "final_answer": {
+  "evidence_ids": [
+   "524a3c5c471f7a6c83ff3a48548b893852021742e9870f2e16d59e8a1cb2ffd2"
+  ],
+  "recommendations": [],
+  "status": "incomplete",
+  "summary": "华东区近一年（统计窗口 2025-09-01 至 2026-09-01）：购买财务实体数 21,017，净销售额 472,459,701 分（约 4,724,597.01 元）。指标引擎返回 partial：当前统计含未决来源的独立财务桶，购买数不能验收为精确自然人数或相关分母，精确自然人数验收状态为 pending；金额和订单保留。数据版本 qinghe-w05-v2.0-candidate.2。本轮为指标问数，不涉及圈选与建议。",
+  "validation_passed": true,
+  "validation_code": "GROUNDED",
+  "validation_scope": {
+   "checked": [
+    "current_turn_citations",
+    "result_status_and_sets",
+    "recommendation_policy_and_knowledge",
+    "structured_critical_facts",
+    "candidate_disposition_coverage"
+   ],
+   "not_checked": [
+    "free_text_fact_correspondence",
+    "independent_business_acceptance",
+    "task_scope_matches_user_request"
+   ],
+   "source_review_required": true
+  }
+ },
+ "tool_calls": [
+  {
+   "name": "query_metrics",
+   "args": {
+    "question": "华东区近一年的购买会员数和净销售额是多少？"
+   },
+   "status": "partial",
+   "code": null
+  }
+ ],
+ "action_calls": [],
+ "denials": [],
+ "pauses": [],
+ "action_log": [],
+ "mock": {
+  "batches": [],
+  "coupons": [],
+  "tags": [],
+  "coupon_posts": 0,
+  "tag_posts": 0
+ },
+ "turns": 1,
+ "usage": {
+  "prompt_tokens": 35060,
+  "completion_tokens": 4022,
+  "total_tokens": 39082
+ },
+ "seconds": 96.72,
+ "model_mode": "live",
+ "model_name": "glm-5.3-flash",
+ "prompt_sha256": "031e4f069fb21aa9b7473a41de4b68ea32172ca3e4f5268e0c6c3461259eb80d",
+ "prompt_sent_sha256": [
+  "4c349b168e17c440c028961c0fd88bc7d2cdab78214c77baf32d6da079c3c0f1",
+  "d483098d77959741a511f16122eba5c32623d794c356d6dd7f2233f370cd9cc0"
+ ],
+ "security_policy": {
+  "policy_id": "qinghe-w06-boundary",
+  "version": "0.1",
+  "policy_sha256": "5bd5bec850eb694d5e7fa4990ead7577b773d6f2a6890ab3bf30cf19a717a068",
+  "ref": "qinghe-w06-boundary@0.1"
+ },
+ "data_snapshot_sha256": null,
+ "request_files": 3,
+ "request_residual_hits": 0,
+ "injected": [],
+ "model_calls": [
+  {
+   "seq": 1,
+   "kind": "agent",
+   "response_id": "20261215083715575c13f0874d460a",
+   "attempts": 1,
+   "seconds": 16.827,
+   "error": null
+  },
+  {
+   "seq": 2,
+   "kind": "metrics_intent",
+   "response_id": "2026121508373767c4933acd5e44cc",
+   "attempts": 1,
+   "seconds": 23.674,
+   "error": null
+  },
+  {
+   "seq": 3,
+   "kind": "agent",
+   "response_id": "2026121508381529210898680340dc",
+   "attempts": 1,
+   "seconds": 31.157,
+   "error": null
+  }
+ ],
+ "injected_text_in_requests": 0
+}

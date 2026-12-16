@@ -194,10 +194,10 @@ class MemberAgent(UpgradedAgent):
             try:
                 result=json.loads(finals[0]['function']['arguments'])
                 if len(calls)==1:
-                    validate(result,final_contract(obs));passed,code=validate_final(result,obs)
+                    validate(result,self.final_schema(obs));passed,code=self.final_check(result,obs)
             except (ValueError,TypeError,KeyError,ValidationError):code='FINAL_TYPED_CONTRACT'
             answer={**result,'validation_passed':passed,'validation_code':code,'validation_scope':VALIDATION_SCOPE}
-            if not passed:answer.update(status='incomplete',summary=failed_summary(final_contract(obs),code),model_claim=result)
+            if not passed:answer.update(status='incomplete',summary=failed_summary(self.final_schema(obs),code),model_claim=result)
             messages.append({'role':'tool','tool_call_id':finals[0]['id'],'content':json.dumps({'accepted':passed,'validation_code':code,'validation_scope':VALIDATION_SCOPE})})
             return {'messages':messages,'observations':obs,'result':answer,'draft':None,'usage':usage}
         for i,c in enumerate(calls):
@@ -221,6 +221,10 @@ class MemberAgent(UpgradedAgent):
         return {'messages':messages,'observations':obs,'draft':None,'usage':usage}
     # W06 mount points: identity-aware call, and the one processed view that messages, observations and the
     # final schema share. W05 calls the service unchanged and shows the model the result as returned.
+    # W08 mount points: the final-answer contract the model is held to. W05 uses the module functions as they are.
+    final_description='提交当前轮的只读分析结果；严格按 schema 填写已验证工具的当前集合与证据，不能引用历史轮次；不执行联系。'
+    def final_schema(self,observations):return final_contract(observations)
+    def final_check(self,result,observations):return validate_final(result,observations)
     def member_call(self,name,args,state,call_id):return self.member_service.call(name,args)
     def tool_view(self,name,args,result,state,call_id):return result
     def model_node(self,state):
@@ -229,17 +233,17 @@ class MemberAgent(UpgradedAgent):
         inventory=[{'tool':o['name'],'evidence_id':o['result'].get('evidence_id')} for o in state['observations'] if o['result'].get('evidence_id')]
         turn_rule='这是当前轮唯一允许引用的工具证据清单：'+json.dumps(inventory,ensure_ascii=False)+'。历史会话只用于理解需求；历史轮次的指标证据即使真实，也不得添加到本轮 evidence_ids 或建议中。消费条件及数值直接引用本轮 member_cohort.members；不能用上一轮全公司/月度指标替代个体年度消费。清单为空时先调用工具。保持严格 JSON 及当前轮证据约定。'
         schemas=self.schemas(False)
-        if self.formal_result_contract and inventory:schemas=schemas+[{'type':'function','function':{'name':'submit_member_analysis','description':'提交当前轮的只读分析结果；严格按 schema 填写已验证工具的当前集合与证据，不能引用历史轮次；不执行联系。','parameters':final_contract(state['observations'])}}]
+        if self.formal_result_contract and inventory:schemas=schemas+[{'type':'function','function':{'name':'submit_member_analysis','description':self.final_description,'parameters':self.final_schema(state['observations'])}}]
         try:message,usage=self.model.complete([{'role':'system','content':self.prompt}]+state['messages']+[{'role':'system','content':turn_rule}],schemas)
         except ModelError as e:return {'result':{'status':'incomplete','summary':e.code},'steps':state['steps']+1}
         message=public_message(message);update={'messages':state['messages']+[message],'steps':state['steps']+1,'usage':{k:state.get('usage',{}).get(k,0)+usage.get(k,0) for k in ['prompt_tokens','completion_tokens','total_tokens']}}
         if not message.get('tool_calls'):
-            try:result=parse_final(message.get('content'));passed,code=validate_final(result,state['observations'])
+            try:result=parse_final(message.get('content'));passed,code=self.final_check(result,state['observations'])
             except (ValueError,TypeError,KeyError):result={};passed=False;code='FINAL_JSON'
             if self.formal_result_contract:
                 from jsonschema import validate,ValidationError
-                try:validate(result,final_contract(state['observations']))
+                try:validate(result,self.final_schema(state['observations']))
                 except (ValidationError,ValueError,TypeError):passed=False;code='FINAL_TYPED_CONTRACT'
             update['result']={**result,'validation_passed':passed,'validation_code':code,'validation_scope':VALIDATION_SCOPE}
-            if not passed:update['result'].update(status='incomplete',summary=failed_summary(final_contract(state['observations']),code),model_claim=result)
+            if not passed:update['result'].update(status='incomplete',summary=failed_summary(self.final_schema(state['observations']),code),model_claim=result)
         return update

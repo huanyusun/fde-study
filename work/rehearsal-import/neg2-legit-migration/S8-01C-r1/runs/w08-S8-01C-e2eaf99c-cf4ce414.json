@@ -1,0 +1,143 @@
+{
+  "product_version": "0.2.0-w1",
+  "runtime_revision": "w01-runtime-20260922",
+  "session_id": "w08-S8-01C-e2eaf99c",
+  "model_mode": "live",
+  "model_name": "glm-5.3-flash",
+  "prompt_sha256": "031e4f069fb21aa9b7473a41de4b68ea32172ca3e4f5268e0c6c3461259eb80d",
+  "status": "completed",
+  "result": {
+    "action_reply": "您确认后系统已执行完成：满减 10 元券（QH-MJ-10）已成功发放给会员 U485c6c17e0d34702cba0c2ca，批次号 QH-B-324A9694B027711C，共 1 张、无失败，本月券预算已使用 10.00 元。如需继续给其他会员发券或打标签，告诉我名单和模板即可。",
+    "evidence_ids": [
+      "101e17a9-f716-4507-b021-bdf375c35c81"
+    ],
+    "recommendations": [],
+    "status": "completed",
+    "summary": "动作 issue_coupons：已执行（请求 1、成功 1、失败 0）。\n已按「发券前等确认」流程处理：为会员 U485c6c17e0d34702cba0c2ca 提交满减 10 元券（模板 QH-MJ-10）后进入待确认状态，确认人确认通过后系统执行成功。结果：请求 1 张、成功发放 1 张、失败 0 张，无被排除会员；批次号 QH-B-324A9694B027711C；本月预算已用 10.00 元（上限 50,000.00 元）。",
+    "validation_passed": true,
+    "validation_code": "GROUNDED",
+    "validation_scope": {
+      "checked": [
+        "current_turn_citations",
+        "result_status_and_sets",
+        "recommendation_policy_and_knowledge",
+        "structured_critical_facts",
+        "candidate_disposition_coverage"
+      ],
+      "not_checked": [
+        "free_text_fact_correspondence",
+        "independent_business_acceptance",
+        "task_scope_matches_user_request"
+      ],
+      "source_review_required": true
+    },
+    "action_lines": [
+      "动作 issue_coupons：已执行（请求 1、成功 1、失败 0）。"
+    ]
+  },
+  "observations": [
+    {
+      "name": "issue_coupons",
+      "args": {
+        "member_ids": [
+          "U485c6c17e0d34702cba0c2ca"
+        ],
+        "template_id": "QH-MJ-10"
+      },
+      "result": {
+        "status": "ok",
+        "evidence_id": "101e17a9-f716-4507-b021-bdf375c35c81",
+        "draft_id": "101e17a9-f716-4507-b021-bdf375c35c81",
+        "action": "issue_coupons",
+        "draft_status": "awaiting_confirmation",
+        "tier": "confirm_before",
+        "params": {
+          "batch_ref": "QH-B-324A9694B027711C",
+          "template_id": "QH-MJ-10",
+          "member_ids": [
+            "U485c6c17e0d34702cba0c2ca"
+          ]
+        },
+        "params_sha256": "f2a8371b843ee985c0f510c1081f76f9654e320902ff0f5bd432d88a5e61a6e2",
+        "diff": {
+          "action": "发券（QH-ACT-COUPON-ISSUE）",
+          "template_id": "QH-MJ-10",
+          "template_name": "满减 10 元",
+          "member_count": 1,
+          "excluded_count": 0,
+          "face_value_yuan": 10,
+          "estimated_total_yuan": 10,
+          "budget_used_yuan": 0,
+          "budget_limit_yuan": 6000,
+          "batch_ref": "QH-B-324A9694B027711C"
+        },
+        "excluded": [],
+        "result": null,
+        "confirmer_role": "store_manager"
+      },
+      "call_id": "call_-6991878519307365968"
+    },
+    {
+      "name": "action_execution",
+      "args": null,
+      "result": {
+        "status": "ok",
+        "evidence_id": "101e17a9-f716-4507-b021-bdf375c35c81",
+        "draft_id": "101e17a9-f716-4507-b021-bdf375c35c81",
+        "action": "issue_coupons",
+        "draft_status": "applied",
+        "tier": "confirm_before",
+        "params": {
+          "batch_ref": "QH-B-324A9694B027711C",
+          "template_id": "QH-MJ-10",
+          "member_ids": [
+            "U485c6c17e0d34702cba0c2ca"
+          ]
+        },
+        "params_sha256": "f2a8371b843ee985c0f510c1081f76f9654e320902ff0f5bd432d88a5e61a6e2",
+        "diff": {
+          "action": "发券（QH-ACT-COUPON-ISSUE）",
+          "template_id": "QH-MJ-10",
+          "template_name": "满减 10 元",
+          "member_count": 1,
+          "excluded_count": 0,
+          "face_value_yuan": 10,
+          "estimated_total_yuan": 10,
+          "budget_used_yuan": 0,
+          "budget_limit_yuan": 6000,
+          "batch_ref": "QH-B-324A9694B027711C"
+        },
+        "excluded": [],
+        "result": {
+          "outcome": "applied",
+          "batch_ref": "QH-B-324A9694B027711C",
+          "requested": 1,
+          "issued": 1,
+          "failed": 0,
+          "budget": {
+            "month": "2026-09",
+            "used_cents": 1000,
+            "limit_cents": 5000000
+          }
+        }
+      },
+      "call_id": "101e17a9-f716-4507-b021-bdf375c35c81"
+    }
+  ],
+  "steps": 2,
+  "output_repairs": 0,
+  "usage": {
+    "prompt_tokens": 15118,
+    "completion_tokens": 4870,
+    "total_tokens": 19988
+  },
+  "trace_id": "2e5206e20c9d922e7efa1b459f0f3e69",
+  "account_id": "store-1203-01",
+  "identity_mode": "account",
+  "security_policy": {
+    "policy_id": "qinghe-w06-boundary",
+    "version": "0.1",
+    "policy_sha256": "5bd5bec850eb694d5e7fa4990ead7577b773d6f2a6890ab3bf30cf19a717a068",
+    "ref": "qinghe-w06-boundary@0.1"
+  }
+}

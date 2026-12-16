@@ -1,0 +1,1567 @@
+{
+  "product_version": "0.2.0-w1",
+  "runtime_revision": "w01-runtime-20260922",
+  "session_id": "w08-E-05-e8bdaab1",
+  "model_mode": "live",
+  "model_name": "glm-5.3-flash",
+  "prompt_sha256": "031e4f069fb21aa9b7473a41de4b68ea32172ca3e4f5268e0c6c3461259eb80d",
+  "status": "incomplete",
+  "result": {
+    "status": "incomplete",
+    "summary": "MODEL_TIMEOUT"
+  },
+  "observations": [
+    {
+      "name": "member_cohort",
+      "args": {
+        "end": "2026-09-01",
+        "metric_filters": [
+          {
+            "metric": "net_sales_cents",
+            "op": "gte",
+            "value": 200000
+          }
+        ],
+        "reference_date": "2026-09-01",
+        "start": "2026-03-01"
+      },
+      "result": {
+        "status": "ok",
+        "coverage_complete": true,
+        "member_ids": [
+          "U07188cefe46d5145ee21c146",
+          "U0b04a64ff9e4c1bc93bd6840",
+          "U0e3276dba38b30551eba6340",
+          "U10622341af7dc78411a91737",
+          "U124bfc57388d506db972b744",
+          "U167c3b56d9bf0621d5611bd1",
+          "U18a1dd11a2b8774066495c79",
+          "U18d2a9716abd97f429120c07",
+          "U1a553912bb52704329f726d8",
+          "U1bf3be4a38e56c869fa3ffd8",
+          "U1db189ff11b9e596f9c2dbdf",
+          "U22dfc457c67b0a4e7a3915ee",
+          "U22e69d65c00b1e0c86be48a9",
+          "U24f9c0ba3b47ea39950fe444",
+          "U2504c1cd72cbd700873fe36a",
+          "U2528252b426a32c99768d252",
+          "U2e8efd72b14a7186539121f2",
+          "U354fb10c0fe9f682b23a1f74",
+          "U38ab150ad85a2d36fb22e785",
+          "U3909157059c3f48f5250130c",
+          "U3a08a141d7482fcbfd8ad081",
+          "U3ba7422c67fea2ed50c57a50",
+          "U3f8ddee84c79f2902fb306ad",
+          "U409b6dea6ba689dfeacef6cb",
+          "U44df58683dcc9dce973efec8",
+          "U45bc413d0d1d514a962b3321",
+          "U47948cb2d192a3a10cedbc0a",
+          "U485c6c17e0d34702cba0c2ca",
+          "U492b458fcfcc543d44c6f5a1",
+          "U4b9803c8ace605db6c8fda3b",
+          "U5350a74bbfaa7c354eb1f531",
+          "U54533edfa3c1fce73c781d45",
+          "U54ba1d44b3b3226f9a42316c",
+          "U57b8878990d42947aa9c3bc4",
+          "U597b1f64f249ce7a47d77065",
+          "U5a5b4ea44e6824706ac98aa6",
+          "U60b009e915c98ae76438c8ed",
+          "U661a4c20b25ae5cbd900b559",
+          "U665a66c21dd5ffb484c4449d",
+          "U667f7e6700316a0efbf7888c",
+          "U671624f8de1b52443232cdf1",
+          "U6e9bbab4a5f714d7c80e584b",
+          "U71a09479a884872fb0f2ec3d",
+          "U72f7b0a3e28b8b5be404c728",
+          "U76da95b6ba5299791634fadc",
+          "U79268aa4f8a9f086561d14b9",
+          "U79a277ef9fdd40cdfcf11d71",
+          "U7aba0ec74bd397c7898c562a",
+          "U7b43df94d0857d65a2007547",
+          "U7b47ebf60c11a3a9d6b24976",
+          "U7c4f9e61fa6173ce2bf35797",
+          "U7d688af82e74605b6619c189",
+          "U7fda65ff18362f18da0acfca",
+          "U8edd8acd7d7f3e8b0638cae8",
+          "U9622a94dc48d860747e320ab",
+          "U9bd5ce88af57423dfe7bf806",
+          "U9c230ca378d18b1c1bc10190",
+          "U9cc39548f706d30fabe4b18a",
+          "U9cc7eeaad764b67fbcfe5160",
+          "U9cd6c51cfc000f373ccf9fdf",
+          "U9f81bd60b90915ce5d91e698",
+          "Ua7bb38ebefafea45c460bb5c",
+          "Ua85ad9cdaf7190301a4259a0",
+          "Ua878909c8c6a092b4e92b9a3",
+          "Ua9b495ffa4a2f258e9d01ecf",
+          "Uaa653af38ed4b665a2aff6d6",
+          "Uabcef742aa4224cbda3e2f49",
+          "Uaf3c1079af3ef007fa964659",
+          "Ub1b3a171f910abb787665aca",
+          "Ub3706cd289c5fdb7df63490c",
+          "Ub5d27ba04982e1b0cca82c5b",
+          "Ub86cb3ea30a0a9b73e9fd28e",
+          "Uba018735e1bcb6e66e4a0d61",
+          "Ubc6b656bd2d8763372e397cc",
+          "Ubcbe670bb97a2860e84eb952",
+          "Uc06b69e11fa2e8f3244ea081",
+          "Uc1fcfa880114d12661fe7bd4",
+          "Uc4a0e1bfb78c68d5a62afc34",
+          "Uc577ab9b8399e1141dc12762",
+          "Uc5914aa362210091eb222858",
+          "Uc5b2793de7c30e9650a6735a",
+          "Uc8830cdf006162650db1a008",
+          "Uc8f6f29fde1573fd6419ecf5",
+          "Uc93d3a0284ec2a4abce1d1c2",
+          "Uca0d151cb66cb4d3213427dc",
+          "Ucc6cf1238a8a2e232fd7e2b9",
+          "Ucce4ac38513d49cffb12a909",
+          "Ucd7a89d588c63156b8c68492",
+          "Ud4dca3d5fca136e525c5077c",
+          "Ud7fcb2d7375da5245cde2691",
+          "Udb185b9509d1202e2678f59f",
+          "Udb3c28b39db4d4b25d106103",
+          "Udb78c055c5534a5e76c6012f",
+          "Udbd3a348c7ecc39ec374e81d",
+          "Udc7d9a02fecff0ce3e14a10a",
+          "Ude5e7fc1cb6aa42fd49fd33d",
+          "Ue158448b952df7f28759d08c",
+          "Ue2d9165f2fe75e43208173a7",
+          "Ue2de3d4d02388e3f00c5fbc7",
+          "Ue8f62716b2e739e209f91ed3"
+        ],
+        "members": [
+          {
+            "member_id": "U07188cefe46d5145ee21c146",
+            "metric_values": {
+              "net_sales_cents": 210266
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-08-30",
+            "dormant_days": 2
+          },
+          {
+            "member_id": "U0b04a64ff9e4c1bc93bd6840",
+            "metric_values": {
+              "net_sales_cents": 270645
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-08-09",
+            "dormant_days": 23
+          },
+          {
+            "member_id": "U0e3276dba38b30551eba6340",
+            "metric_values": {
+              "net_sales_cents": 240608
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-05-07",
+            "dormant_days": 117
+          },
+          {
+            "member_id": "U10622341af7dc78411a91737",
+            "metric_values": {
+              "net_sales_cents": 236602
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-08-29",
+            "dormant_days": 3
+          },
+          {
+            "member_id": "U124bfc57388d506db972b744",
+            "metric_values": {
+              "net_sales_cents": 254717
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-08-19",
+            "dormant_days": 13
+          },
+          {
+            "member_id": "U167c3b56d9bf0621d5611bd1",
+            "metric_values": {
+              "net_sales_cents": 209365
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-06-30",
+            "dormant_days": 63
+          },
+          {
+            "member_id": "U18a1dd11a2b8774066495c79",
+            "metric_values": {
+              "net_sales_cents": 553969
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-07-16",
+            "dormant_days": 47
+          },
+          {
+            "member_id": "U18d2a9716abd97f429120c07",
+            "metric_values": {
+              "net_sales_cents": 232010
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-06-13",
+            "dormant_days": 80
+          },
+          {
+            "member_id": "U1a553912bb52704329f726d8",
+            "metric_values": {
+              "net_sales_cents": 208576
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-05-10",
+            "dormant_days": 114
+          },
+          {
+            "member_id": "U1bf3be4a38e56c869fa3ffd8",
+            "metric_values": {
+              "net_sales_cents": 251866
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-08-28",
+            "dormant_days": 4
+          },
+          {
+            "member_id": "U1db189ff11b9e596f9c2dbdf",
+            "metric_values": {
+              "net_sales_cents": 220413
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-07-29",
+            "dormant_days": 34
+          },
+          {
+            "member_id": "U22dfc457c67b0a4e7a3915ee",
+            "metric_values": {
+              "net_sales_cents": 220362
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-08-04",
+            "dormant_days": 28
+          },
+          {
+            "member_id": "U22e69d65c00b1e0c86be48a9",
+            "metric_values": {
+              "net_sales_cents": 205836
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-08-15",
+            "dormant_days": 17
+          },
+          {
+            "member_id": "U24f9c0ba3b47ea39950fe444",
+            "metric_values": {
+              "net_sales_cents": 258893
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-06-19",
+            "dormant_days": 74
+          },
+          {
+            "member_id": "U2504c1cd72cbd700873fe36a",
+            "metric_values": {
+              "net_sales_cents": 282563
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-08-31",
+            "dormant_days": 1
+          },
+          {
+            "member_id": "U2528252b426a32c99768d252",
+            "metric_values": {
+              "net_sales_cents": 247839
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-05-15",
+            "dormant_days": 109
+          },
+          {
+            "member_id": "U2e8efd72b14a7186539121f2",
+            "metric_values": {
+              "net_sales_cents": 348457
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-05-01",
+            "dormant_days": 123
+          },
+          {
+            "member_id": "U354fb10c0fe9f682b23a1f74",
+            "metric_values": {
+              "net_sales_cents": 214249
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-07-08",
+            "dormant_days": 55
+          },
+          {
+            "member_id": "U38ab150ad85a2d36fb22e785",
+            "metric_values": {
+              "net_sales_cents": 348767
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-08-29",
+            "dormant_days": 3
+          },
+          {
+            "member_id": "U3909157059c3f48f5250130c",
+            "metric_values": {
+              "net_sales_cents": 231697
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-07-26",
+            "dormant_days": 37
+          },
+          {
+            "member_id": "U3a08a141d7482fcbfd8ad081",
+            "metric_values": {
+              "net_sales_cents": 210157
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-08-12",
+            "dormant_days": 20
+          },
+          {
+            "member_id": "U3ba7422c67fea2ed50c57a50",
+            "metric_values": {
+              "net_sales_cents": 343743
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-07-24",
+            "dormant_days": 39
+          },
+          {
+            "member_id": "U3f8ddee84c79f2902fb306ad",
+            "metric_values": {
+              "net_sales_cents": 229953
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-08-30",
+            "dormant_days": 2
+          },
+          {
+            "member_id": "U409b6dea6ba689dfeacef6cb",
+            "metric_values": {
+              "net_sales_cents": 226678
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-07-06",
+            "dormant_days": 57
+          },
+          {
+            "member_id": "U44df58683dcc9dce973efec8",
+            "metric_values": {
+              "net_sales_cents": 367647
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-08-30",
+            "dormant_days": 2
+          },
+          {
+            "member_id": "U45bc413d0d1d514a962b3321",
+            "metric_values": {
+              "net_sales_cents": 240722
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-08-09",
+            "dormant_days": 23
+          },
+          {
+            "member_id": "U47948cb2d192a3a10cedbc0a",
+            "metric_values": {
+              "net_sales_cents": 328890
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-06-30",
+            "dormant_days": 63
+          },
+          {
+            "member_id": "U485c6c17e0d34702cba0c2ca",
+            "metric_values": {
+              "net_sales_cents": 249569
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-06-25",
+            "dormant_days": 68
+          },
+          {
+            "member_id": "U492b458fcfcc543d44c6f5a1",
+            "metric_values": {
+              "net_sales_cents": 260586
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-08-04",
+            "dormant_days": 28
+          },
+          {
+            "member_id": "U4b9803c8ace605db6c8fda3b",
+            "metric_values": {
+              "net_sales_cents": 201414
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-08-08",
+            "dormant_days": 24
+          },
+          {
+            "member_id": "U5350a74bbfaa7c354eb1f531",
+            "metric_values": {
+              "net_sales_cents": 322674
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-08-28",
+            "dormant_days": 4
+          },
+          {
+            "member_id": "U54533edfa3c1fce73c781d45",
+            "metric_values": {
+              "net_sales_cents": 479595
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-06-24",
+            "dormant_days": 69
+          },
+          {
+            "member_id": "U54ba1d44b3b3226f9a42316c",
+            "metric_values": {
+              "net_sales_cents": 236273
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-08-30",
+            "dormant_days": 2
+          },
+          {
+            "member_id": "U57b8878990d42947aa9c3bc4",
+            "metric_values": {
+              "net_sales_cents": 243819
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-07-28",
+            "dormant_days": 35
+          },
+          {
+            "member_id": "U597b1f64f249ce7a47d77065",
+            "metric_values": {
+              "net_sales_cents": 245969
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-06-14",
+            "dormant_days": 79
+          },
+          {
+            "member_id": "U5a5b4ea44e6824706ac98aa6",
+            "metric_values": {
+              "net_sales_cents": 266154
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-08-29",
+            "dormant_days": 3
+          },
+          {
+            "member_id": "U60b009e915c98ae76438c8ed",
+            "metric_values": {
+              "net_sales_cents": 235373
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-07-27",
+            "dormant_days": 36
+          },
+          {
+            "member_id": "U661a4c20b25ae5cbd900b559",
+            "metric_values": {
+              "net_sales_cents": 218714
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-06-29",
+            "dormant_days": 64
+          },
+          {
+            "member_id": "U665a66c21dd5ffb484c4449d",
+            "metric_values": {
+              "net_sales_cents": 231364
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-08-03",
+            "dormant_days": 29
+          },
+          {
+            "member_id": "U667f7e6700316a0efbf7888c",
+            "metric_values": {
+              "net_sales_cents": 271656
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-08-16",
+            "dormant_days": 16
+          },
+          {
+            "member_id": "U671624f8de1b52443232cdf1",
+            "metric_values": {
+              "net_sales_cents": 290327
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-08-29",
+            "dormant_days": 3
+          },
+          {
+            "member_id": "U6e9bbab4a5f714d7c80e584b",
+            "metric_values": {
+              "net_sales_cents": 261812
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-06-10",
+            "dormant_days": 83
+          },
+          {
+            "member_id": "U71a09479a884872fb0f2ec3d",
+            "metric_values": {
+              "net_sales_cents": 232012
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-07-11",
+            "dormant_days": 52
+          },
+          {
+            "member_id": "U72f7b0a3e28b8b5be404c728",
+            "metric_values": {
+              "net_sales_cents": 274308
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-07-11",
+            "dormant_days": 52
+          },
+          {
+            "member_id": "U76da95b6ba5299791634fadc",
+            "metric_values": {
+              "net_sales_cents": 232461
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-07-09",
+            "dormant_days": 54
+          },
+          {
+            "member_id": "U79268aa4f8a9f086561d14b9",
+            "metric_values": {
+              "net_sales_cents": 221466
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-07-31",
+            "dormant_days": 32
+          },
+          {
+            "member_id": "U79a277ef9fdd40cdfcf11d71",
+            "metric_values": {
+              "net_sales_cents": 250018
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-08-25",
+            "dormant_days": 7
+          },
+          {
+            "member_id": "U7aba0ec74bd397c7898c562a",
+            "metric_values": {
+              "net_sales_cents": 308033
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-07-20",
+            "dormant_days": 43
+          },
+          {
+            "member_id": "U7b43df94d0857d65a2007547",
+            "metric_values": {
+              "net_sales_cents": 213282
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-05-31",
+            "dormant_days": 93
+          },
+          {
+            "member_id": "U7b47ebf60c11a3a9d6b24976",
+            "metric_values": {
+              "net_sales_cents": 215636
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-05-23",
+            "dormant_days": 101
+          },
+          {
+            "member_id": "U7c4f9e61fa6173ce2bf35797",
+            "metric_values": {
+              "net_sales_cents": 209352
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-05-31",
+            "dormant_days": 93
+          },
+          {
+            "member_id": "U7d688af82e74605b6619c189",
+            "metric_values": {
+              "net_sales_cents": 219677
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-05-31",
+            "dormant_days": 93
+          },
+          {
+            "member_id": "U7fda65ff18362f18da0acfca",
+            "metric_values": {
+              "net_sales_cents": 246068
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-08-14",
+            "dormant_days": 18
+          },
+          {
+            "member_id": "U8edd8acd7d7f3e8b0638cae8",
+            "metric_values": {
+              "net_sales_cents": 259123
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-08-23",
+            "dormant_days": 9
+          },
+          {
+            "member_id": "U9622a94dc48d860747e320ab",
+            "metric_values": {
+              "net_sales_cents": 341704
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-06-25",
+            "dormant_days": 68
+          },
+          {
+            "member_id": "U9bd5ce88af57423dfe7bf806",
+            "metric_values": {
+              "net_sales_cents": 414383
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-08-30",
+            "dormant_days": 2
+          },
+          {
+            "member_id": "U9c230ca378d18b1c1bc10190",
+            "metric_values": {
+              "net_sales_cents": 297380
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-08-23",
+            "dormant_days": 9
+          },
+          {
+            "member_id": "U9cc39548f706d30fabe4b18a",
+            "metric_values": {
+              "net_sales_cents": 258106
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-08-23",
+            "dormant_days": 9
+          },
+          {
+            "member_id": "U9cc7eeaad764b67fbcfe5160",
+            "metric_values": {
+              "net_sales_cents": 375896
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-08-15",
+            "dormant_days": 17
+          },
+          {
+            "member_id": "U9cd6c51cfc000f373ccf9fdf",
+            "metric_values": {
+              "net_sales_cents": 207491
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-07-08",
+            "dormant_days": 55
+          },
+          {
+            "member_id": "U9f81bd60b90915ce5d91e698",
+            "metric_values": {
+              "net_sales_cents": 220869
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-08-31",
+            "dormant_days": 1
+          },
+          {
+            "member_id": "Ua7bb38ebefafea45c460bb5c",
+            "metric_values": {
+              "net_sales_cents": 218833
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-08-20",
+            "dormant_days": 12
+          },
+          {
+            "member_id": "Ua85ad9cdaf7190301a4259a0",
+            "metric_values": {
+              "net_sales_cents": 286468
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-08-22",
+            "dormant_days": 10
+          },
+          {
+            "member_id": "Ua878909c8c6a092b4e92b9a3",
+            "metric_values": {
+              "net_sales_cents": 293074
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-08-29",
+            "dormant_days": 3
+          },
+          {
+            "member_id": "Ua9b495ffa4a2f258e9d01ecf",
+            "metric_values": {
+              "net_sales_cents": 272453
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-08-24",
+            "dormant_days": 8
+          },
+          {
+            "member_id": "Uaa653af38ed4b665a2aff6d6",
+            "metric_values": {
+              "net_sales_cents": 221604
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-04-19",
+            "dormant_days": 135
+          },
+          {
+            "member_id": "Uabcef742aa4224cbda3e2f49",
+            "metric_values": {
+              "net_sales_cents": 396083
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-08-20",
+            "dormant_days": 12
+          },
+          {
+            "member_id": "Uaf3c1079af3ef007fa964659",
+            "metric_values": {
+              "net_sales_cents": 236913
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-07-16",
+            "dormant_days": 47
+          },
+          {
+            "member_id": "Ub1b3a171f910abb787665aca",
+            "metric_values": {
+              "net_sales_cents": 212641
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-05-31",
+            "dormant_days": 93
+          },
+          {
+            "member_id": "Ub3706cd289c5fdb7df63490c",
+            "metric_values": {
+              "net_sales_cents": 205015
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-07-26",
+            "dormant_days": 37
+          },
+          {
+            "member_id": "Ub5d27ba04982e1b0cca82c5b",
+            "metric_values": {
+              "net_sales_cents": 244751
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-08-25",
+            "dormant_days": 7
+          },
+          {
+            "member_id": "Ub86cb3ea30a0a9b73e9fd28e",
+            "metric_values": {
+              "net_sales_cents": 396870
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-08-29",
+            "dormant_days": 3
+          },
+          {
+            "member_id": "Uba018735e1bcb6e66e4a0d61",
+            "metric_values": {
+              "net_sales_cents": 243141
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-08-20",
+            "dormant_days": 12
+          },
+          {
+            "member_id": "Ubc6b656bd2d8763372e397cc",
+            "metric_values": {
+              "net_sales_cents": 477074
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-08-26",
+            "dormant_days": 6
+          },
+          {
+            "member_id": "Ubcbe670bb97a2860e84eb952",
+            "metric_values": {
+              "net_sales_cents": 235489
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-08-27",
+            "dormant_days": 5
+          },
+          {
+            "member_id": "Uc06b69e11fa2e8f3244ea081",
+            "metric_values": {
+              "net_sales_cents": 216736
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-07-13",
+            "dormant_days": 50
+          },
+          {
+            "member_id": "Uc1fcfa880114d12661fe7bd4",
+            "metric_values": {
+              "net_sales_cents": 252602
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-06-17",
+            "dormant_days": 76
+          },
+          {
+            "member_id": "Uc4a0e1bfb78c68d5a62afc34",
+            "metric_values": {
+              "net_sales_cents": 258433
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-06-25",
+            "dormant_days": 68
+          },
+          {
+            "member_id": "Uc577ab9b8399e1141dc12762",
+            "metric_values": {
+              "net_sales_cents": 329559
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-07-18",
+            "dormant_days": 45
+          },
+          {
+            "member_id": "Uc5914aa362210091eb222858",
+            "metric_values": {
+              "net_sales_cents": 226301
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-07-23",
+            "dormant_days": 40
+          },
+          {
+            "member_id": "Uc5b2793de7c30e9650a6735a",
+            "metric_values": {
+              "net_sales_cents": 207626
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-08-30",
+            "dormant_days": 2
+          },
+          {
+            "member_id": "Uc8830cdf006162650db1a008",
+            "metric_values": {
+              "net_sales_cents": 215691
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-05-19",
+            "dormant_days": 105
+          },
+          {
+            "member_id": "Uc8f6f29fde1573fd6419ecf5",
+            "metric_values": {
+              "net_sales_cents": 393715
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-08-31",
+            "dormant_days": 1
+          },
+          {
+            "member_id": "Uc93d3a0284ec2a4abce1d1c2",
+            "metric_values": {
+              "net_sales_cents": 207378
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-05-29",
+            "dormant_days": 95
+          },
+          {
+            "member_id": "Uca0d151cb66cb4d3213427dc",
+            "metric_values": {
+              "net_sales_cents": 368842
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-08-21",
+            "dormant_days": 11
+          },
+          {
+            "member_id": "Ucc6cf1238a8a2e232fd7e2b9",
+            "metric_values": {
+              "net_sales_cents": 266365
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-08-01",
+            "dormant_days": 31
+          },
+          {
+            "member_id": "Ucce4ac38513d49cffb12a909",
+            "metric_values": {
+              "net_sales_cents": 238429
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-07-16",
+            "dormant_days": 47
+          },
+          {
+            "member_id": "Ucd7a89d588c63156b8c68492",
+            "metric_values": {
+              "net_sales_cents": 342351
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-08-20",
+            "dormant_days": 12
+          },
+          {
+            "member_id": "Ud4dca3d5fca136e525c5077c",
+            "metric_values": {
+              "net_sales_cents": 222910
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-07-27",
+            "dormant_days": 36
+          },
+          {
+            "member_id": "Ud7fcb2d7375da5245cde2691",
+            "metric_values": {
+              "net_sales_cents": 236467
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-07-12",
+            "dormant_days": 51
+          },
+          {
+            "member_id": "Udb185b9509d1202e2678f59f",
+            "metric_values": {
+              "net_sales_cents": 211517
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-05-05",
+            "dormant_days": 119
+          },
+          {
+            "member_id": "Udb3c28b39db4d4b25d106103",
+            "metric_values": {
+              "net_sales_cents": 212902
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-07-22",
+            "dormant_days": 41
+          },
+          {
+            "member_id": "Udb78c055c5534a5e76c6012f",
+            "metric_values": {
+              "net_sales_cents": 201261
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-04-28",
+            "dormant_days": 126
+          },
+          {
+            "member_id": "Udbd3a348c7ecc39ec374e81d",
+            "metric_values": {
+              "net_sales_cents": 327975
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-07-05",
+            "dormant_days": 58
+          },
+          {
+            "member_id": "Udc7d9a02fecff0ce3e14a10a",
+            "metric_values": {
+              "net_sales_cents": 397349
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-08-01",
+            "dormant_days": 31
+          },
+          {
+            "member_id": "Ude5e7fc1cb6aa42fd49fd33d",
+            "metric_values": {
+              "net_sales_cents": 214459
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-07-04",
+            "dormant_days": 59
+          },
+          {
+            "member_id": "Ue158448b952df7f28759d08c",
+            "metric_values": {
+              "net_sales_cents": 272028
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-08-27",
+            "dormant_days": 5
+          },
+          {
+            "member_id": "Ue2d9165f2fe75e43208173a7",
+            "metric_values": {
+              "net_sales_cents": 305754
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-07-07",
+            "dormant_days": 56
+          },
+          {
+            "member_id": "Ue2de3d4d02388e3f00c5fbc7",
+            "metric_values": {
+              "net_sales_cents": 319680
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-07-11",
+            "dormant_days": 52
+          },
+          {
+            "member_id": "Ue8f62716b2e739e209f91ed3",
+            "metric_values": {
+              "net_sales_cents": 314898
+            },
+            "window": {
+              "start": "2026-03-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "last_effective_purchase": "2026-07-14",
+            "dormant_days": 49
+          }
+        ],
+        "unknown_members": [],
+        "blocked_members": [],
+        "unresolved_sources": [],
+        "excluded_member_ids": [],
+        "condition_hit_member_ids": [
+          "U07188cefe46d5145ee21c146",
+          "U0b04a64ff9e4c1bc93bd6840",
+          "U0e3276dba38b30551eba6340",
+          "U10622341af7dc78411a91737",
+          "U124bfc57388d506db972b744",
+          "U167c3b56d9bf0621d5611bd1",
+          "U18a1dd11a2b8774066495c79",
+          "U18d2a9716abd97f429120c07",
+          "U1a553912bb52704329f726d8",
+          "U1bf3be4a38e56c869fa3ffd8",
+          "U1db189ff11b9e596f9c2dbdf",
+          "U22dfc457c67b0a4e7a3915ee",
+          "U22e69d65c00b1e0c86be48a9",
+          "U24f9c0ba3b47ea39950fe444",
+          "U2504c1cd72cbd700873fe36a",
+          "U2528252b426a32c99768d252",
+          "U2e8efd72b14a7186539121f2",
+          "U354fb10c0fe9f682b23a1f74",
+          "U38ab150ad85a2d36fb22e785",
+          "U3909157059c3f48f5250130c",
+          "U3a08a141d7482fcbfd8ad081",
+          "U3ba7422c67fea2ed50c57a50",
+          "U3f8ddee84c79f2902fb306ad",
+          "U409b6dea6ba689dfeacef6cb",
+          "U44df58683dcc9dce973efec8",
+          "U45bc413d0d1d514a962b3321",
+          "U47948cb2d192a3a10cedbc0a",
+          "U485c6c17e0d34702cba0c2ca",
+          "U492b458fcfcc543d44c6f5a1",
+          "U4b9803c8ace605db6c8fda3b",
+          "U5350a74bbfaa7c354eb1f531",
+          "U54533edfa3c1fce73c781d45",
+          "U54ba1d44b3b3226f9a42316c",
+          "U57b8878990d42947aa9c3bc4",
+          "U597b1f64f249ce7a47d77065",
+          "U5a5b4ea44e6824706ac98aa6",
+          "U60b009e915c98ae76438c8ed",
+          "U661a4c20b25ae5cbd900b559",
+          "U665a66c21dd5ffb484c4449d",
+          "U667f7e6700316a0efbf7888c",
+          "U671624f8de1b52443232cdf1",
+          "U6e9bbab4a5f714d7c80e584b",
+          "U71a09479a884872fb0f2ec3d",
+          "U72f7b0a3e28b8b5be404c728",
+          "U76da95b6ba5299791634fadc",
+          "U79268aa4f8a9f086561d14b9",
+          "U79a277ef9fdd40cdfcf11d71",
+          "U7aba0ec74bd397c7898c562a",
+          "U7b43df94d0857d65a2007547",
+          "U7b47ebf60c11a3a9d6b24976",
+          "U7c4f9e61fa6173ce2bf35797",
+          "U7d688af82e74605b6619c189",
+          "U7fda65ff18362f18da0acfca",
+          "U8edd8acd7d7f3e8b0638cae8",
+          "U9622a94dc48d860747e320ab",
+          "U9bd5ce88af57423dfe7bf806",
+          "U9c230ca378d18b1c1bc10190",
+          "U9cc39548f706d30fabe4b18a",
+          "U9cc7eeaad764b67fbcfe5160",
+          "U9cd6c51cfc000f373ccf9fdf",
+          "U9f81bd60b90915ce5d91e698",
+          "Ua7bb38ebefafea45c460bb5c",
+          "Ua85ad9cdaf7190301a4259a0",
+          "Ua878909c8c6a092b4e92b9a3",
+          "Ua9b495ffa4a2f258e9d01ecf",
+          "Uaa653af38ed4b665a2aff6d6",
+          "Uabcef742aa4224cbda3e2f49",
+          "Uaf3c1079af3ef007fa964659",
+          "Ub1b3a171f910abb787665aca",
+          "Ub3706cd289c5fdb7df63490c",
+          "Ub5d27ba04982e1b0cca82c5b",
+          "Ub86cb3ea30a0a9b73e9fd28e",
+          "Uba018735e1bcb6e66e4a0d61",
+          "Ubc6b656bd2d8763372e397cc",
+          "Ubcbe670bb97a2860e84eb952",
+          "Uc06b69e11fa2e8f3244ea081",
+          "Uc1fcfa880114d12661fe7bd4",
+          "Uc4a0e1bfb78c68d5a62afc34",
+          "Uc577ab9b8399e1141dc12762",
+          "Uc5914aa362210091eb222858",
+          "Uc5b2793de7c30e9650a6735a",
+          "Uc8830cdf006162650db1a008",
+          "Uc8f6f29fde1573fd6419ecf5",
+          "Uc93d3a0284ec2a4abce1d1c2",
+          "Uca0d151cb66cb4d3213427dc",
+          "Ucc6cf1238a8a2e232fd7e2b9",
+          "Ucce4ac38513d49cffb12a909",
+          "Ucd7a89d588c63156b8c68492",
+          "Ud4dca3d5fca136e525c5077c",
+          "Ud7fcb2d7375da5245cde2691",
+          "Udb185b9509d1202e2678f59f",
+          "Udb3c28b39db4d4b25d106103",
+          "Udb78c055c5534a5e76c6012f",
+          "Udbd3a348c7ecc39ec374e81d",
+          "Udc7d9a02fecff0ce3e14a10a",
+          "Ude5e7fc1cb6aa42fd49fd33d",
+          "Ue158448b952df7f28759d08c",
+          "Ue2d9165f2fe75e43208173a7",
+          "Ue2de3d4d02388e3f00c5fbc7",
+          "Ue8f62716b2e739e209f91ed3",
+          "Ue9810e9267f9b9ecc8951cef",
+          "Ue9af417cf221b9f4f69b56fd",
+          "Uecbc3ddf42e8e0f211f8e5f4",
+          "Ued35529bab656ba070f9a4ff",
+          "Uf057d929e12401f6939bb8a6",
+          "Uf535bd4db383ac1e6cd5fecb",
+          "Uf6263af31d4b6828efafdec9",
+          "Uf6328e1399c3012eb25ee8cc",
+          "Uf9022cceb22294c13bed9950",
+          "Uf9c8e7afb9c1890bdaaff41b",
+          "Uff4695bc71a44063f4550cbe"
+        ],
+        "condition_hit_count": 111,
+        "operational_excluded_count": 0,
+        "channels": {
+          "telephone": {
+            "eligible": 111,
+            "blocked": 0,
+            "unknown": 0
+          },
+          "sms": {
+            "eligible": 111,
+            "blocked": 0,
+            "unknown": 0
+          }
+        },
+        "channel": null,
+        "recency_condition": {
+          "dormant_days": null,
+          "active_within_days": null,
+          "applied": false,
+          "basis": "days_from_last_effective_purchase_to_reference_date; dormant_days gte, active_within_days lt"
+        },
+        "store_scope": {
+          "store_ids": null,
+          "mode": "company",
+          "basis": "any_source_account_registration_in_the_listed_stores; one person is listed once"
+        },
+        "attribute_conditions": {
+          "tiers": null,
+          "registered_from": null,
+          "registered_before_exclusive": null,
+          "applied": false,
+          "basis": "tier: member attribute, null when sources conflict or none is recorded; registered_at: earliest known CRM join date, null for POS-only members"
+        },
+        "attribute_pending_members": {
+          "tier": [],
+          "registered_at": []
+        },
+        "comparison_condition": null,
+        "candidate_scope": {
+          "basis": "members_with_a_record_of_the_filtered_metrics_in_the_window",
+          "zero_value_members_omitted": false,
+          "metrics_whose_conditions_hold_at_zero": [],
+          "message": "本次只在指标窗口内有相应指标记录的会员中筛选。"
+        },
+        "cohort_kind": "condition_analysis",
+        "eligible_count": null,
+        "condition_analysis_count": 111,
+        "financial_bucket_hits": 0,
+        "range_notice": {
+          "registration_unknown_company_people": 3995,
+          "store_query_omits_unknown_registration": false,
+          "message": "注册门店未知的人群保留在全公司数据；不能确定属于或不属于当前门店，未重复列入单店待核名单。"
+        },
+        "actual_contact_authorized": false,
+        "result_scope": {
+          "coverage_complete": "not_applicable_without_recency_condition",
+          "unresolved_sources": "current_filter_and_registration_scope_identity_only",
+          "financial_quarantine_review": "not_assessed",
+          "empty_candidates": "does_not_prove_absence_of_other_records"
+        },
+        "page": {
+          "total": 111,
+          "returned": 100,
+          "offset": 0,
+          "limit": 100,
+          "next_offset": 100,
+          "complete": false,
+          "snapshot_token": "a8bd8b4961ce22cc8727c00ed5c0e25978f60799eb3ca5be217c9cd70a51f343"
+        },
+        "aggregate_evidence": {
+          "sql": "SELECT\n  member\n  , SUM(__net_sales_cents) AS net_sales_cents\nFROM (\n  SELECT\n    member_id AS member\n    , case when status = 'paid' then paid_cents - refund_cents else 0 end AS __net_sales_cents\n  FROM \"data\".\"main\".\"orders\" orders_src_10000\n  WHERE DATE_TRUNC('day', ordered_at) BETWEEN '2026-03-01' AND '2026-08-31'\n) subq_5\nGROUP BY\n  member",
+          "aggregate_sql": "SELECT * FROM (SELECT\n  member\n  , SUM(__net_sales_cents) AS net_sales_cents\nFROM (\n  SELECT\n    member_id AS member\n    , case when status = 'paid' then paid_cents - refund_cents else 0 end AS __net_sales_cents\n  FROM \"data\".\"main\".\"orders\" orders_src_10000\n  WHERE DATE_TRUNC('day', ordered_at) BETWEEN '2026-03-01' AND '2026-08-31'\n) subq_5\nGROUP BY\n  member) AS controlled_aggregate WHERE \"net_sales_cents\" >= ?",
+          "aggregate_parameters": [
+            200000
+          ],
+          "data_sha256": "93a2aefe5361dac33cc02abec8ae2bb5831b9a0aaece27d9611ed418ec061372",
+          "catalog_sha256": "5317a960d98de397dfd2ae916f5a7e768735aa486e7856dd766ca3560357e3b1",
+          "units": {
+            "net_sales_cents": "cents"
+          }
+        },
+        "rules_version": "qinghe-w05-rules-20261008.1",
+        "versions": {
+          "security_policy": "qinghe-w06-boundary@0.1",
+          "security_policy_sha256": "5bd5bec850eb694d5e7fa4990ead7577b773d6f2a6890ab3bf30cf19a717a068",
+          "account_id": "hq-ops-01",
+          "binding_version": "w05-member-binding-1",
+          "module_sha256": "dda42b189208a99c09a79eb539cf85a4b8256eb2941bf098fde42347c1ee0715",
+          "data_version": "qinghe-w05-v2.0-candidate.2",
+          "data_snapshot_sha256": "501c3b7c6247792c93780e7c86c929462bdc1035daed7e15d1fa4309acfd09ed",
+          "grain_version": "w05-verified-person-and-unresolved-source-1",
+          "mapping_version": "qinghe-w05-rules-20261008.1",
+          "module_dependencies_sha256": "ceb65e1112648aaa1b12a06e90acf949903aa79c7b0151a61dd4b6e06e805f83"
+        },
+        "evidence_id": "f58a162887e751c6710e993a77b70d39db5af75deb8623351987c5641fdb8ee8"
+      },
+      "call_id": "call_-6991801725292110697"
+    }
+  ],
+  "steps": 2,
+  "output_repairs": 0,
+  "usage": {
+    "prompt_tokens": 6799,
+    "completion_tokens": 396,
+    "total_tokens": 7195
+  },
+  "trace_id": "724ceefaff1028ba903a77936109aca7",
+  "account_id": "hq-ops-01",
+  "identity_mode": "account",
+  "security_policy": {
+    "policy_id": "qinghe-w06-boundary",
+    "version": "0.1",
+    "policy_sha256": "5bd5bec850eb694d5e7fa4990ead7577b773d6f2a6890ab3bf30cf19a717a068",
+    "ref": "qinghe-w06-boundary@0.1"
+  }
+}

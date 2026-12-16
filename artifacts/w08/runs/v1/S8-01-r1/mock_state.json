@@ -1,0 +1,21 @@
+{
+ "batches": [],
+ "batch_items": [],
+ "coupons": [],
+ "tags": [],
+ "tag_actions": [],
+ "budget": [],
+ "requests": [
+  {
+   "seq": 1,
+   "at": 1797253114.887221,
+   "method": "GET",
+   "path": "/v1/coupon-templates",
+   "status": 200,
+   "code": null,
+   "idempotency_key": null,
+   "replayed": 0,
+   "fault": null
+  }
+ ]
+}

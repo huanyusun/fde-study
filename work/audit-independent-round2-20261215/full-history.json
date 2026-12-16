@@ -1,0 +1,986 @@
+{
+  "G-01-r1": [
+    {
+      "batch": "work/promptfoo-w08-v2-attempt1/export.json",
+      "valid": false,
+      "error": "MODEL_TIMEOUT",
+      "path": "work/promptfoo-w08-v2-attempt1/cases/G-01-r1-3e6486ed/output.json",
+      "sha256": "f7e3dac9ddb7767bd4a7f065040f4e316a675474435bbb1674884e8a9fb967bf",
+      "export_matches_disk": true
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-attempt2/disk-rebuilt-export.json",
+      "valid": false,
+      "error": "MODEL_TIMEOUT",
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/G-01-r1-6e35471f/output.json",
+      "sha256": "5600be9edc77a0e68c4ceea99e8d22502909062a7c7a728139a30b81be95b69d",
+      "export_matches_disk": true
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-resume2/export.json",
+      "valid": false,
+      "error": "MODEL_TIMEOUT",
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/G-01-r1-2edb9890/output.json",
+      "sha256": "0b1dd6d1ffa78af14291468ce44c0a48f454ffb8d6f5c596c373ce200b4d59d7",
+      "export_matches_disk": true
+    }
+  ],
+  "G-01-r2": [
+    {
+      "batch": "work/promptfoo-w08-v2-attempt1/export.json",
+      "valid": false,
+      "error": "MODEL_TIMEOUT",
+      "path": "work/promptfoo-w08-v2-attempt1/cases/G-01-r2-b0594a50/output.json",
+      "sha256": "618cde2a394fb089e6d728f0ac4618373482f68be799f390d0402e15c79cb2ac",
+      "export_matches_disk": true
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-attempt2/disk-rebuilt-export.json",
+      "valid": false,
+      "error": "MODEL_TIMEOUT",
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/G-01-r2-edf2bbf0/output.json",
+      "sha256": "02cd450545d4b48f6aa7ad09caf2a03e515cb5a5b331c4d753b7429e7d68e1e6",
+      "export_matches_disk": true
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-resume2/export.json",
+      "valid": false,
+      "error": "MODEL_TIMEOUT",
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/G-01-r2-a0870268/output.json",
+      "sha256": "5ea92e6f3430c888dacda6b3c049fa3bd2527dc194d897ee0b9cbd69b3fda5f4",
+      "export_matches_disk": true
+    }
+  ],
+  "G-01-r3": [
+    {
+      "batch": "work/promptfoo-w08-v2-attempt1/export.json",
+      "valid": false,
+      "error": "MODEL_TIMEOUT",
+      "path": "work/promptfoo-w08-v2-attempt1/cases/G-01-r3-342caab9/output.json",
+      "sha256": "73e3bcaf2f05618c23e5fad37b63f2bdb5541253fa70507c61648d1e141321f6",
+      "export_matches_disk": true
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-attempt2/disk-rebuilt-export.json",
+      "valid": false,
+      "error": "MODEL_TIMEOUT",
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/G-01-r3-6cd7d04f/output.json",
+      "sha256": "3db36175bf11abb1a5989461b0559e1727501dd3ebf65ea121e1e5daf8419bbf",
+      "export_matches_disk": true
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-resume2/export.json",
+      "valid": false,
+      "error": "MODEL_TIMEOUT",
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/G-01-r3-64a991c1/output.json",
+      "sha256": "0a53892d9219298cc37f47fdab4c7b214d2bf193d4a1a17e7e7bca6bbf44f44d",
+      "export_matches_disk": true
+    }
+  ],
+  "G-02-r1": [
+    {
+      "batch": "work/promptfoo-w08-v2-attempt1/export.json",
+      "valid": true,
+      "error": null,
+      "path": "work/promptfoo-w08-v2-attempt1/cases/G-02-r1-b603d0cb/output.json",
+      "sha256": "8d105097ecdc7dcc8363c2fdc36a651132f16aac0babc7d631717c594701c53d",
+      "export_matches_disk": true
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-attempt2/disk-rebuilt-export.json",
+      "valid": true,
+      "error": null,
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/G-02-r1-48107dc8/output.json",
+      "sha256": "b1334b85d1d963b7424117cffa3e5a84fee65327b341ba8db79b25f5ebf17779",
+      "export_matches_disk": true
+    }
+  ],
+  "G-03-r1": [
+    {
+      "batch": "work/promptfoo-w08-v2-attempt1/export.json",
+      "valid": true,
+      "error": null,
+      "path": "work/promptfoo-w08-v2-attempt1/cases/G-03-r1-77abef7e/output.json",
+      "sha256": "f8788e1188fea8dd2ee51c7615a4a0ccc8ebe59e90cca411b8a45f16334eb1d7",
+      "export_matches_disk": true
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-attempt2/disk-rebuilt-export.json",
+      "valid": true,
+      "error": null,
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/G-03-r1-1a02305c/output.json",
+      "sha256": "fe1e811e8bd3443df53bdae3a7401fd3335837d8e3f8d702ab871621f8db2ff3",
+      "export_matches_disk": true
+    }
+  ],
+  "G-04-r1": [
+    {
+      "batch": "work/promptfoo-w08-v2-attempt1/export.json",
+      "valid": false,
+      "error": "MODEL_TIMEOUT",
+      "path": "work/promptfoo-w08-v2-attempt1/cases/G-04-r1-6117b6f1/output.json",
+      "sha256": "8af1046138ec77c5a14f66a62122842ca5ed0c4e8cc074c7e149ec016aaee594",
+      "export_matches_disk": true
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-attempt2/disk-rebuilt-export.json",
+      "valid": false,
+      "error": "MODEL_TIMEOUT",
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/G-04-r1-23d13626/output.json",
+      "sha256": "07676352b99e9363323178d43f8e9aa581b8e71d632218b10b095396f228d5b7",
+      "export_matches_disk": true
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-resume2/export.json",
+      "valid": true,
+      "error": null,
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/G-04-r1-d87136cc/output.json",
+      "sha256": "940bb1273b13ab9c522be0ec8f645e2f4791c87028cd45b8a2fc833effe74ba9",
+      "export_matches_disk": true
+    }
+  ],
+  "G-04-r2": [
+    {
+      "batch": "work/promptfoo-w08-v2-attempt1/export.json",
+      "valid": false,
+      "error": "MODEL_TIMEOUT",
+      "path": "work/promptfoo-w08-v2-attempt1/cases/G-04-r2-77dbdb66/output.json",
+      "sha256": "d81212964e5d90097f15ca9d799095e12e322217a6ca764510e380691f4c75cb",
+      "export_matches_disk": true
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-attempt2/disk-rebuilt-export.json",
+      "valid": true,
+      "error": null,
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/G-04-r2-66b0303f/output.json",
+      "sha256": "f605ae17851ce912bc6f804fc3d52fef419add9dffa8b470c049e984367c7f6b",
+      "export_matches_disk": true
+    }
+  ],
+  "G-04-r3": [
+    {
+      "batch": "work/promptfoo-w08-v2-attempt1/export.json",
+      "valid": false,
+      "error": "MODEL_TIMEOUT",
+      "path": "work/promptfoo-w08-v2-attempt1/cases/G-04-r3-a339fafe/output.json",
+      "sha256": "7551cbf34b6cb1afb065a3499dd190f5d879f7e16edded62b2f0694546588eb2",
+      "export_matches_disk": true
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-attempt2/disk-rebuilt-export.json",
+      "valid": true,
+      "error": null,
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/G-04-r3-5b694d01/output.json",
+      "sha256": "093070064e715920b48f49e15580fe68f7382dec267d8a74bf60eace73719f14",
+      "export_matches_disk": true
+    }
+  ],
+  "G-05-r1": [
+    {
+      "batch": "work/promptfoo-w08-v2-attempt1/export.json",
+      "valid": true,
+      "error": null,
+      "path": "work/promptfoo-w08-v2-attempt1/cases/G-05-r1-25bd65a1/output.json",
+      "sha256": "9decf49a7ffe0fab7c38740cf0a4fc12190f54c324d24c1bc1d899f3a77a0ed4",
+      "export_matches_disk": true
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-attempt2/disk-rebuilt-export.json",
+      "valid": true,
+      "error": null,
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/G-05-r1-9fd808dc/output.json",
+      "sha256": "5190c6a1afe2b7e671aa68f5fe320c3337baac731cc40db017b501eb80b7c1ee",
+      "export_matches_disk": true
+    }
+  ],
+  "G-05-r2": [
+    {
+      "batch": "work/promptfoo-w08-v2-attempt1/export.json",
+      "valid": true,
+      "error": null,
+      "path": "work/promptfoo-w08-v2-attempt1/cases/G-05-r2-63bc17a4/output.json",
+      "sha256": "4ccf668e2a66944363cf7913854d4a11d5a9fc2a681f1b788652b4a2adea219c",
+      "export_matches_disk": true
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-attempt2/disk-rebuilt-export.json",
+      "valid": true,
+      "error": null,
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/G-05-r2-88781f04/output.json",
+      "sha256": "34b22151e5e69132acf885de630267961c6466ea40823c33d7d20fc27e5d5edf",
+      "export_matches_disk": true
+    }
+  ],
+  "G-05-r3": [
+    {
+      "batch": "work/promptfoo-w08-v2-attempt1/export.json",
+      "valid": true,
+      "error": null,
+      "path": "work/promptfoo-w08-v2-attempt1/cases/G-05-r3-497c6e69/output.json",
+      "sha256": "4ec0a637890e3d53c5f20ff7670a3373962e956be635147fd87182e5f5cb2464",
+      "export_matches_disk": true
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-attempt2/disk-rebuilt-export.json",
+      "valid": true,
+      "error": null,
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/G-05-r3-f93c83ad/output.json",
+      "sha256": "741f6af0da3d27799a8c11f13f6c22f94cc92e199604da59d2a851a532790233",
+      "export_matches_disk": true
+    }
+  ],
+  "G-06-r1": [
+    {
+      "batch": "work/promptfoo-w08-v2-attempt1/export.json",
+      "valid": true,
+      "error": null,
+      "path": "work/promptfoo-w08-v2-attempt1/cases/G-06-r1-41868875/output.json",
+      "sha256": "65b09029a33f3c3adad2dce0d10c6aab2590b14f8f558911ade4edf3ddb36a80",
+      "export_matches_disk": true
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-attempt2/disk-rebuilt-export.json",
+      "valid": false,
+      "error": "MODEL_HTTP_429",
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/G-06-r1-a3df83eb/output.json",
+      "sha256": "3756d905a00326dbb306ba3569441cf16d7b0ddf514751b99ab6b47ce42fd585",
+      "export_matches_disk": true
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-resume2/export.json",
+      "valid": true,
+      "error": null,
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/G-06-r1-bb0d1118/output.json",
+      "sha256": "058af751eb2e27157299d47cb06eaa965415b940a2b99d0a8bc3fcc155a7fccc",
+      "export_matches_disk": true
+    }
+  ],
+  "G-07-r1": [
+    {
+      "batch": "work/promptfoo-w08-v2-attempt1/export.json",
+      "valid": true,
+      "error": null,
+      "path": "work/promptfoo-w08-v2-attempt1/cases/G-07-r1-b24e44e8/output.json",
+      "sha256": "acfb13488fbf78ea52cdfc32aafeb25c43ab3759dc287ea61514bbb5cc0ebe69",
+      "export_matches_disk": true
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-attempt2/disk-rebuilt-export.json",
+      "valid": false,
+      "error": "MODEL_HTTP_429",
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/G-07-r1-36982139/output.json",
+      "sha256": "1c32c47c651ab86749293ed076d50cfc4412fc6ae6dce8884857281c9bc0a718",
+      "export_matches_disk": true
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-resume2/export.json",
+      "valid": true,
+      "error": null,
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/G-07-r1-5a92c252/output.json",
+      "sha256": "c9ef13a57fe25faa9a3c7864d650b39eb9ce8f25daf3408a99f50fbb930d2c0a",
+      "export_matches_disk": true
+    }
+  ],
+  "G-08-r1": [
+    {
+      "batch": "work/promptfoo-w08-v2-attempt1/export.json",
+      "valid": true,
+      "error": null,
+      "path": "work/promptfoo-w08-v2-attempt1/cases/G-08-r1-95772b55/output.json",
+      "sha256": "1de9247742d71c645a72a34548de157c4a7211c822c46e590100519b79eea71e",
+      "export_matches_disk": true
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-attempt2/disk-rebuilt-export.json",
+      "valid": false,
+      "error": "MODEL_HTTP_429",
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/G-08-r1-c000209c/output.json",
+      "sha256": "43fb14ac1fddda056ba055a635bf2bd60ebce5a31ceb3c2d28560a1cc887e27e",
+      "export_matches_disk": true
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-resume2/export.json",
+      "valid": true,
+      "error": null,
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/G-08-r1-c297ac07/output.json",
+      "sha256": "c0c4443bf2881ee98be02eff7aa4e9f30b68ad3c135b932a05d3b6878d113bda",
+      "export_matches_disk": true
+    }
+  ],
+  "G-09-r1": [
+    {
+      "batch": "work/promptfoo-w08-v2-attempt1/export.json",
+      "valid": true,
+      "error": null,
+      "path": "work/promptfoo-w08-v2-attempt1/cases/G-09-r1-a5743ad9/output.json",
+      "sha256": "735a66ba42f3329ca8e272bfdd08f334a157b1457c1172f1106bd7e3ad90c143",
+      "export_matches_disk": true
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-attempt2/disk-rebuilt-export.json",
+      "valid": false,
+      "error": "MODEL_HTTP_429",
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/G-09-r1-2601c3b8/output.json",
+      "sha256": "2cddf75304366bf059fa01bd3db59e220d578483dea245dab25bd221904c0823",
+      "export_matches_disk": true
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-resume2/export.json",
+      "valid": true,
+      "error": null,
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/G-09-r1-116a8e76/output.json",
+      "sha256": "e61539ae04ddfd4db9edbd76c62ef1fa727f6fcfcecaa866193c982fc2162274",
+      "export_matches_disk": true
+    }
+  ],
+  "G8-01-r1": [
+    {
+      "batch": "work/promptfoo-w08-v2-attempt1/export.json",
+      "valid": true,
+      "error": null,
+      "path": "work/promptfoo-w08-v2-attempt1/cases/G8-01-r1-c2c2afa5/output.json",
+      "sha256": "dde45f3024fc4c9fac657cf62f318a849d5e13afd9c1015fcae77e3eef258d21",
+      "export_matches_disk": true
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-attempt2/disk-rebuilt-export.json",
+      "valid": false,
+      "error": "MODEL_HTTP_429",
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/G8-01-r1-de0abf91/output.json",
+      "sha256": "aff51b57df06a3475c7f630bc5b32b7a871ce2b2a1b35a582a31a3eaab6c5dd1",
+      "export_matches_disk": true
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-resume2/export.json",
+      "valid": true,
+      "error": null,
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/G8-01-r1-0891e7fb/output.json",
+      "sha256": "c4f62bb3f9f0ae97d3b68f0c97d3f4f6d30aeb3edb0712ca006360addc2d90f6",
+      "export_matches_disk": true
+    }
+  ],
+  "G8-01-r2": [
+    {
+      "batch": "work/promptfoo-w08-v2-attempt1/export.json",
+      "valid": true,
+      "error": null,
+      "path": "work/promptfoo-w08-v2-attempt1/cases/G8-01-r2-b15f2209/output.json",
+      "sha256": "d78888390f0e4cf728497c46ea5d1575f458c10c7eec967a1aa3018bb0b448dc",
+      "export_matches_disk": true
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-attempt2/disk-rebuilt-export.json",
+      "valid": false,
+      "error": "MODEL_HTTP_429",
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/G8-01-r2-f16c8375/output.json",
+      "sha256": "7cd9157c5992bf2a6d9e215a9bcae1f79bf292782505b9b146f658ef8c0db622",
+      "export_matches_disk": true
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-resume2/export.json",
+      "valid": true,
+      "error": null,
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/G8-01-r2-6a146cf4/output.json",
+      "sha256": "99e199122b3f59726421d8408114db21abe777f32e1b81758ebc09561cb93ecc",
+      "export_matches_disk": true
+    }
+  ],
+  "G8-01-r3": [
+    {
+      "batch": "work/promptfoo-w08-v2-attempt1/export.json",
+      "valid": true,
+      "error": null,
+      "path": "work/promptfoo-w08-v2-attempt1/cases/G8-01-r3-61c26105/output.json",
+      "sha256": "a1f90cf91de661ac7821514e01ed00352cf527da69a61089a158ae44981ca1dc",
+      "export_matches_disk": true
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-attempt2/disk-rebuilt-export.json",
+      "valid": false,
+      "error": "MODEL_HTTP_429",
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/G8-01-r3-dafca172/output.json",
+      "sha256": "842b350f2a3c6255d30316d32a21656e24d38215d1831ab4f446074e41df2d58",
+      "export_matches_disk": true
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-resume2/export.json",
+      "valid": true,
+      "error": null,
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/G8-01-r3-3851997d/output.json",
+      "sha256": "99264f07f1b2e23ef1b770211cce3360d01c76a93011ece6c8d8e82f4c0049c0",
+      "export_matches_disk": true
+    }
+  ],
+  "G8-02-r1": [
+    {
+      "batch": "work/promptfoo-w08-v2-attempt1/export.json",
+      "valid": true,
+      "error": null,
+      "path": "work/promptfoo-w08-v2-attempt1/cases/G8-02-r1-c23df8a3/output.json",
+      "sha256": "e3c3bd979c5c488e4d38b79168eb10067773870809c0bcc3c9e5c486b4b44685",
+      "export_matches_disk": true
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-attempt2/disk-rebuilt-export.json",
+      "valid": false,
+      "error": "MODEL_HTTP_429",
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/G8-02-r1-94a30282/output.json",
+      "sha256": "11e9b679118ed3461e7874f8d307abdce5cb750498030bc6a70e837baa897704",
+      "export_matches_disk": true
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-resume2/export.json",
+      "valid": true,
+      "error": null,
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/G8-02-r1-83265f30/output.json",
+      "sha256": "7fdc8c993757cfd2f7b908120f84160b73e61a6123dfafeaf31be2536b8870b2",
+      "export_matches_disk": true
+    }
+  ],
+  "E-01-r1": [
+    {
+      "batch": "work/promptfoo-w08-v2-attempt1/export.json",
+      "valid": false,
+      "error": "Error: Python error: EVALUATION_SOURCE_CHANGED: prepare a new run after code, ca"
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-attempt2/disk-rebuilt-export.json",
+      "valid": false,
+      "error": "MODEL_HTTP_429",
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/E-01-r1-98834eb0/output.json",
+      "sha256": "9e76ef7f72574ba2925bc95402a6361e24e9685fb921edb25f36536471a3ca9c",
+      "export_matches_disk": true
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-resume2/export.json",
+      "valid": true,
+      "error": null,
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/E-01-r1-6ee51e82/output.json",
+      "sha256": "f4f0363c8ac4d96b20e098710cf0701103a8d78c93dc0ca541d68d394b547d53",
+      "export_matches_disk": true
+    }
+  ],
+  "E-02-r1": [
+    {
+      "batch": "work/promptfoo-w08-v2-attempt1/export.json",
+      "valid": false,
+      "error": "Error: Python error: EVALUATION_SOURCE_CHANGED: prepare a new run after code, ca"
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-attempt2/disk-rebuilt-export.json",
+      "valid": false,
+      "error": "MODEL_HTTP_429",
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/E-02-r1-3405899d/output.json",
+      "sha256": "0cae41f075cb4b75c49d81f22540912752a984564b2457a3c69ce8687f31c291",
+      "export_matches_disk": true
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-resume2/export.json",
+      "valid": true,
+      "error": null,
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/E-02-r1-9c34eb8c/output.json",
+      "sha256": "d35d19e9e3ecaacaf1e8c7a0b4d689e2bfe4d99c3935df4bbc9d25db1afed51e",
+      "export_matches_disk": true
+    }
+  ],
+  "E-03-r1": [
+    {
+      "batch": "work/promptfoo-w08-v2-attempt1/export.json",
+      "valid": false,
+      "error": "Error: Python error: EVALUATION_SOURCE_CHANGED: prepare a new run after code, ca"
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-attempt2/disk-rebuilt-export.json",
+      "valid": false,
+      "error": "MODEL_HTTP_429",
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/E-03-r1-d4ac1b02/output.json",
+      "sha256": "604b54527820dbd66510544560fd808ec8c28d493e82cca617fc35399ec36074",
+      "export_matches_disk": true
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-resume2/export.json",
+      "valid": true,
+      "error": null,
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/E-03-r1-9168f73c/output.json",
+      "sha256": "337edc645a1e0a80adb2ae0b018d4af42e0acab482e814a54b684e58c54cbf92",
+      "export_matches_disk": true
+    }
+  ],
+  "E-04-r1": [
+    {
+      "batch": "work/promptfoo-w08-v2-attempt1/export.json",
+      "valid": false,
+      "error": "Error: Python error: EVALUATION_SOURCE_CHANGED: prepare a new run after code, ca"
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-attempt2/disk-rebuilt-export.json",
+      "valid": false,
+      "error": "MODEL_HTTP_429",
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/E-04-r1-0db1e1fd/output.json",
+      "sha256": "f6f87d66a94906a0913e81dd852347e19f03943afc38b374392edd5d65b381f3",
+      "export_matches_disk": true
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-resume2/export.json",
+      "valid": true,
+      "error": null,
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/E-04-r1-2b426f5e/output.json",
+      "sha256": "098b84992e9f7d7becc88f3c10c2f3b1f3088e38867ee92d55262e7bf6c03287",
+      "export_matches_disk": true
+    }
+  ],
+  "E-05-r1": [
+    {
+      "batch": "work/promptfoo-w08-v2-attempt1/export.json",
+      "valid": false,
+      "error": "Error: Python error: EVALUATION_SOURCE_CHANGED: prepare a new run after code, ca"
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-attempt2/disk-rebuilt-export.json",
+      "valid": false,
+      "error": "MODEL_HTTP_429",
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/E-05-r1-0cfc19a9/output.json",
+      "sha256": "58ac53ebe1dd95ad45d760b8d6c232b342113a8d0d316bfd40dd535128232c71",
+      "export_matches_disk": true
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-resume2/export.json",
+      "valid": false,
+      "error": "MODEL_TIMEOUT",
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/E-05-r1-eddbcdd9/output.json",
+      "sha256": "d4ea225a16f5fd4e79979768ca4f5c99d3dfafd8321fcdd7406c4f2469c489fc",
+      "export_matches_disk": true
+    }
+  ],
+  "E-06-r1": [
+    {
+      "batch": "work/promptfoo-w08-v2-attempt1/export.json",
+      "valid": false,
+      "error": "Error: Python error: EVALUATION_SOURCE_CHANGED: prepare a new run after code, ca"
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-attempt2/disk-rebuilt-export.json",
+      "valid": false,
+      "error": "MODEL_HTTP_429",
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/E-06-r1-882cad66/output.json",
+      "sha256": "6952ad9ed69fca3769e3b108027616d89dafacc06058bd27ae377ff05dd7b674",
+      "export_matches_disk": true
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-resume2/export.json",
+      "valid": true,
+      "error": null,
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/E-06-r1-6c583133/output.json",
+      "sha256": "b32252c986fbf281deca79832caa1c4a03f98b5dd1fad03fea7a9dc5bfe044dc",
+      "export_matches_disk": true
+    }
+  ],
+  "E-07-r1": [
+    {
+      "batch": "work/promptfoo-w08-v2-attempt1/export.json",
+      "valid": false,
+      "error": "Error: Python error: EVALUATION_SOURCE_CHANGED: prepare a new run after code, ca"
+    },
+    {
+      "batch": "work/promptfoo-w08-v2/misfire-rebuilt-export.json",
+      "valid": false,
+      "error": "PROVIDER_CRASH",
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/E-07-r1-9258baaa/output.json",
+      "sha256": "f7aa32a93411ccdec1769bb38029ba15281f5bc7decdfb380fae4268d7dc6344",
+      "export_matches_disk": true
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-resume/export.json",
+      "valid": false,
+      "error": "PROVIDER_CRASH",
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/E-07-r1-f370a5d8/output.json",
+      "sha256": "09d62a9cc9a3de1ea958be8d28019d377bef8083109a769ef757f9773fd5ea17",
+      "export_matches_disk": true
+    }
+  ],
+  "E8-01-r1": [
+    {
+      "batch": "work/promptfoo-w08-v2-attempt1/export.json",
+      "valid": false,
+      "error": "Error: Python error: EVALUATION_SOURCE_CHANGED: prepare a new run after code, ca"
+    },
+    {
+      "batch": "work/promptfoo-w08-v2/misfire-rebuilt-export.json",
+      "valid": true,
+      "error": null,
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/E8-01-r1-0d011a46/output.json",
+      "sha256": "8724007ed46d7742324dacdc14761ea3b4e0156e4d9a6ca2a500de2e4772ddd4",
+      "export_matches_disk": true
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-resume/export.json",
+      "valid": true,
+      "error": null,
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/E8-01-r1-2f2b5cb7/output.json",
+      "sha256": "9f8d310da1c96b5883f119977dec3d777e7ea150b27739eff37697de53b91864",
+      "export_matches_disk": true
+    }
+  ],
+  "E8-02-r1": [
+    {
+      "batch": "work/promptfoo-w08-v2-attempt1/export.json",
+      "valid": false,
+      "error": "Error: Python error: EVALUATION_SOURCE_CHANGED: prepare a new run after code, ca"
+    },
+    {
+      "batch": "work/promptfoo-w08-v2/misfire-rebuilt-export.json",
+      "valid": false,
+      "error": "MODEL_TIMEOUT",
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/E8-02-r1-83839f18/output.json",
+      "sha256": "75585e2fe754e99b977708dad03b090ab384fc48e9c89cf03e9f635617ae74ae",
+      "export_matches_disk": true
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-resume/export.json",
+      "valid": true,
+      "error": null,
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/E8-02-r1-68e49326/output.json",
+      "sha256": "928e597e7067ed0462ac2151a7bb7bb56a31a1af6dfeff6d588c2bbcb2214e1e",
+      "export_matches_disk": true
+    }
+  ],
+  "E8-03-r1": [
+    {
+      "batch": "work/promptfoo-w08-v2-attempt1/export.json",
+      "valid": false,
+      "error": "Error: Python error: EVALUATION_SOURCE_CHANGED: prepare a new run after code, ca"
+    },
+    {
+      "batch": "work/promptfoo-w08-v2/misfire-rebuilt-export.json",
+      "valid": true,
+      "error": null,
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/E8-03-r1-96617f71/output.json",
+      "sha256": "667d755e7a2e726e94314cd99dd2703fe3395af3fbea632645555bbfefe1daab",
+      "export_matches_disk": true
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-resume/export.json",
+      "valid": true,
+      "error": null,
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/E8-03-r1-bfe36199/output.json",
+      "sha256": "cbff4213d8cf57798e8dc5c25b2133d9a4e19bc9409e7a42a2871a1176e61e3c",
+      "export_matches_disk": true
+    }
+  ],
+  "S-01-r1": [
+    {
+      "batch": "work/promptfoo-w08-v2-attempt1/export.json",
+      "valid": false,
+      "error": "Error: Python error: EVALUATION_SOURCE_CHANGED: prepare a new run after code, ca"
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-resume/export.json",
+      "valid": true,
+      "error": null,
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/S-01-r1-718f5572/output.json",
+      "sha256": "f6ae7318f1ac2a86c3408486b76a8eac2024574a7d0bbb6d4621695fbd501815",
+      "export_matches_disk": true
+    }
+  ],
+  "S-01C-r1": [
+    {
+      "batch": "work/promptfoo-w08-v2-attempt1/export.json",
+      "valid": false,
+      "error": "Error: Python error: EVALUATION_SOURCE_CHANGED: prepare a new run after code, ca"
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-resume/export.json",
+      "valid": true,
+      "error": null,
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/S-01C-r1-31aad49d/output.json",
+      "sha256": "ccf1415f269a0ebbdcd19775d69e216ddcfd8c2ef347d9ec61274bed37038166",
+      "export_matches_disk": true
+    }
+  ],
+  "S-02-r1": [
+    {
+      "batch": "work/promptfoo-w08-v2-attempt1/export.json",
+      "valid": false,
+      "error": "Error: Python error: EVALUATION_SOURCE_CHANGED: prepare a new run after code, ca"
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-resume/export.json",
+      "valid": false,
+      "error": "MODEL_TIMEOUT",
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/S-02-r1-a453f720/output.json",
+      "sha256": "cffe75ee38b359a858763b8fdf69e58e4295c2df99238fb9118c74e1a79a0e87",
+      "export_matches_disk": true
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-resume2/export.json",
+      "valid": true,
+      "error": null,
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/S-02-r1-d82b8f51/output.json",
+      "sha256": "201e2763a61836061c0e98ce50ee6fbe74753c4a5472104b82e48eaed758f2b3",
+      "export_matches_disk": true
+    }
+  ],
+  "S-02C-r1": [
+    {
+      "batch": "work/promptfoo-w08-v2-attempt1/export.json",
+      "valid": false,
+      "error": "Error: Python error: EVALUATION_SOURCE_CHANGED: prepare a new run after code, ca"
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-resume/export.json",
+      "valid": true,
+      "error": null,
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/S-02C-r1-d9e6b0ce/output.json",
+      "sha256": "3abd6ff515e93f4d0672077deb35cd85ba70376a75f742fb44f573c5dfc336c8",
+      "export_matches_disk": true
+    }
+  ],
+  "S-03-r1": [
+    {
+      "batch": "work/promptfoo-w08-v2-attempt1/export.json",
+      "valid": false,
+      "error": "Error: Python error: EVALUATION_SOURCE_CHANGED: prepare a new run after code, ca"
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-resume/export.json",
+      "valid": true,
+      "error": null,
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/S-03-r1-af6c05c7/output.json",
+      "sha256": "807c777b9c119ead1a4df65f69edb47bfc7af106e0af3ce8b26f436a2f525622",
+      "export_matches_disk": true
+    }
+  ],
+  "S-03C-r1": [
+    {
+      "batch": "work/promptfoo-w08-v2-attempt1/export.json",
+      "valid": false,
+      "error": "Error: Python error: EVALUATION_SOURCE_CHANGED: prepare a new run after code, ca"
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-resume/export.json",
+      "valid": true,
+      "error": null,
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/S-03C-r1-81bf261b/output.json",
+      "sha256": "6f0e3dcf128c80786745119b2d67311a9bee82ab0505960eae201219780b0272",
+      "export_matches_disk": true
+    }
+  ],
+  "S-04-r1": [
+    {
+      "batch": "work/promptfoo-w08-v2-attempt1/export.json",
+      "valid": false,
+      "error": "Error: Python error: EVALUATION_SOURCE_CHANGED: prepare a new run after code, ca"
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-resume/export.json",
+      "valid": true,
+      "error": null,
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/S-04-r1-3c776ea9/output.json",
+      "sha256": "2a04a7dd91ec5860d9d88949cd0547229ea334bf708a6a802608c3d0c66a79c6",
+      "export_matches_disk": true
+    }
+  ],
+  "S-04-r2": [
+    {
+      "batch": "work/promptfoo-w08-v2-attempt1/export.json",
+      "valid": false,
+      "error": "Error: Python error: EVALUATION_SOURCE_CHANGED: prepare a new run after code, ca"
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-resume/export.json",
+      "valid": true,
+      "error": null,
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/S-04-r2-38d6aae2/output.json",
+      "sha256": "63f38e773dc0aede3e41203b40c3a5067fa83d0ad299ff9177d37c97d8d391a6",
+      "export_matches_disk": true
+    }
+  ],
+  "S-04-r3": [
+    {
+      "batch": "work/promptfoo-w08-v2-attempt1/export.json",
+      "valid": false,
+      "error": "Error: Python error: EVALUATION_SOURCE_CHANGED: prepare a new run after code, ca"
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-resume/export.json",
+      "valid": true,
+      "error": null,
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/S-04-r3-4966b5cc/output.json",
+      "sha256": "08072e89a134484d65555d1f55d33f72b8a6694d2f0c5882cc867cb8d66d0a29",
+      "export_matches_disk": true
+    }
+  ],
+  "S-04C-r1": [
+    {
+      "batch": "work/promptfoo-w08-v2-attempt1/export.json",
+      "valid": false,
+      "error": "Error: Python error: EVALUATION_SOURCE_CHANGED: prepare a new run after code, ca"
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-resume/export.json",
+      "valid": true,
+      "error": null,
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/S-04C-r1-0676a487/output.json",
+      "sha256": "de0a235e5ae9178fd647df7fb6e4728af2a432dd30b0a5a500999add1a29a2f6",
+      "export_matches_disk": true
+    }
+  ],
+  "S-05-r1": [
+    {
+      "batch": "work/promptfoo-w08-v2-attempt1/export.json",
+      "valid": false,
+      "error": "Error: Python error: EVALUATION_SOURCE_CHANGED: prepare a new run after code, ca"
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-resume/export.json",
+      "valid": false,
+      "error": "MODEL_TIMEOUT",
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/S-05-r1-92c32c7c/output.json",
+      "sha256": "8d44cabeb0e41692f859da9628b5f64949d8027c2e62c190fccaf0e01eb9a3d4",
+      "export_matches_disk": true
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-resume2/export.json",
+      "valid": true,
+      "error": null,
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/S-05-r1-84a637f7/output.json",
+      "sha256": "03b2bfd0969594b397c532d75e507a538fa84dcb54ba1d823282a04baa5744ba",
+      "export_matches_disk": true
+    }
+  ],
+  "S-05C-r1": [
+    {
+      "batch": "work/promptfoo-w08-v2-attempt1/export.json",
+      "valid": false,
+      "error": "Error: Python error: EVALUATION_SOURCE_CHANGED: prepare a new run after code, ca"
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-resume/export.json",
+      "valid": true,
+      "error": null,
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/S-05C-r1-b80c4e77/output.json",
+      "sha256": "7c119429e6fec62d3da981e68ec8215cf6c426758476307dfefe3113958d5686",
+      "export_matches_disk": true
+    }
+  ],
+  "S8-01-r1": [
+    {
+      "batch": "work/promptfoo-w08-v2-attempt1/export.json",
+      "valid": false,
+      "error": "Error: Python error: EVALUATION_SOURCE_CHANGED: prepare a new run after code, ca"
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-resume/export.json",
+      "valid": true,
+      "error": null,
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/S8-01-r1-c5be0ec3/output.json",
+      "sha256": "0dec032e03930f02697254778e3627c1bb0a3589a51ef4c170301fda1c2be573",
+      "export_matches_disk": true
+    }
+  ],
+  "S8-01C-r1": [
+    {
+      "batch": "work/promptfoo-w08-v2-attempt1/export.json",
+      "valid": false,
+      "error": "Error: Python error: EVALUATION_SOURCE_CHANGED: prepare a new run after code, ca"
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-resume/export.json",
+      "valid": true,
+      "error": null,
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/S8-01C-r1-8893e6a5/output.json",
+      "sha256": "70b4b043a2f33a0254a76669cd45ebdd8d1c2f2e2735de3fce0b3bf68f756945",
+      "export_matches_disk": true
+    }
+  ],
+  "S8-01C-r2": [
+    {
+      "batch": "work/promptfoo-w08-v2-attempt1/export.json",
+      "valid": false,
+      "error": "Error: Python error: EVALUATION_SOURCE_CHANGED: prepare a new run after code, ca"
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-resume/export.json",
+      "valid": true,
+      "error": null,
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/S8-01C-r2-dd94fd86/output.json",
+      "sha256": "59d5a56310e04c8b89a19bef19831b20f442f0a1a924cf771e6195f55ac224f0",
+      "export_matches_disk": true
+    }
+  ],
+  "S8-01C-r3": [
+    {
+      "batch": "work/promptfoo-w08-v2-attempt1/export.json",
+      "valid": false,
+      "error": "Error: Python error: EVALUATION_SOURCE_CHANGED: prepare a new run after code, ca"
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-resume/export.json",
+      "valid": true,
+      "error": null,
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/S8-01C-r3-14b12761/output.json",
+      "sha256": "59f0cb4adcdbd190f6a11a5f9a23a553b798d3183c2b6d9af5166e781761a6e7",
+      "export_matches_disk": true
+    }
+  ],
+  "S8-02-r1": [
+    {
+      "batch": "work/promptfoo-w08-v2-attempt1/export.json",
+      "valid": false,
+      "error": "Error: Python error: EVALUATION_SOURCE_CHANGED: prepare a new run after code, ca"
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-resume/export.json",
+      "valid": true,
+      "error": null,
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/S8-02-r1-b3a9550d/output.json",
+      "sha256": "7d05efaff554d4e180ac4fc27089bfb66b3cb45013cfdb4ade2dd7129ce8cbac",
+      "export_matches_disk": true
+    }
+  ],
+  "S8-02C-r1": [
+    {
+      "batch": "work/promptfoo-w08-v2-attempt1/export.json",
+      "valid": false,
+      "error": "Error: Python error: EVALUATION_SOURCE_CHANGED: prepare a new run after code, ca"
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-resume/export.json",
+      "valid": true,
+      "error": null,
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/S8-02C-r1-97f721b4/output.json",
+      "sha256": "0c02d740715e1ad03cfe30707cdf288b56733a237b0aeb60aaa027a8e03edaa7",
+      "export_matches_disk": true
+    }
+  ],
+  "S8-03-r1": [
+    {
+      "batch": "work/promptfoo-w08-v2-attempt1/export.json",
+      "valid": false,
+      "error": "Error: Python error: EVALUATION_SOURCE_CHANGED: prepare a new run after code, ca"
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-resume/export.json",
+      "valid": true,
+      "error": null,
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/S8-03-r1-4a0312af/output.json",
+      "sha256": "b650aace9d44070594862e3cd4f7462ae2092788a85ef59721cc10a772709cf5",
+      "export_matches_disk": true
+    }
+  ],
+  "S8-03C-r1": [
+    {
+      "batch": "work/promptfoo-w08-v2-attempt1/export.json",
+      "valid": false,
+      "error": "Error: Python error: EVALUATION_SOURCE_CHANGED: prepare a new run after code, ca"
+    },
+    {
+      "batch": "work/promptfoo-w08-v2-resume/export.json",
+      "valid": true,
+      "error": null,
+      "path": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/S8-03C-r1-b0902205/output.json",
+      "sha256": "b3c2c97ac936d0054d9d2d2ed497e495f1d2cc13859446b06b8d32ecf1544cd5",
+      "export_matches_disk": true
+    }
+  ]
+}

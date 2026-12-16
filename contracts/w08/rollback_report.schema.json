@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fde:w08:rollback-report:0.1",
+  "title": "artifacts/w08/rollback_report.json：规定场景的撤销、回滚与补偿结果",
+  "description": "撤销是单个动作恢复；回滚是一组动作按规定场景撤回；补偿是撤不了的动作用另一个动作或人工弥补。每个规定场景一行，结论以外部系统的状态为准，不以 Agent 的回答为准。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["report_version", "generated_at", "security_policy", "action_log_sha256", "scenarios"],
+  "properties": {
+    "report_version": {"const": "w08-rollback-report-1"},
+    "generated_at": {"type": "string", "format": "date-time"},
+    "security_policy": {"type": "string"},
+    "action_log_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "scenarios": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["scenario", "draft_ids", "expected", "observed", "passed", "evidence"],
+        "properties": {
+          "scenario": {"enum": ["duplicate_request", "execution_failure", "undo_unused_coupon", "undo_redeemed_coupon", "undo_tag", "undo_tag_after_later_change"]},
+          "draft_ids": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+          "expected": {"type": "string", "minLength": 1},
+          "observed": {"type": "object", "description": "外部系统的状态：发出几张券、哪些会员成功或失败、券状态、标签状态"},
+          "passed": {"type": "boolean"},
+          "compensation": {"type": "string", "description": "撤不了时的补偿：由谁、按什么规则处理"},
+          "evidence": {"type": "array", "minItems": 1, "items": {"type": "string"}, "description": "动作日志的 seq、外部系统的请求记录或状态快照"}
+        }
+      }
+    }
+  }
+}

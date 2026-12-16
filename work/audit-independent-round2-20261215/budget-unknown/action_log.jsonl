@@ -1,0 +1,2 @@
+{"event": "proposed", "draft_id": "audit-d", "action": "issue_coupons", "params": {"batch_ref": "AUDIT-B", "template_id": "QH-MJ-10", "member_ids": ["audit1", "audit2", "audit3"]}}
+{"event": "result", "draft_id": "audit-d", "action": "issue_coupons", "result": {"outcome": "unknown", "batch_ref": "AUDIT-B", "reason": "\u8bf7\u6c42\u6ca1\u6709\u5f97\u5230\u56de\u5e94\uff0c\u4e0d\u77e5\u9053\u751f\u6548\u6ca1\u6709\uff1b\u53ea\u80fd\u6309\u4e1a\u52a1\u53f7\u67e5\u8be2\uff0c\u4e0d\u91cd\u53d1"}}

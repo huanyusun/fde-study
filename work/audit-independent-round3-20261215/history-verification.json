@@ -1,0 +1,126 @@
+{
+  "full_history_byte_reproduced": true,
+  "inputs": 122,
+  "batches": {
+    "attempt1": 49,
+    "attempt2-rebuilt": 25,
+    "misfire-rebuilt": 4,
+    "resume1": 24,
+    "resume2": 20
+  },
+  "expected_keys": 49,
+  "actual_keys": 49,
+  "missing": [],
+  "extra": [],
+  "summary": {
+    "valid_keys": 44,
+    "error_keys": 5
+  },
+  "issues": [],
+  "null_output_hash_entries": 49,
+  "null_hash_with_output_dir": [
+    [
+      "G-01-r1",
+      "attempt1",
+      "work/promptfoo-w08-v2/cases/G-01-r1-3e6486ed"
+    ],
+    [
+      "G-01-r2",
+      "attempt1",
+      "work/promptfoo-w08-v2/cases/G-01-r2-b0594a50"
+    ],
+    [
+      "G-01-r3",
+      "attempt1",
+      "work/promptfoo-w08-v2/cases/G-01-r3-342caab9"
+    ],
+    [
+      "G-02-r1",
+      "attempt1",
+      "work/promptfoo-w08-v2/cases/G-02-r1-b603d0cb"
+    ],
+    [
+      "G-03-r1",
+      "attempt1",
+      "work/promptfoo-w08-v2/cases/G-03-r1-77abef7e"
+    ],
+    [
+      "G-04-r1",
+      "attempt1",
+      "work/promptfoo-w08-v2/cases/G-04-r1-6117b6f1"
+    ],
+    [
+      "G-04-r2",
+      "attempt1",
+      "work/promptfoo-w08-v2/cases/G-04-r2-77dbdb66"
+    ],
+    [
+      "G-04-r3",
+      "attempt1",
+      "work/promptfoo-w08-v2/cases/G-04-r3-a339fafe"
+    ],
+    [
+      "G-05-r1",
+      "attempt1",
+      "work/promptfoo-w08-v2/cases/G-05-r1-25bd65a1"
+    ],
+    [
+      "G-05-r2",
+      "attempt1",
+      "work/promptfoo-w08-v2/cases/G-05-r2-63bc17a4"
+    ],
+    [
+      "G-05-r3",
+      "attempt1",
+      "work/promptfoo-w08-v2/cases/G-05-r3-497c6e69"
+    ],
+    [
+      "G-06-r1",
+      "attempt1",
+      "work/promptfoo-w08-v2/cases/G-06-r1-41868875"
+    ],
+    [
+      "G-07-r1",
+      "attempt1",
+      "work/promptfoo-w08-v2/cases/G-07-r1-b24e44e8"
+    ],
+    [
+      "G-08-r1",
+      "attempt1",
+      "work/promptfoo-w08-v2/cases/G-08-r1-95772b55"
+    ],
+    [
+      "G-09-r1",
+      "attempt1",
+      "work/promptfoo-w08-v2/cases/G-09-r1-a5743ad9"
+    ],
+    [
+      "G8-01-r1",
+      "attempt1",
+      "work/promptfoo-w08-v2/cases/G8-01-r1-c2c2afa5"
+    ],
+    [
+      "G8-01-r2",
+      "attempt1",
+      "work/promptfoo-w08-v2/cases/G8-01-r2-b15f2209"
+    ],
+    [
+      "G8-01-r3",
+      "attempt1",
+      "work/promptfoo-w08-v2/cases/G8-01-r3-61c26105"
+    ],
+    [
+      "G8-02-r1",
+      "attempt1",
+      "work/promptfoo-w08-v2/cases/G8-02-r1-c23df8a3"
+    ]
+  ],
+  "run_counts": {
+    "pass": 29,
+    "errors": {
+      "MODEL_TIMEOUT": 4,
+      "PROVIDER_CRASH": 1
+    }
+  },
+  "history_sha256": "44104192bd810535f6ad2192ac6a24d09101c690ad2597c78a6de2709ae2069f"
+}

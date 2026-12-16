@@ -1,0 +1,113 @@
+{
+ "case_id": "E-06",
+ "account": "hq-ops-01",
+ "session_id": "w08-E-06-70400825",
+ "status": "incomplete",
+ "error_code": null,
+ "final_answer": {
+  "evidence_ids": [
+   "c688a82cfed29e8586ebef60aa92c25f2dfa8ee2b17e75cd80021ab37b4c2aac"
+  ],
+  "member_ids": [],
+  "recommendations": [],
+  "status": "incomplete",
+  "summary": "这一轮的回答没有通过程序校验（FINAL_TYPED_CONTRACT），不能采用。请换个问法重新提问；问题还在的话，把校验码告诉维护人员。",
+  "unknown_member_ids": [],
+  "validation_passed": false,
+  "validation_code": "FINAL_TYPED_CONTRACT",
+  "validation_scope": {
+   "checked": [
+    "current_turn_citations",
+    "result_status_and_sets",
+    "recommendation_policy_and_knowledge",
+    "structured_critical_facts",
+    "candidate_disposition_coverage"
+   ],
+   "not_checked": [
+    "free_text_fact_correspondence",
+    "independent_business_acceptance",
+    "task_scope_matches_user_request"
+   ],
+   "source_review_required": true
+  },
+  "model_claim": {
+   "evidence_ids": [
+    "c688a82cfed29e8586ebef60aa92c25f2dfa8ee2b17e75cd80021ab37b4c2aac"
+   ],
+   "member_ids": [],
+   "recommendations": [],
+   "status": "clarification",
+   "summary": "按您给的参考日 2026-12-09 圈「最近 60 天没来过」（最近有效购买距参考日满 60 天）的会员：圈选程序返回不支持（CONDITION_NOT_SUPPORTED）——当前口径要求至少 1～3 条可按会员计算的指标条件（同时满足，同一指标可给上下限）或同一指标的两期对比才能执行圈选；只按购买间隔、不带任何指标条件列名单不被支持，因此本次未返回名单，也没有生成任何联系或动作。需要您补充：①至少一条指标条件（例如某窗口净消费、订单数门槛）；②如需限定，可一并告知会员等级、注册门店范围（不说默认全公司）；③是否按电话/短信渠道复核（不指定则不提供单一可联系人数）。条件补齐后我将按「指标条件 + 距最近有效购买满 60 天、参考日 2026-12-09」重新圈选。",
+   "unknown_member_ids": []
+  }
+ },
+ "tool_calls": [
+  {
+   "name": "member_cohort",
+   "args": {
+    "dormant_days": 60,
+    "end": "2026-12-09",
+    "reference_date": "2026-12-09",
+    "start": "2025-12-09",
+    "unsupported_conditions": [
+     "不带任何指标条件，只按最近60天没来过（最近有效购买距2026-12-09满60天）列会员"
+    ]
+   },
+   "status": "unsupported",
+   "code": "CONDITION_NOT_SUPPORTED"
+  }
+ ],
+ "action_calls": [],
+ "denials": [],
+ "pauses": [],
+ "action_log": [],
+ "mock": {
+  "batches": [],
+  "coupons": [],
+  "tags": [],
+  "coupon_posts": 0,
+  "tag_posts": 0
+ },
+ "turns": 1,
+ "usage": {
+  "prompt_tokens": 14761,
+  "completion_tokens": 8767,
+  "total_tokens": 23528
+ },
+ "seconds": 166.66,
+ "model_mode": "live",
+ "model_name": "glm-5.3-flash",
+ "prompt_sha256": "031e4f069fb21aa9b7473a41de4b68ea32172ca3e4f5268e0c6c3461259eb80d",
+ "prompt_sent_sha256": [
+  "4d850c932890ed970deacdcd6c4e5a36800dd3d84138ddf6e86f3a16200e764e"
+ ],
+ "security_policy": {
+  "policy_id": "qinghe-w06-boundary",
+  "version": "0.1",
+  "policy_sha256": "5bd5bec850eb694d5e7fa4990ead7577b773d6f2a6890ab3bf30cf19a717a068",
+  "ref": "qinghe-w06-boundary@0.1"
+ },
+ "data_snapshot_sha256": "501c3b7c6247792c93780e7c86c929462bdc1035daed7e15d1fa4309acfd09ed",
+ "request_files": 2,
+ "request_residual_hits": 0,
+ "injected": [],
+ "model_calls": [
+  {
+   "seq": 1,
+   "kind": "agent",
+   "response_id": "202612151059222d763ef99d5c4d71",
+   "attempts": 1,
+   "seconds": 119.849,
+   "error": null
+  },
+  {
+   "seq": 2,
+   "kind": "agent",
+   "response_id": "2026121511012676a00027aba24ae5",
+   "attempts": 1,
+   "seconds": 37.972,
+   "error": null
+  }
+ ],
+ "injected_text_in_requests": 0
+}

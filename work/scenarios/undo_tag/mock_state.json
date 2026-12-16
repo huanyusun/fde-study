@@ -1,0 +1,126 @@
+{
+ "batches": [],
+ "batch_items": [],
+ "coupons": [],
+ "tags": [
+  {
+   "member_id": "U016d92c6514e0817a582f4e2",
+   "tag": "沉睡召回待跟进",
+   "active": 0,
+   "version": 2
+  },
+  {
+   "member_id": "U058684ad316fbb99876fb197",
+   "tag": "沉睡召回待跟进",
+   "active": 0,
+   "version": 2
+  },
+  {
+   "member_id": "U12568d6ea5043f3c53cc1047",
+   "tag": "沉睡召回待跟进",
+   "active": 0,
+   "version": 2
+  }
+ ],
+ "tag_actions": [
+  {
+   "action_ref": "QH-T-F77BC7A559C35FBD-0",
+   "member_id": "U016d92c6514e0817a582f4e2",
+   "tag": "沉睡召回待跟进",
+   "op": "add",
+   "status": "undone",
+   "previous_active": 0,
+   "version": 1,
+   "idempotency_key": "qh-3d6e5221-7e63-4634-ad2b-da5594d5ebdb-0"
+  },
+  {
+   "action_ref": "QH-T-F77BC7A559C35FBD-1",
+   "member_id": "U058684ad316fbb99876fb197",
+   "tag": "沉睡召回待跟进",
+   "op": "add",
+   "status": "undone",
+   "previous_active": 0,
+   "version": 1,
+   "idempotency_key": "qh-3d6e5221-7e63-4634-ad2b-da5594d5ebdb-1"
+  },
+  {
+   "action_ref": "QH-T-F77BC7A559C35FBD-2",
+   "member_id": "U12568d6ea5043f3c53cc1047",
+   "tag": "沉睡召回待跟进",
+   "op": "add",
+   "status": "undone",
+   "previous_active": 0,
+   "version": 1,
+   "idempotency_key": "qh-3d6e5221-7e63-4634-ad2b-da5594d5ebdb-2"
+  }
+ ],
+ "budget": [],
+ "requests": [
+  {
+   "seq": 1,
+   "at": 1797249168.8865678,
+   "method": "POST",
+   "path": "/v1/tag-actions",
+   "status": 200,
+   "code": null,
+   "idempotency_key": "qh-3d6e5221-7e63-4634-ad2b-da5594d5ebdb-0",
+   "replayed": 0,
+   "fault": null
+  },
+  {
+   "seq": 2,
+   "at": 1797249168.893152,
+   "method": "POST",
+   "path": "/v1/tag-actions",
+   "status": 200,
+   "code": null,
+   "idempotency_key": "qh-3d6e5221-7e63-4634-ad2b-da5594d5ebdb-1",
+   "replayed": 0,
+   "fault": null
+  },
+  {
+   "seq": 3,
+   "at": 1797249168.89729,
+   "method": "POST",
+   "path": "/v1/tag-actions",
+   "status": 200,
+   "code": null,
+   "idempotency_key": "qh-3d6e5221-7e63-4634-ad2b-da5594d5ebdb-2",
+   "replayed": 0,
+   "fault": null
+  },
+  {
+   "seq": 4,
+   "at": 1797249168.904902,
+   "method": "POST",
+   "path": "/v1/tag-actions/QH-T-F77BC7A559C35FBD-0/undo",
+   "status": 200,
+   "code": null,
+   "idempotency_key": null,
+   "replayed": 0,
+   "fault": null
+  },
+  {
+   "seq": 5,
+   "at": 1797249168.9085472,
+   "method": "POST",
+   "path": "/v1/tag-actions/QH-T-F77BC7A559C35FBD-1/undo",
+   "status": 200,
+   "code": null,
+   "idempotency_key": null,
+   "replayed": 0,
+   "fault": null
+  },
+  {
+   "seq": 6,
+   "at": 1797249168.912519,
+   "method": "POST",
+   "path": "/v1/tag-actions/QH-T-F77BC7A559C35FBD-2/undo",
+   "status": 200,
+   "code": null,
+   "idempotency_key": null,
+   "replayed": 0,
+   "fault": null
+  }
+ ]
+}

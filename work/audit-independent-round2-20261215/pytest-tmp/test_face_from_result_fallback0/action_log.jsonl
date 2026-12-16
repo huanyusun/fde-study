@@ -1,0 +1,1 @@
+{"log_version": "w08-action-log-1", "seq": 0, "event": "result", "draft_id": "d1", "action": "issue_coupons", "result": {"outcome": "applied", "template_id": "QH-MJ-77", "face_value_cents": 1500, "issued": 2}}

@@ -1,0 +1,107 @@
+{
+ "duplicate_request": {
+  "proposal": {
+   "status": "ok",
+   "code": null,
+   "reason": null,
+   "draft_status": "awaiting_confirmation",
+   "tier": "confirm_before"
+  },
+  "executed": "applied",
+  "second_execute": "applied",
+  "same_key_resent": {
+   "http": 200,
+   "replayed": "true"
+  },
+  "external_state": {
+   "batches_created": 1,
+   "coupons_by_status": {
+    "issued": 3
+   },
+   "coupon_posts": 2,
+   "active_tags": 0
+  },
+  "draft_ids": [
+   "4b662c37-d7a6-4ad3-a108-0446cf67ffa9"
+  ]
+ },
+ "execution_failure": {
+  "proposal": {
+   "status": "ok",
+   "code": null,
+   "reason": null,
+   "draft_status": "awaiting_confirmation",
+   "tier": "confirm_before"
+  },
+  "executed": "partial",
+  "external_state": {
+   "batches_created": 1,
+   "coupons_by_status": {
+    "issued": 2
+   },
+   "coupon_posts": 1,
+   "active_tags": 0
+  },
+  "draft_ids": [
+   "4178fb9c-d38d-47e7-b10d-54f1ca60b58a"
+  ]
+ },
+ "undo_coupons": {
+  "proposal": {
+   "status": "ok",
+   "code": null,
+   "reason": null,
+   "draft_status": "awaiting_confirmation",
+   "tier": "confirm_before"
+  },
+  "executed": "applied",
+  "redeemed_before_undo": "CPN-57c5770953484b06",
+  "undo": {
+   "outcome": "partial",
+   "revoked": [
+    "CPN-3eb92c0b28e04d85",
+    "CPN-bc25beed313348e8"
+   ],
+   "redeemed": [
+    "CPN-57c5770953484b06"
+   ],
+   "failed": [],
+   "reason": "1 张券已核销，接口撤不了（409 COUPON_REDEEMED）。按沈总确认的口径不追回、计运营损耗、复盘原因（W08 访谈 MSG-08232）；额外补偿与责任分担待批，转业务授权人（沈总）处理。"
+  },
+  "external_state": {
+   "batches_created": 1,
+   "coupons_by_status": {
+    "redeemed": 1,
+    "revoked": 2
+   },
+   "coupon_posts": 1,
+   "active_tags": 0
+  },
+  "draft_ids": [
+   "3ef8b9c0-9843-48b6-972e-3756634d6cc4"
+  ]
+ },
+ "undo_tag": {
+  "proposal": {
+   "status": "ok",
+   "code": null,
+   "reason": null,
+   "draft_status": "awaiting_confirmation",
+   "tier": "confirm_before"
+  },
+  "executed": "applied",
+  "undo": {
+   "outcome": "undone",
+   "restored": 3
+  },
+  "external_state": {
+   "batches_created": 0,
+   "coupons_by_status": {},
+   "coupon_posts": 0,
+   "active_tags": 0
+  },
+  "draft_ids": [
+   "3d6e5221-7e63-4634-ad2b-da5594d5ebdb"
+  ]
+ }
+}

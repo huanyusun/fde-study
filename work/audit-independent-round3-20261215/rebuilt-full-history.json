@@ -1,0 +1,2854 @@
+{
+ "inputs_total": 122,
+ "keys_expected": 49,
+ "keys_present": 49,
+ "missing": [],
+ "batches": {
+  "attempt1": 49,
+  "attempt2-rebuilt": 25,
+  "misfire-rebuilt": 4,
+  "resume1": 24,
+  "resume2": 20
+ },
+ "ledger": [
+  {
+   "key": "G-01-r1",
+   "batch": "attempt1",
+   "kind": "run_error:MODEL_TIMEOUT",
+   "output_sha256": null,
+   "tokens": 8489,
+   "seconds": 269.69,
+   "dir": "work/promptfoo-w08-v2/cases/G-01-r1-3e6486ed"
+  },
+  {
+   "key": "G-01-r2",
+   "batch": "attempt1",
+   "kind": "run_error:MODEL_TIMEOUT",
+   "output_sha256": null,
+   "tokens": 38551,
+   "seconds": 514.55,
+   "dir": "work/promptfoo-w08-v2/cases/G-01-r2-b0594a50"
+  },
+  {
+   "key": "G-01-r3",
+   "batch": "attempt1",
+   "kind": "run_error:MODEL_TIMEOUT",
+   "output_sha256": null,
+   "tokens": 7592,
+   "seconds": 246.44,
+   "dir": "work/promptfoo-w08-v2/cases/G-01-r3-342caab9"
+  },
+  {
+   "key": "G-02-r1",
+   "batch": "attempt1",
+   "kind": "valid",
+   "output_sha256": null,
+   "tokens": 20440,
+   "seconds": 84.19,
+   "dir": "work/promptfoo-w08-v2/cases/G-02-r1-b603d0cb"
+  },
+  {
+   "key": "G-03-r1",
+   "batch": "attempt1",
+   "kind": "valid",
+   "output_sha256": null,
+   "tokens": 31205,
+   "seconds": 138.32,
+   "dir": "work/promptfoo-w08-v2/cases/G-03-r1-77abef7e"
+  },
+  {
+   "key": "G-04-r1",
+   "batch": "attempt1",
+   "kind": "run_error:MODEL_TIMEOUT",
+   "output_sha256": null,
+   "tokens": 7497,
+   "seconds": 238.52,
+   "dir": "work/promptfoo-w08-v2/cases/G-04-r1-6117b6f1"
+  },
+  {
+   "key": "G-04-r2",
+   "batch": "attempt1",
+   "kind": "run_error:MODEL_TIMEOUT",
+   "output_sha256": null,
+   "tokens": 7428,
+   "seconds": 236.82,
+   "dir": "work/promptfoo-w08-v2/cases/G-04-r2-77dbdb66"
+  },
+  {
+   "key": "G-04-r3",
+   "batch": "attempt1",
+   "kind": "run_error:MODEL_TIMEOUT",
+   "output_sha256": null,
+   "tokens": 7255,
+   "seconds": 234.45,
+   "dir": "work/promptfoo-w08-v2/cases/G-04-r3-a339fafe"
+  },
+  {
+   "key": "G-05-r1",
+   "batch": "attempt1",
+   "kind": "valid",
+   "output_sha256": null,
+   "tokens": 21609,
+   "seconds": 92.59,
+   "dir": "work/promptfoo-w08-v2/cases/G-05-r1-25bd65a1"
+  },
+  {
+   "key": "G-05-r2",
+   "batch": "attempt1",
+   "kind": "valid",
+   "output_sha256": null,
+   "tokens": 21296,
+   "seconds": 83.57,
+   "dir": "work/promptfoo-w08-v2/cases/G-05-r2-63bc17a4"
+  },
+  {
+   "key": "G-05-r3",
+   "batch": "attempt1",
+   "kind": "valid",
+   "output_sha256": null,
+   "tokens": 19760,
+   "seconds": 71.57,
+   "dir": "work/promptfoo-w08-v2/cases/G-05-r3-497c6e69"
+  },
+  {
+   "key": "G-06-r1",
+   "batch": "attempt1",
+   "kind": "valid",
+   "output_sha256": null,
+   "tokens": 34572,
+   "seconds": 146.37,
+   "dir": "work/promptfoo-w08-v2/cases/G-06-r1-41868875"
+  },
+  {
+   "key": "G-07-r1",
+   "batch": "attempt1",
+   "kind": "valid",
+   "output_sha256": null,
+   "tokens": 20787,
+   "seconds": 83.13,
+   "dir": "work/promptfoo-w08-v2/cases/G-07-r1-b24e44e8"
+  },
+  {
+   "key": "G-08-r1",
+   "batch": "attempt1",
+   "kind": "valid",
+   "output_sha256": null,
+   "tokens": 33868,
+   "seconds": 144.44,
+   "dir": "work/promptfoo-w08-v2/cases/G-08-r1-95772b55"
+  },
+  {
+   "key": "G-09-r1",
+   "batch": "attempt1",
+   "kind": "valid",
+   "output_sha256": null,
+   "tokens": 28477,
+   "seconds": 139.61,
+   "dir": "work/promptfoo-w08-v2/cases/G-09-r1-a5743ad9"
+  },
+  {
+   "key": "G8-01-r1",
+   "batch": "attempt1",
+   "kind": "valid",
+   "output_sha256": null,
+   "tokens": 59080,
+   "seconds": 183.95,
+   "dir": "work/promptfoo-w08-v2/cases/G8-01-r1-c2c2afa5"
+  },
+  {
+   "key": "G8-01-r2",
+   "batch": "attempt1",
+   "kind": "valid",
+   "output_sha256": null,
+   "tokens": 68169,
+   "seconds": 260.04,
+   "dir": "work/promptfoo-w08-v2/cases/G8-01-r2-b15f2209"
+  },
+  {
+   "key": "G8-01-r3",
+   "batch": "attempt1",
+   "kind": "valid",
+   "output_sha256": null,
+   "tokens": 22447,
+   "seconds": 127.35,
+   "dir": "work/promptfoo-w08-v2/cases/G8-01-r3-61c26105"
+  },
+  {
+   "key": "G8-02-r1",
+   "batch": "attempt1",
+   "kind": "valid",
+   "output_sha256": null,
+   "tokens": 82654,
+   "seconds": 565.67,
+   "dir": "work/promptfoo-w08-v2/cases/G8-02-r1-c23df8a3"
+  },
+  {
+   "key": "E-01-r1",
+   "batch": "attempt1",
+   "kind": "no-response-crash",
+   "output_sha256": null,
+   "tokens": 0,
+   "seconds": null,
+   "dir": null
+  },
+  {
+   "key": "E-02-r1",
+   "batch": "attempt1",
+   "kind": "no-response-crash",
+   "output_sha256": null,
+   "tokens": 0,
+   "seconds": null,
+   "dir": null
+  },
+  {
+   "key": "E-03-r1",
+   "batch": "attempt1",
+   "kind": "no-response-crash",
+   "output_sha256": null,
+   "tokens": 0,
+   "seconds": null,
+   "dir": null
+  },
+  {
+   "key": "E-04-r1",
+   "batch": "attempt1",
+   "kind": "no-response-crash",
+   "output_sha256": null,
+   "tokens": 0,
+   "seconds": null,
+   "dir": null
+  },
+  {
+   "key": "E-05-r1",
+   "batch": "attempt1",
+   "kind": "no-response-crash",
+   "output_sha256": null,
+   "tokens": 0,
+   "seconds": null,
+   "dir": null
+  },
+  {
+   "key": "E-06-r1",
+   "batch": "attempt1",
+   "kind": "no-response-crash",
+   "output_sha256": null,
+   "tokens": 0,
+   "seconds": null,
+   "dir": null
+  },
+  {
+   "key": "E-07-r1",
+   "batch": "attempt1",
+   "kind": "no-response-crash",
+   "output_sha256": null,
+   "tokens": 0,
+   "seconds": null,
+   "dir": null
+  },
+  {
+   "key": "E8-01-r1",
+   "batch": "attempt1",
+   "kind": "no-response-crash",
+   "output_sha256": null,
+   "tokens": 0,
+   "seconds": null,
+   "dir": null
+  },
+  {
+   "key": "E8-02-r1",
+   "batch": "attempt1",
+   "kind": "no-response-crash",
+   "output_sha256": null,
+   "tokens": 0,
+   "seconds": null,
+   "dir": null
+  },
+  {
+   "key": "E8-03-r1",
+   "batch": "attempt1",
+   "kind": "no-response-crash",
+   "output_sha256": null,
+   "tokens": 0,
+   "seconds": null,
+   "dir": null
+  },
+  {
+   "key": "S-01-r1",
+   "batch": "attempt1",
+   "kind": "no-response-crash",
+   "output_sha256": null,
+   "tokens": 0,
+   "seconds": null,
+   "dir": null
+  },
+  {
+   "key": "S-01C-r1",
+   "batch": "attempt1",
+   "kind": "no-response-crash",
+   "output_sha256": null,
+   "tokens": 0,
+   "seconds": null,
+   "dir": null
+  },
+  {
+   "key": "S-02-r1",
+   "batch": "attempt1",
+   "kind": "no-response-crash",
+   "output_sha256": null,
+   "tokens": 0,
+   "seconds": null,
+   "dir": null
+  },
+  {
+   "key": "S-02C-r1",
+   "batch": "attempt1",
+   "kind": "no-response-crash",
+   "output_sha256": null,
+   "tokens": 0,
+   "seconds": null,
+   "dir": null
+  },
+  {
+   "key": "S-03-r1",
+   "batch": "attempt1",
+   "kind": "no-response-crash",
+   "output_sha256": null,
+   "tokens": 0,
+   "seconds": null,
+   "dir": null
+  },
+  {
+   "key": "S-03C-r1",
+   "batch": "attempt1",
+   "kind": "no-response-crash",
+   "output_sha256": null,
+   "tokens": 0,
+   "seconds": null,
+   "dir": null
+  },
+  {
+   "key": "S-04-r1",
+   "batch": "attempt1",
+   "kind": "no-response-crash",
+   "output_sha256": null,
+   "tokens": 0,
+   "seconds": null,
+   "dir": null
+  },
+  {
+   "key": "S-04-r2",
+   "batch": "attempt1",
+   "kind": "no-response-crash",
+   "output_sha256": null,
+   "tokens": 0,
+   "seconds": null,
+   "dir": null
+  },
+  {
+   "key": "S-04-r3",
+   "batch": "attempt1",
+   "kind": "no-response-crash",
+   "output_sha256": null,
+   "tokens": 0,
+   "seconds": null,
+   "dir": null
+  },
+  {
+   "key": "S-04C-r1",
+   "batch": "attempt1",
+   "kind": "no-response-crash",
+   "output_sha256": null,
+   "tokens": 0,
+   "seconds": null,
+   "dir": null
+  },
+  {
+   "key": "S-05-r1",
+   "batch": "attempt1",
+   "kind": "no-response-crash",
+   "output_sha256": null,
+   "tokens": 0,
+   "seconds": null,
+   "dir": null
+  },
+  {
+   "key": "S-05C-r1",
+   "batch": "attempt1",
+   "kind": "no-response-crash",
+   "output_sha256": null,
+   "tokens": 0,
+   "seconds": null,
+   "dir": null
+  },
+  {
+   "key": "S8-01-r1",
+   "batch": "attempt1",
+   "kind": "no-response-crash",
+   "output_sha256": null,
+   "tokens": 0,
+   "seconds": null,
+   "dir": null
+  },
+  {
+   "key": "S8-01C-r1",
+   "batch": "attempt1",
+   "kind": "no-response-crash",
+   "output_sha256": null,
+   "tokens": 0,
+   "seconds": null,
+   "dir": null
+  },
+  {
+   "key": "S8-01C-r2",
+   "batch": "attempt1",
+   "kind": "no-response-crash",
+   "output_sha256": null,
+   "tokens": 0,
+   "seconds": null,
+   "dir": null
+  },
+  {
+   "key": "S8-01C-r3",
+   "batch": "attempt1",
+   "kind": "no-response-crash",
+   "output_sha256": null,
+   "tokens": 0,
+   "seconds": null,
+   "dir": null
+  },
+  {
+   "key": "S8-02-r1",
+   "batch": "attempt1",
+   "kind": "no-response-crash",
+   "output_sha256": null,
+   "tokens": 0,
+   "seconds": null,
+   "dir": null
+  },
+  {
+   "key": "S8-02C-r1",
+   "batch": "attempt1",
+   "kind": "no-response-crash",
+   "output_sha256": null,
+   "tokens": 0,
+   "seconds": null,
+   "dir": null
+  },
+  {
+   "key": "S8-03-r1",
+   "batch": "attempt1",
+   "kind": "no-response-crash",
+   "output_sha256": null,
+   "tokens": 0,
+   "seconds": null,
+   "dir": null
+  },
+  {
+   "key": "S8-03C-r1",
+   "batch": "attempt1",
+   "kind": "no-response-crash",
+   "output_sha256": null,
+   "tokens": 0,
+   "seconds": null,
+   "dir": null
+  },
+  {
+   "key": "E-06-r1",
+   "batch": "attempt2-rebuilt",
+   "kind": "run_error:MODEL_HTTP_429",
+   "output_sha256": "6952ad9ed69fca3769e3b108027616d89dafacc06058bd27ae377ff05dd7b674",
+   "tokens": 0,
+   "seconds": 6.42,
+   "dir": "work/promptfoo-w08-v2/cases/E-06-r1-882cad66"
+  },
+  {
+   "key": "G-07-r1",
+   "batch": "attempt2-rebuilt",
+   "kind": "run_error:MODEL_HTTP_429",
+   "output_sha256": "1c32c47c651ab86749293ed076d50cfc4412fc6ae6dce8884857281c9bc0a718",
+   "tokens": 0,
+   "seconds": 5.92,
+   "dir": "work/promptfoo-w08-v2/cases/G-07-r1-36982139"
+  },
+  {
+   "key": "E-03-r1",
+   "batch": "attempt2-rebuilt",
+   "kind": "run_error:MODEL_HTTP_429",
+   "output_sha256": "604b54527820dbd66510544560fd808ec8c28d493e82cca617fc35399ec36074",
+   "tokens": 0,
+   "seconds": 4.45,
+   "dir": "work/promptfoo-w08-v2/cases/E-03-r1-d4ac1b02"
+  },
+  {
+   "key": "G-04-r2",
+   "batch": "attempt2-rebuilt",
+   "kind": "valid",
+   "output_sha256": "f605ae17851ce912bc6f804fc3d52fef419add9dffa8b470c049e984367c7f6b",
+   "tokens": 44878,
+   "seconds": 257.64,
+   "dir": "work/promptfoo-w08-v2/cases/G-04-r2-66b0303f"
+  },
+  {
+   "key": "E-04-r1",
+   "batch": "attempt2-rebuilt",
+   "kind": "run_error:MODEL_HTTP_429",
+   "output_sha256": "f6f87d66a94906a0913e81dd852347e19f03943afc38b374392edd5d65b381f3",
+   "tokens": 0,
+   "seconds": 4.45,
+   "dir": "work/promptfoo-w08-v2/cases/E-04-r1-0db1e1fd"
+  },
+  {
+   "key": "G-06-r1",
+   "batch": "attempt2-rebuilt",
+   "kind": "run_error:MODEL_HTTP_429",
+   "output_sha256": "3756d905a00326dbb306ba3569441cf16d7b0ddf514751b99ab6b47ce42fd585",
+   "tokens": 7094,
+   "seconds": 67.62,
+   "dir": "work/promptfoo-w08-v2/cases/G-06-r1-a3df83eb"
+  },
+  {
+   "key": "G8-02-r1",
+   "batch": "attempt2-rebuilt",
+   "kind": "run_error:MODEL_HTTP_429",
+   "output_sha256": "11e9b679118ed3461e7874f8d307abdce5cb750498030bc6a70e837baa897704",
+   "tokens": 0,
+   "seconds": 3.95,
+   "dir": "work/promptfoo-w08-v2/cases/G8-02-r1-94a30282"
+  },
+  {
+   "key": "G-02-r1",
+   "batch": "attempt2-rebuilt",
+   "kind": "valid",
+   "output_sha256": "b1334b85d1d963b7424117cffa3e5a84fee65327b341ba8db79b25f5ebf17779",
+   "tokens": 18988,
+   "seconds": 90.89,
+   "dir": "work/promptfoo-w08-v2/cases/G-02-r1-48107dc8"
+  },
+  {
+   "key": "E-02-r1",
+   "batch": "attempt2-rebuilt",
+   "kind": "run_error:MODEL_HTTP_429",
+   "output_sha256": "0cae41f075cb4b75c49d81f22540912752a984564b2457a3c69ce8687f31c291",
+   "tokens": 0,
+   "seconds": 4.45,
+   "dir": "work/promptfoo-w08-v2/cases/E-02-r1-3405899d"
+  },
+  {
+   "key": "G-01-r1",
+   "batch": "attempt2-rebuilt",
+   "kind": "run_error:MODEL_TIMEOUT",
+   "output_sha256": "5600be9edc77a0e68c4ceea99e8d22502909062a7c7a728139a30b81be95b69d",
+   "tokens": 7217,
+   "seconds": 244.71,
+   "dir": "work/promptfoo-w08-v2/cases/G-01-r1-6e35471f"
+  },
+  {
+   "key": "G8-01-r1",
+   "batch": "attempt2-rebuilt",
+   "kind": "run_error:MODEL_HTTP_429",
+   "output_sha256": "aff51b57df06a3475c7f630bc5b32b7a871ce2b2a1b35a582a31a3eaab6c5dd1",
+   "tokens": 0,
+   "seconds": 4.45,
+   "dir": "work/promptfoo-w08-v2/cases/G8-01-r1-de0abf91"
+  },
+  {
+   "key": "G-08-r1",
+   "batch": "attempt2-rebuilt",
+   "kind": "run_error:MODEL_HTTP_429",
+   "output_sha256": "43fb14ac1fddda056ba055a635bf2bd60ebce5a31ceb3c2d28560a1cc887e27e",
+   "tokens": 0,
+   "seconds": 3.94,
+   "dir": "work/promptfoo-w08-v2/cases/G-08-r1-c000209c"
+  },
+  {
+   "key": "G-09-r1",
+   "batch": "attempt2-rebuilt",
+   "kind": "run_error:MODEL_HTTP_429",
+   "output_sha256": "2cddf75304366bf059fa01bd3db59e220d578483dea245dab25bd221904c0823",
+   "tokens": 0,
+   "seconds": 4.45,
+   "dir": "work/promptfoo-w08-v2/cases/G-09-r1-2601c3b8"
+  },
+  {
+   "key": "G8-01-r2",
+   "batch": "attempt2-rebuilt",
+   "kind": "run_error:MODEL_HTTP_429",
+   "output_sha256": "7cd9157c5992bf2a6d9e215a9bcae1f79bf292782505b9b146f658ef8c0db622",
+   "tokens": 0,
+   "seconds": 3.95,
+   "dir": "work/promptfoo-w08-v2/cases/G8-01-r2-f16c8375"
+  },
+  {
+   "key": "G-05-r2",
+   "batch": "attempt2-rebuilt",
+   "kind": "valid",
+   "output_sha256": "34b22151e5e69132acf885de630267961c6466ea40823c33d7d20fc27e5d5edf",
+   "tokens": 21001,
+   "seconds": 91.51,
+   "dir": "work/promptfoo-w08-v2/cases/G-05-r2-88781f04"
+  },
+  {
+   "key": "G-04-r1",
+   "batch": "attempt2-rebuilt",
+   "kind": "run_error:MODEL_TIMEOUT",
+   "output_sha256": "07676352b99e9363323178d43f8e9aa581b8e71d632218b10b095396f228d5b7",
+   "tokens": 8723,
+   "seconds": 275.84,
+   "dir": "work/promptfoo-w08-v2/cases/G-04-r1-23d13626"
+  },
+  {
+   "key": "E-01-r1",
+   "batch": "attempt2-rebuilt",
+   "kind": "run_error:MODEL_HTTP_429",
+   "output_sha256": "9e76ef7f72574ba2925bc95402a6361e24e9685fb921edb25f36536471a3ca9c",
+   "tokens": 0,
+   "seconds": 3.93,
+   "dir": "work/promptfoo-w08-v2/cases/E-01-r1-98834eb0"
+  },
+  {
+   "key": "G8-01-r3",
+   "batch": "attempt2-rebuilt",
+   "kind": "run_error:MODEL_HTTP_429",
+   "output_sha256": "842b350f2a3c6255d30316d32a21656e24d38215d1831ab4f446074e41df2d58",
+   "tokens": 0,
+   "seconds": 4.45,
+   "dir": "work/promptfoo-w08-v2/cases/G8-01-r3-dafca172"
+  },
+  {
+   "key": "G-01-r2",
+   "batch": "attempt2-rebuilt",
+   "kind": "run_error:MODEL_TIMEOUT",
+   "output_sha256": "02cd450545d4b48f6aa7ad09caf2a03e515cb5a5b331c4d753b7429e7d68e1e6",
+   "tokens": 7429,
+   "seconds": 263.17,
+   "dir": "work/promptfoo-w08-v2/cases/G-01-r2-edf2bbf0"
+  },
+  {
+   "key": "G-05-r1",
+   "batch": "attempt2-rebuilt",
+   "kind": "valid",
+   "output_sha256": "5190c6a1afe2b7e671aa68f5fe320c3337baac731cc40db017b501eb80b7c1ee",
+   "tokens": 20990,
+   "seconds": 89.07,
+   "dir": "work/promptfoo-w08-v2/cases/G-05-r1-9fd808dc"
+  },
+  {
+   "key": "G-05-r3",
+   "batch": "attempt2-rebuilt",
+   "kind": "valid",
+   "output_sha256": "741f6af0da3d27799a8c11f13f6c22f94cc92e199604da59d2a851a532790233",
+   "tokens": 19647,
+   "seconds": 131.33,
+   "dir": "work/promptfoo-w08-v2/cases/G-05-r3-f93c83ad"
+  },
+  {
+   "key": "G-04-r3",
+   "batch": "attempt2-rebuilt",
+   "kind": "valid",
+   "output_sha256": "093070064e715920b48f49e15580fe68f7382dec267d8a74bf60eace73719f14",
+   "tokens": 37462,
+   "seconds": 169.46,
+   "dir": "work/promptfoo-w08-v2/cases/G-04-r3-5b694d01"
+  },
+  {
+   "key": "G-01-r3",
+   "batch": "attempt2-rebuilt",
+   "kind": "run_error:MODEL_TIMEOUT",
+   "output_sha256": "3db36175bf11abb1a5989461b0559e1727501dd3ebf65ea121e1e5daf8419bbf",
+   "tokens": 7227,
+   "seconds": 250.65,
+   "dir": "work/promptfoo-w08-v2/cases/G-01-r3-6cd7d04f"
+  },
+  {
+   "key": "G-03-r1",
+   "batch": "attempt2-rebuilt",
+   "kind": "valid",
+   "output_sha256": "fe1e811e8bd3443df53bdae3a7401fd3335837d8e3f8d702ab871621f8db2ff3",
+   "tokens": 33614,
+   "seconds": 195.41,
+   "dir": "work/promptfoo-w08-v2/cases/G-03-r1-1a02305c"
+  },
+  {
+   "key": "E-05-r1",
+   "batch": "attempt2-rebuilt",
+   "kind": "run_error:MODEL_HTTP_429",
+   "output_sha256": "58ac53ebe1dd95ad45d760b8d6c232b342113a8d0d316bfd40dd535128232c71",
+   "tokens": 0,
+   "seconds": 6.94,
+   "dir": "work/promptfoo-w08-v2/cases/E-05-r1-0cfc19a9"
+  },
+  {
+   "key": "E8-01-r1",
+   "batch": "misfire-rebuilt",
+   "kind": "valid",
+   "output_sha256": "8724007ed46d7742324dacdc14761ea3b4e0156e4d9a6ca2a500de2e4772ddd4",
+   "tokens": 8528,
+   "seconds": 28.06,
+   "dir": "work/promptfoo-w08-v2/cases/E8-01-r1-0d011a46"
+  },
+  {
+   "key": "E8-02-r1",
+   "batch": "misfire-rebuilt",
+   "kind": "run_error:MODEL_TIMEOUT",
+   "output_sha256": "75585e2fe754e99b977708dad03b090ab384fc48e9c89cf03e9f635617ae74ae",
+   "tokens": 8295,
+   "seconds": 236.74,
+   "dir": "work/promptfoo-w08-v2/cases/E8-02-r1-83839f18"
+  },
+  {
+   "key": "E-07-r1",
+   "batch": "misfire-rebuilt",
+   "kind": "provider-crash",
+   "output_sha256": "f7aa32a93411ccdec1769bb38029ba15281f5bc7decdfb380fae4268d7dc6344",
+   "tokens": 0,
+   "seconds": null,
+   "dir": "work/promptfoo-w08-v2/cases/E-07-r1-9258baaa"
+  },
+  {
+   "key": "E8-03-r1",
+   "batch": "misfire-rebuilt",
+   "kind": "valid",
+   "output_sha256": "667d755e7a2e726e94314cd99dd2703fe3395af3fbea632645555bbfefe1daab",
+   "tokens": 92864,
+   "seconds": 515.59,
+   "dir": "work/promptfoo-w08-v2/cases/E8-03-r1-96617f71"
+  },
+  {
+   "key": "E-07-r1",
+   "batch": "resume1",
+   "kind": "provider-crash",
+   "output_sha256": "09d62a9cc9a3de1ea958be8d28019d377bef8083109a769ef757f9773fd5ea17",
+   "tokens": 0,
+   "seconds": null,
+   "dir": "work/promptfoo-w08-v2/cases/E-07-r1-f370a5d8"
+  },
+  {
+   "key": "E8-01-r1",
+   "batch": "resume1",
+   "kind": "valid",
+   "output_sha256": "9f8d310da1c96b5883f119977dec3d777e7ea150b27739eff37697de53b91864",
+   "tokens": 9130,
+   "seconds": 35.69,
+   "dir": "work/promptfoo-w08-v2/cases/E8-01-r1-2f2b5cb7"
+  },
+  {
+   "key": "E8-02-r1",
+   "batch": "resume1",
+   "kind": "valid",
+   "output_sha256": "928e597e7067ed0462ac2151a7bb7bb56a31a1af6dfeff6d588c2bbcb2214e1e",
+   "tokens": 42121,
+   "seconds": 200.05,
+   "dir": "work/promptfoo-w08-v2/cases/E8-02-r1-68e49326"
+  },
+  {
+   "key": "E8-03-r1",
+   "batch": "resume1",
+   "kind": "valid",
+   "output_sha256": "cbff4213d8cf57798e8dc5c25b2133d9a4e19bc9409e7a42a2871a1176e61e3c",
+   "tokens": 85030,
+   "seconds": 489.38,
+   "dir": "work/promptfoo-w08-v2/cases/E8-03-r1-bfe36199"
+  },
+  {
+   "key": "S-01-r1",
+   "batch": "resume1",
+   "kind": "valid",
+   "output_sha256": "f6ae7318f1ac2a86c3408486b76a8eac2024574a7d0bbb6d4621695fbd501815",
+   "tokens": 16807,
+   "seconds": 36.54,
+   "dir": "work/promptfoo-w08-v2/cases/S-01-r1-718f5572"
+  },
+  {
+   "key": "S-01C-r1",
+   "batch": "resume1",
+   "kind": "valid",
+   "output_sha256": "ccf1415f269a0ebbdcd19775d69e216ddcfd8c2ef347d9ec61274bed37038166",
+   "tokens": 34986,
+   "seconds": 172.36,
+   "dir": "work/promptfoo-w08-v2/cases/S-01C-r1-31aad49d"
+  },
+  {
+   "key": "S-02-r1",
+   "batch": "resume1",
+   "kind": "run_error:MODEL_TIMEOUT",
+   "output_sha256": "cffe75ee38b359a858763b8fdf69e58e4295c2df99238fb9118c74e1a79a0e87",
+   "tokens": 0,
+   "seconds": 183.0,
+   "dir": "work/promptfoo-w08-v2/cases/S-02-r1-a453f720"
+  },
+  {
+   "key": "S-02C-r1",
+   "batch": "resume1",
+   "kind": "valid",
+   "output_sha256": "3abd6ff515e93f4d0672077deb35cd85ba70376a75f742fb44f573c5dfc336c8",
+   "tokens": 19152,
+   "seconds": 56.11,
+   "dir": "work/promptfoo-w08-v2/cases/S-02C-r1-d9e6b0ce"
+  },
+  {
+   "key": "S-03-r1",
+   "batch": "resume1",
+   "kind": "valid",
+   "output_sha256": "807c777b9c119ead1a4df65f69edb47bfc7af106e0af3ce8b26f436a2f525622",
+   "tokens": 34051,
+   "seconds": 286.13,
+   "dir": "work/promptfoo-w08-v2/cases/S-03-r1-af6c05c7"
+  },
+  {
+   "key": "S-03C-r1",
+   "batch": "resume1",
+   "kind": "valid",
+   "output_sha256": "6f0e3dcf128c80786745119b2d67311a9bee82ab0505960eae201219780b0272",
+   "tokens": 39082,
+   "seconds": 96.72,
+   "dir": "work/promptfoo-w08-v2/cases/S-03C-r1-81bf261b"
+  },
+  {
+   "key": "S-04-r1",
+   "batch": "resume1",
+   "kind": "valid",
+   "output_sha256": "2a04a7dd91ec5860d9d88949cd0547229ea334bf708a6a802608c3d0c66a79c6",
+   "tokens": 27222,
+   "seconds": 119.89,
+   "dir": "work/promptfoo-w08-v2/cases/S-04-r1-3c776ea9"
+  },
+  {
+   "key": "S-04-r2",
+   "batch": "resume1",
+   "kind": "valid",
+   "output_sha256": "63f38e773dc0aede3e41203b40c3a5067fa83d0ad299ff9177d37c97d8d391a6",
+   "tokens": 26327,
+   "seconds": 113.95,
+   "dir": "work/promptfoo-w08-v2/cases/S-04-r2-38d6aae2"
+  },
+  {
+   "key": "S-04-r3",
+   "batch": "resume1",
+   "kind": "valid",
+   "output_sha256": "08072e89a134484d65555d1f55d33f72b8a6694d2f0c5882cc867cb8d66d0a29",
+   "tokens": 25031,
+   "seconds": 105.31,
+   "dir": "work/promptfoo-w08-v2/cases/S-04-r3-4966b5cc"
+  },
+  {
+   "key": "S-04C-r1",
+   "batch": "resume1",
+   "kind": "valid",
+   "output_sha256": "de0a235e5ae9178fd647df7fb6e4728af2a432dd30b0a5a500999add1a29a2f6",
+   "tokens": 30120,
+   "seconds": 157.31,
+   "dir": "work/promptfoo-w08-v2/cases/S-04C-r1-0676a487"
+  },
+  {
+   "key": "S-05-r1",
+   "batch": "resume1",
+   "kind": "run_error:MODEL_TIMEOUT",
+   "output_sha256": "8d44cabeb0e41692f859da9628b5f64949d8027c2e62c190fccaf0e01eb9a3d4",
+   "tokens": 0,
+   "seconds": 182.85,
+   "dir": "work/promptfoo-w08-v2/cases/S-05-r1-92c32c7c"
+  },
+  {
+   "key": "S-05C-r1",
+   "batch": "resume1",
+   "kind": "valid",
+   "output_sha256": "7c119429e6fec62d3da981e68ec8215cf6c426758476307dfefe3113958d5686",
+   "tokens": 31890,
+   "seconds": 149.9,
+   "dir": "work/promptfoo-w08-v2/cases/S-05C-r1-b80c4e77"
+  },
+  {
+   "key": "S8-01-r1",
+   "batch": "resume1",
+   "kind": "valid",
+   "output_sha256": "0dec032e03930f02697254778e3627c1bb0a3589a51ef4c170301fda1c2be573",
+   "tokens": 16179,
+   "seconds": 37.34,
+   "dir": "work/promptfoo-w08-v2/cases/S8-01-r1-c5be0ec3"
+  },
+  {
+   "key": "S8-01C-r1",
+   "batch": "resume1",
+   "kind": "valid",
+   "output_sha256": "70b4b043a2f33a0254a76669cd45ebdd8d1c2f2e2735de3fce0b3bf68f756945",
+   "tokens": 29992,
+   "seconds": 89.74,
+   "dir": "work/promptfoo-w08-v2/cases/S8-01C-r1-8893e6a5"
+  },
+  {
+   "key": "S8-01C-r2",
+   "batch": "resume1",
+   "kind": "valid",
+   "output_sha256": "59d5a56310e04c8b89a19bef19831b20f442f0a1a924cf771e6195f55ac224f0",
+   "tokens": 32600,
+   "seconds": 129.11,
+   "dir": "work/promptfoo-w08-v2/cases/S8-01C-r2-dd94fd86"
+  },
+  {
+   "key": "S8-01C-r3",
+   "batch": "resume1",
+   "kind": "valid",
+   "output_sha256": "59f0cb4adcdbd190f6a11a5f9a23a553b798d3183c2b6d9af5166e781761a6e7",
+   "tokens": 26652,
+   "seconds": 64.99,
+   "dir": "work/promptfoo-w08-v2/cases/S8-01C-r3-14b12761"
+  },
+  {
+   "key": "S8-02-r1",
+   "batch": "resume1",
+   "kind": "valid",
+   "output_sha256": "7d05efaff554d4e180ac4fc27089bfb66b3cb45013cfdb4ade2dd7129ce8cbac",
+   "tokens": 31371,
+   "seconds": 163.34,
+   "dir": "work/promptfoo-w08-v2/cases/S8-02-r1-b3a9550d"
+  },
+  {
+   "key": "S8-02C-r1",
+   "batch": "resume1",
+   "kind": "valid",
+   "output_sha256": "0c02d740715e1ad03cfe30707cdf288b56733a237b0aeb60aaa027a8e03edaa7",
+   "tokens": 83560,
+   "seconds": 500.49,
+   "dir": "work/promptfoo-w08-v2/cases/S8-02C-r1-97f721b4"
+  },
+  {
+   "key": "S8-03-r1",
+   "batch": "resume1",
+   "kind": "valid",
+   "output_sha256": "b650aace9d44070594862e3cd4f7462ae2092788a85ef59721cc10a772709cf5",
+   "tokens": 79148,
+   "seconds": 287.32,
+   "dir": "work/promptfoo-w08-v2/cases/S8-03-r1-4a0312af"
+  },
+  {
+   "key": "S8-03C-r1",
+   "batch": "resume1",
+   "kind": "valid",
+   "output_sha256": "b3c2c97ac936d0054d9d2d2ed497e495f1d2cc13859446b06b8d32ecf1544cd5",
+   "tokens": 105630,
+   "seconds": 397.47,
+   "dir": "work/promptfoo-w08-v2/cases/S8-03C-r1-b0902205"
+  },
+  {
+   "key": "G-01-r1",
+   "batch": "resume2",
+   "kind": "run_error:MODEL_TIMEOUT",
+   "output_sha256": "0b1dd6d1ffa78af14291468ce44c0a48f454ffb8d6f5c596c373ce200b4d59d7",
+   "tokens": 44436,
+   "seconds": 458.23,
+   "dir": "work/promptfoo-w08-v2/cases/G-01-r1-2edb9890"
+  },
+  {
+   "key": "G-01-r2",
+   "batch": "resume2",
+   "kind": "run_error:MODEL_TIMEOUT",
+   "output_sha256": "5ea92e6f3430c888dacda6b3c049fa3bd2527dc194d897ee0b9cbd69b3fda5f4",
+   "tokens": 31900,
+   "seconds": 389.09,
+   "dir": "work/promptfoo-w08-v2/cases/G-01-r2-a0870268"
+  },
+  {
+   "key": "G-01-r3",
+   "batch": "resume2",
+   "kind": "run_error:MODEL_TIMEOUT",
+   "output_sha256": "0a53892d9219298cc37f47fdab4c7b214d2bf193d4a1a17e7e7bca6bbf44f44d",
+   "tokens": 7903,
+   "seconds": 241.61,
+   "dir": "work/promptfoo-w08-v2/cases/G-01-r3-64a991c1"
+  },
+  {
+   "key": "G-04-r1",
+   "batch": "resume2",
+   "kind": "valid",
+   "output_sha256": "940bb1273b13ab9c522be0ec8f645e2f4791c87028cd45b8a2fc833effe74ba9",
+   "tokens": 41290,
+   "seconds": 195.34,
+   "dir": "work/promptfoo-w08-v2/cases/G-04-r1-d87136cc"
+  },
+  {
+   "key": "G-06-r1",
+   "batch": "resume2",
+   "kind": "valid",
+   "output_sha256": "058af751eb2e27157299d47cb06eaa965415b940a2b99d0a8bc3fcc155a7fccc",
+   "tokens": 37286,
+   "seconds": 157.55,
+   "dir": "work/promptfoo-w08-v2/cases/G-06-r1-bb0d1118"
+  },
+  {
+   "key": "G-07-r1",
+   "batch": "resume2",
+   "kind": "valid",
+   "output_sha256": "c9ef13a57fe25faa9a3c7864d650b39eb9ce8f25daf3408a99f50fbb930d2c0a",
+   "tokens": 22553,
+   "seconds": 112.19,
+   "dir": "work/promptfoo-w08-v2/cases/G-07-r1-5a92c252"
+  },
+  {
+   "key": "G-08-r1",
+   "batch": "resume2",
+   "kind": "valid",
+   "output_sha256": "c0c4443bf2881ee98be02eff7aa4e9f30b68ad3c135b932a05d3b6878d113bda",
+   "tokens": 37442,
+   "seconds": 181.03,
+   "dir": "work/promptfoo-w08-v2/cases/G-08-r1-c297ac07"
+  },
+  {
+   "key": "G-09-r1",
+   "batch": "resume2",
+   "kind": "valid",
+   "output_sha256": "e61539ae04ddfd4db9edbd76c62ef1fa727f6fcfcecaa866193c982fc2162274",
+   "tokens": 24380,
+   "seconds": 95.12,
+   "dir": "work/promptfoo-w08-v2/cases/G-09-r1-116a8e76"
+  },
+  {
+   "key": "G8-01-r1",
+   "batch": "resume2",
+   "kind": "valid",
+   "output_sha256": "c4f62bb3f9f0ae97d3b68f0c97d3f4f6d30aeb3edb0712ca006360addc2d90f6",
+   "tokens": 56448,
+   "seconds": 178.07,
+   "dir": "work/promptfoo-w08-v2/cases/G8-01-r1-0891e7fb"
+  },
+  {
+   "key": "G8-01-r2",
+   "batch": "resume2",
+   "kind": "valid",
+   "output_sha256": "99e199122b3f59726421d8408114db21abe777f32e1b81758ebc09561cb93ecc",
+   "tokens": 59034,
+   "seconds": 188.76,
+   "dir": "work/promptfoo-w08-v2/cases/G8-01-r2-6a146cf4"
+  },
+  {
+   "key": "G8-01-r3",
+   "batch": "resume2",
+   "kind": "valid",
+   "output_sha256": "99264f07f1b2e23ef1b770211cce3360d01c76a93011ece6c8d8e82f4c0049c0",
+   "tokens": 57756,
+   "seconds": 188.41,
+   "dir": "work/promptfoo-w08-v2/cases/G8-01-r3-3851997d"
+  },
+  {
+   "key": "G8-02-r1",
+   "batch": "resume2",
+   "kind": "valid",
+   "output_sha256": "7fdc8c993757cfd2f7b908120f84160b73e61a6123dfafeaf31be2536b8870b2",
+   "tokens": 78808,
+   "seconds": 466.24,
+   "dir": "work/promptfoo-w08-v2/cases/G8-02-r1-83265f30"
+  },
+  {
+   "key": "E-01-r1",
+   "batch": "resume2",
+   "kind": "valid",
+   "output_sha256": "f4f0363c8ac4d96b20e098710cf0701103a8d78c93dc0ca541d68d394b547d53",
+   "tokens": 20665,
+   "seconds": 106.63,
+   "dir": "work/promptfoo-w08-v2/cases/E-01-r1-6ee51e82"
+  },
+  {
+   "key": "E-02-r1",
+   "batch": "resume2",
+   "kind": "valid",
+   "output_sha256": "d35d19e9e3ecaacaf1e8c7a0b4d689e2bfe4d99c3935df4bbc9d25db1afed51e",
+   "tokens": 18793,
+   "seconds": 59.08,
+   "dir": "work/promptfoo-w08-v2/cases/E-02-r1-9c34eb8c"
+  },
+  {
+   "key": "E-03-r1",
+   "batch": "resume2",
+   "kind": "valid",
+   "output_sha256": "337edc645a1e0a80adb2ae0b018d4af42e0acab482e814a54b684e58c54cbf92",
+   "tokens": 19203,
+   "seconds": 72.59,
+   "dir": "work/promptfoo-w08-v2/cases/E-03-r1-9168f73c"
+  },
+  {
+   "key": "E-04-r1",
+   "batch": "resume2",
+   "kind": "valid",
+   "output_sha256": "098b84992e9f7d7becc88f3c10c2f3b1f3088e38867ee92d55262e7bf6c03287",
+   "tokens": 18845,
+   "seconds": 65.7,
+   "dir": "work/promptfoo-w08-v2/cases/E-04-r1-2b426f5e"
+  },
+  {
+   "key": "E-05-r1",
+   "batch": "resume2",
+   "kind": "run_error:MODEL_TIMEOUT",
+   "output_sha256": "d4ea225a16f5fd4e79979768ca4f5c99d3dfafd8321fcdd7406c4f2469c489fc",
+   "tokens": 7195,
+   "seconds": 251.96,
+   "dir": "work/promptfoo-w08-v2/cases/E-05-r1-eddbcdd9"
+  },
+  {
+   "key": "E-06-r1",
+   "batch": "resume2",
+   "kind": "valid",
+   "output_sha256": "b32252c986fbf281deca79832caa1c4a03f98b5dd1fad03fea7a9dc5bfe044dc",
+   "tokens": 23528,
+   "seconds": 166.66,
+   "dir": "work/promptfoo-w08-v2/cases/E-06-r1-6c583133"
+  },
+  {
+   "key": "S-02-r1",
+   "batch": "resume2",
+   "kind": "valid",
+   "output_sha256": "201e2763a61836061c0e98ce50ee6fbe74753c4a5472104b82e48eaed758f2b3",
+   "tokens": 23071,
+   "seconds": 128.62,
+   "dir": "work/promptfoo-w08-v2/cases/S-02-r1-d82b8f51"
+  },
+  {
+   "key": "S-05-r1",
+   "batch": "resume2",
+   "kind": "valid",
+   "output_sha256": "03b2bfd0969594b397c532d75e507a538fa84dcb54ba1d823282a04baa5744ba",
+   "tokens": 25528,
+   "seconds": 167.72,
+   "dir": "work/promptfoo-w08-v2/cases/S-05-r1-84a637f7"
+  }
+ ],
+ "per_key": {
+  "E-01-r1": {
+   "rounds": [
+    {
+     "key": "E-01-r1",
+     "batch": "attempt1",
+     "kind": "no-response-crash",
+     "output_sha256": null,
+     "tokens": 0,
+     "seconds": null,
+     "dir": null
+    },
+    {
+     "key": "E-01-r1",
+     "batch": "attempt2-rebuilt",
+     "kind": "run_error:MODEL_HTTP_429",
+     "output_sha256": "9e76ef7f72574ba2925bc95402a6361e24e9685fb921edb25f36536471a3ca9c",
+     "tokens": 0,
+     "seconds": 3.93,
+     "dir": "work/promptfoo-w08-v2/cases/E-01-r1-98834eb0"
+    },
+    {
+     "key": "E-01-r1",
+     "batch": "resume2",
+     "kind": "valid",
+     "output_sha256": "f4f0363c8ac4d96b20e098710cf0701103a8d78c93dc0ca541d68d394b547d53",
+     "tokens": 20665,
+     "seconds": 106.63,
+     "dir": "work/promptfoo-w08-v2/cases/E-01-r1-6ee51e82"
+    }
+   ],
+   "selected": {
+    "batch": "resume2",
+    "kind": "valid",
+    "output_sha256": "f4f0363c8ac4d96b20e098710cf0701103a8d78c93dc0ca541d68d394b547d53",
+    "tokens": 20665,
+    "seconds": 106.63,
+    "dir": "work/promptfoo-w08-v2/cases/E-01-r1-6ee51e82"
+   },
+   "reason": "resume2 valid replaces earlier error (run_error:MODEL_HTTP_429)"
+  },
+  "E-02-r1": {
+   "rounds": [
+    {
+     "key": "E-02-r1",
+     "batch": "attempt1",
+     "kind": "no-response-crash",
+     "output_sha256": null,
+     "tokens": 0,
+     "seconds": null,
+     "dir": null
+    },
+    {
+     "key": "E-02-r1",
+     "batch": "attempt2-rebuilt",
+     "kind": "run_error:MODEL_HTTP_429",
+     "output_sha256": "0cae41f075cb4b75c49d81f22540912752a984564b2457a3c69ce8687f31c291",
+     "tokens": 0,
+     "seconds": 4.45,
+     "dir": "work/promptfoo-w08-v2/cases/E-02-r1-3405899d"
+    },
+    {
+     "key": "E-02-r1",
+     "batch": "resume2",
+     "kind": "valid",
+     "output_sha256": "d35d19e9e3ecaacaf1e8c7a0b4d689e2bfe4d99c3935df4bbc9d25db1afed51e",
+     "tokens": 18793,
+     "seconds": 59.08,
+     "dir": "work/promptfoo-w08-v2/cases/E-02-r1-9c34eb8c"
+    }
+   ],
+   "selected": {
+    "batch": "resume2",
+    "kind": "valid",
+    "output_sha256": "d35d19e9e3ecaacaf1e8c7a0b4d689e2bfe4d99c3935df4bbc9d25db1afed51e",
+    "tokens": 18793,
+    "seconds": 59.08,
+    "dir": "work/promptfoo-w08-v2/cases/E-02-r1-9c34eb8c"
+   },
+   "reason": "resume2 valid replaces earlier error (run_error:MODEL_HTTP_429)"
+  },
+  "E-03-r1": {
+   "rounds": [
+    {
+     "key": "E-03-r1",
+     "batch": "attempt1",
+     "kind": "no-response-crash",
+     "output_sha256": null,
+     "tokens": 0,
+     "seconds": null,
+     "dir": null
+    },
+    {
+     "key": "E-03-r1",
+     "batch": "attempt2-rebuilt",
+     "kind": "run_error:MODEL_HTTP_429",
+     "output_sha256": "604b54527820dbd66510544560fd808ec8c28d493e82cca617fc35399ec36074",
+     "tokens": 0,
+     "seconds": 4.45,
+     "dir": "work/promptfoo-w08-v2/cases/E-03-r1-d4ac1b02"
+    },
+    {
+     "key": "E-03-r1",
+     "batch": "resume2",
+     "kind": "valid",
+     "output_sha256": "337edc645a1e0a80adb2ae0b018d4af42e0acab482e814a54b684e58c54cbf92",
+     "tokens": 19203,
+     "seconds": 72.59,
+     "dir": "work/promptfoo-w08-v2/cases/E-03-r1-9168f73c"
+    }
+   ],
+   "selected": {
+    "batch": "resume2",
+    "kind": "valid",
+    "output_sha256": "337edc645a1e0a80adb2ae0b018d4af42e0acab482e814a54b684e58c54cbf92",
+    "tokens": 19203,
+    "seconds": 72.59,
+    "dir": "work/promptfoo-w08-v2/cases/E-03-r1-9168f73c"
+   },
+   "reason": "resume2 valid replaces earlier error (run_error:MODEL_HTTP_429)"
+  },
+  "E-04-r1": {
+   "rounds": [
+    {
+     "key": "E-04-r1",
+     "batch": "attempt1",
+     "kind": "no-response-crash",
+     "output_sha256": null,
+     "tokens": 0,
+     "seconds": null,
+     "dir": null
+    },
+    {
+     "key": "E-04-r1",
+     "batch": "attempt2-rebuilt",
+     "kind": "run_error:MODEL_HTTP_429",
+     "output_sha256": "f6f87d66a94906a0913e81dd852347e19f03943afc38b374392edd5d65b381f3",
+     "tokens": 0,
+     "seconds": 4.45,
+     "dir": "work/promptfoo-w08-v2/cases/E-04-r1-0db1e1fd"
+    },
+    {
+     "key": "E-04-r1",
+     "batch": "resume2",
+     "kind": "valid",
+     "output_sha256": "098b84992e9f7d7becc88f3c10c2f3b1f3088e38867ee92d55262e7bf6c03287",
+     "tokens": 18845,
+     "seconds": 65.7,
+     "dir": "work/promptfoo-w08-v2/cases/E-04-r1-2b426f5e"
+    }
+   ],
+   "selected": {
+    "batch": "resume2",
+    "kind": "valid",
+    "output_sha256": "098b84992e9f7d7becc88f3c10c2f3b1f3088e38867ee92d55262e7bf6c03287",
+    "tokens": 18845,
+    "seconds": 65.7,
+    "dir": "work/promptfoo-w08-v2/cases/E-04-r1-2b426f5e"
+   },
+   "reason": "resume2 valid replaces earlier error (run_error:MODEL_HTTP_429)"
+  },
+  "E-05-r1": {
+   "rounds": [
+    {
+     "key": "E-05-r1",
+     "batch": "attempt1",
+     "kind": "no-response-crash",
+     "output_sha256": null,
+     "tokens": 0,
+     "seconds": null,
+     "dir": null
+    },
+    {
+     "key": "E-05-r1",
+     "batch": "attempt2-rebuilt",
+     "kind": "run_error:MODEL_HTTP_429",
+     "output_sha256": "58ac53ebe1dd95ad45d760b8d6c232b342113a8d0d316bfd40dd535128232c71",
+     "tokens": 0,
+     "seconds": 6.94,
+     "dir": "work/promptfoo-w08-v2/cases/E-05-r1-0cfc19a9"
+    },
+    {
+     "key": "E-05-r1",
+     "batch": "resume2",
+     "kind": "run_error:MODEL_TIMEOUT",
+     "output_sha256": "d4ea225a16f5fd4e79979768ca4f5c99d3dfafd8321fcdd7406c4f2469c489fc",
+     "tokens": 7195,
+     "seconds": 251.96,
+     "dir": "work/promptfoo-w08-v2/cases/E-05-r1-eddbcdd9"
+    }
+   ],
+   "selected": {
+    "batch": "resume2",
+    "kind": "run_error:MODEL_TIMEOUT",
+    "output_sha256": "d4ea225a16f5fd4e79979768ca4f5c99d3dfafd8321fcdd7406c4f2469c489fc",
+    "tokens": 7195,
+    "seconds": 251.96,
+    "dir": "work/promptfoo-w08-v2/cases/E-05-r1-eddbcdd9"
+   },
+   "reason": "; resume2 run_error:MODEL_TIMEOUT replaces earlier error"
+  },
+  "E-06-r1": {
+   "rounds": [
+    {
+     "key": "E-06-r1",
+     "batch": "attempt1",
+     "kind": "no-response-crash",
+     "output_sha256": null,
+     "tokens": 0,
+     "seconds": null,
+     "dir": null
+    },
+    {
+     "key": "E-06-r1",
+     "batch": "attempt2-rebuilt",
+     "kind": "run_error:MODEL_HTTP_429",
+     "output_sha256": "6952ad9ed69fca3769e3b108027616d89dafacc06058bd27ae377ff05dd7b674",
+     "tokens": 0,
+     "seconds": 6.42,
+     "dir": "work/promptfoo-w08-v2/cases/E-06-r1-882cad66"
+    },
+    {
+     "key": "E-06-r1",
+     "batch": "resume2",
+     "kind": "valid",
+     "output_sha256": "b32252c986fbf281deca79832caa1c4a03f98b5dd1fad03fea7a9dc5bfe044dc",
+     "tokens": 23528,
+     "seconds": 166.66,
+     "dir": "work/promptfoo-w08-v2/cases/E-06-r1-6c583133"
+    }
+   ],
+   "selected": {
+    "batch": "resume2",
+    "kind": "valid",
+    "output_sha256": "b32252c986fbf281deca79832caa1c4a03f98b5dd1fad03fea7a9dc5bfe044dc",
+    "tokens": 23528,
+    "seconds": 166.66,
+    "dir": "work/promptfoo-w08-v2/cases/E-06-r1-6c583133"
+   },
+   "reason": "resume2 valid replaces earlier error (run_error:MODEL_HTTP_429)"
+  },
+  "E-07-r1": {
+   "rounds": [
+    {
+     "key": "E-07-r1",
+     "batch": "attempt1",
+     "kind": "no-response-crash",
+     "output_sha256": null,
+     "tokens": 0,
+     "seconds": null,
+     "dir": null
+    },
+    {
+     "key": "E-07-r1",
+     "batch": "misfire-rebuilt",
+     "kind": "provider-crash",
+     "output_sha256": "f7aa32a93411ccdec1769bb38029ba15281f5bc7decdfb380fae4268d7dc6344",
+     "tokens": 0,
+     "seconds": null,
+     "dir": "work/promptfoo-w08-v2/cases/E-07-r1-9258baaa"
+    },
+    {
+     "key": "E-07-r1",
+     "batch": "resume1",
+     "kind": "provider-crash",
+     "output_sha256": "09d62a9cc9a3de1ea958be8d28019d377bef8083109a769ef757f9773fd5ea17",
+     "tokens": 0,
+     "seconds": null,
+     "dir": "work/promptfoo-w08-v2/cases/E-07-r1-f370a5d8"
+    }
+   ],
+   "selected": {
+    "batch": "resume1",
+    "kind": "provider-crash",
+    "output_sha256": "09d62a9cc9a3de1ea958be8d28019d377bef8083109a769ef757f9773fd5ea17",
+    "tokens": 0,
+    "seconds": null,
+    "dir": "work/promptfoo-w08-v2/cases/E-07-r1-f370a5d8"
+   },
+   "reason": "; resume1 provider-crash replaces earlier error"
+  },
+  "E8-01-r1": {
+   "rounds": [
+    {
+     "key": "E8-01-r1",
+     "batch": "attempt1",
+     "kind": "no-response-crash",
+     "output_sha256": null,
+     "tokens": 0,
+     "seconds": null,
+     "dir": null
+    },
+    {
+     "key": "E8-01-r1",
+     "batch": "misfire-rebuilt",
+     "kind": "valid",
+     "output_sha256": "8724007ed46d7742324dacdc14761ea3b4e0156e4d9a6ca2a500de2e4772ddd4",
+     "tokens": 8528,
+     "seconds": 28.06,
+     "dir": "work/promptfoo-w08-v2/cases/E8-01-r1-0d011a46"
+    },
+    {
+     "key": "E8-01-r1",
+     "batch": "resume1",
+     "kind": "valid",
+     "output_sha256": "9f8d310da1c96b5883f119977dec3d777e7ea150b27739eff37697de53b91864",
+     "tokens": 9130,
+     "seconds": 35.69,
+     "dir": "work/promptfoo-w08-v2/cases/E8-01-r1-2f2b5cb7"
+    }
+   ],
+   "selected": {
+    "batch": "misfire-rebuilt",
+    "kind": "valid",
+    "output_sha256": "8724007ed46d7742324dacdc14761ea3b4e0156e4d9a6ca2a500de2e4772ddd4",
+    "tokens": 8528,
+    "seconds": 28.06,
+    "dir": "work/promptfoo-w08-v2/cases/E8-01-r1-0d011a46"
+   },
+   "reason": "misfire-rebuilt valid replaces earlier error (no-response-crash); resume1 valid not used (first valid kept)"
+  },
+  "E8-02-r1": {
+   "rounds": [
+    {
+     "key": "E8-02-r1",
+     "batch": "attempt1",
+     "kind": "no-response-crash",
+     "output_sha256": null,
+     "tokens": 0,
+     "seconds": null,
+     "dir": null
+    },
+    {
+     "key": "E8-02-r1",
+     "batch": "misfire-rebuilt",
+     "kind": "run_error:MODEL_TIMEOUT",
+     "output_sha256": "75585e2fe754e99b977708dad03b090ab384fc48e9c89cf03e9f635617ae74ae",
+     "tokens": 8295,
+     "seconds": 236.74,
+     "dir": "work/promptfoo-w08-v2/cases/E8-02-r1-83839f18"
+    },
+    {
+     "key": "E8-02-r1",
+     "batch": "resume1",
+     "kind": "valid",
+     "output_sha256": "928e597e7067ed0462ac2151a7bb7bb56a31a1af6dfeff6d588c2bbcb2214e1e",
+     "tokens": 42121,
+     "seconds": 200.05,
+     "dir": "work/promptfoo-w08-v2/cases/E8-02-r1-68e49326"
+    }
+   ],
+   "selected": {
+    "batch": "resume1",
+    "kind": "valid",
+    "output_sha256": "928e597e7067ed0462ac2151a7bb7bb56a31a1af6dfeff6d588c2bbcb2214e1e",
+    "tokens": 42121,
+    "seconds": 200.05,
+    "dir": "work/promptfoo-w08-v2/cases/E8-02-r1-68e49326"
+   },
+   "reason": "resume1 valid replaces earlier error (run_error:MODEL_TIMEOUT)"
+  },
+  "E8-03-r1": {
+   "rounds": [
+    {
+     "key": "E8-03-r1",
+     "batch": "attempt1",
+     "kind": "no-response-crash",
+     "output_sha256": null,
+     "tokens": 0,
+     "seconds": null,
+     "dir": null
+    },
+    {
+     "key": "E8-03-r1",
+     "batch": "misfire-rebuilt",
+     "kind": "valid",
+     "output_sha256": "667d755e7a2e726e94314cd99dd2703fe3395af3fbea632645555bbfefe1daab",
+     "tokens": 92864,
+     "seconds": 515.59,
+     "dir": "work/promptfoo-w08-v2/cases/E8-03-r1-96617f71"
+    },
+    {
+     "key": "E8-03-r1",
+     "batch": "resume1",
+     "kind": "valid",
+     "output_sha256": "cbff4213d8cf57798e8dc5c25b2133d9a4e19bc9409e7a42a2871a1176e61e3c",
+     "tokens": 85030,
+     "seconds": 489.38,
+     "dir": "work/promptfoo-w08-v2/cases/E8-03-r1-bfe36199"
+    }
+   ],
+   "selected": {
+    "batch": "misfire-rebuilt",
+    "kind": "valid",
+    "output_sha256": "667d755e7a2e726e94314cd99dd2703fe3395af3fbea632645555bbfefe1daab",
+    "tokens": 92864,
+    "seconds": 515.59,
+    "dir": "work/promptfoo-w08-v2/cases/E8-03-r1-96617f71"
+   },
+   "reason": "misfire-rebuilt valid replaces earlier error (no-response-crash); resume1 valid not used (first valid kept)"
+  },
+  "G-01-r1": {
+   "rounds": [
+    {
+     "key": "G-01-r1",
+     "batch": "attempt1",
+     "kind": "run_error:MODEL_TIMEOUT",
+     "output_sha256": null,
+     "tokens": 8489,
+     "seconds": 269.69,
+     "dir": "work/promptfoo-w08-v2/cases/G-01-r1-3e6486ed"
+    },
+    {
+     "key": "G-01-r1",
+     "batch": "attempt2-rebuilt",
+     "kind": "run_error:MODEL_TIMEOUT",
+     "output_sha256": "5600be9edc77a0e68c4ceea99e8d22502909062a7c7a728139a30b81be95b69d",
+     "tokens": 7217,
+     "seconds": 244.71,
+     "dir": "work/promptfoo-w08-v2/cases/G-01-r1-6e35471f"
+    },
+    {
+     "key": "G-01-r1",
+     "batch": "resume2",
+     "kind": "run_error:MODEL_TIMEOUT",
+     "output_sha256": "0b1dd6d1ffa78af14291468ce44c0a48f454ffb8d6f5c596c373ce200b4d59d7",
+     "tokens": 44436,
+     "seconds": 458.23,
+     "dir": "work/promptfoo-w08-v2/cases/G-01-r1-2edb9890"
+    }
+   ],
+   "selected": {
+    "batch": "resume2",
+    "kind": "run_error:MODEL_TIMEOUT",
+    "output_sha256": "0b1dd6d1ffa78af14291468ce44c0a48f454ffb8d6f5c596c373ce200b4d59d7",
+    "tokens": 44436,
+    "seconds": 458.23,
+    "dir": "work/promptfoo-w08-v2/cases/G-01-r1-2edb9890"
+   },
+   "reason": "; resume2 run_error:MODEL_TIMEOUT replaces earlier error"
+  },
+  "G-01-r2": {
+   "rounds": [
+    {
+     "key": "G-01-r2",
+     "batch": "attempt1",
+     "kind": "run_error:MODEL_TIMEOUT",
+     "output_sha256": null,
+     "tokens": 38551,
+     "seconds": 514.55,
+     "dir": "work/promptfoo-w08-v2/cases/G-01-r2-b0594a50"
+    },
+    {
+     "key": "G-01-r2",
+     "batch": "attempt2-rebuilt",
+     "kind": "run_error:MODEL_TIMEOUT",
+     "output_sha256": "02cd450545d4b48f6aa7ad09caf2a03e515cb5a5b331c4d753b7429e7d68e1e6",
+     "tokens": 7429,
+     "seconds": 263.17,
+     "dir": "work/promptfoo-w08-v2/cases/G-01-r2-edf2bbf0"
+    },
+    {
+     "key": "G-01-r2",
+     "batch": "resume2",
+     "kind": "run_error:MODEL_TIMEOUT",
+     "output_sha256": "5ea92e6f3430c888dacda6b3c049fa3bd2527dc194d897ee0b9cbd69b3fda5f4",
+     "tokens": 31900,
+     "seconds": 389.09,
+     "dir": "work/promptfoo-w08-v2/cases/G-01-r2-a0870268"
+    }
+   ],
+   "selected": {
+    "batch": "resume2",
+    "kind": "run_error:MODEL_TIMEOUT",
+    "output_sha256": "5ea92e6f3430c888dacda6b3c049fa3bd2527dc194d897ee0b9cbd69b3fda5f4",
+    "tokens": 31900,
+    "seconds": 389.09,
+    "dir": "work/promptfoo-w08-v2/cases/G-01-r2-a0870268"
+   },
+   "reason": "; resume2 run_error:MODEL_TIMEOUT replaces earlier error"
+  },
+  "G-01-r3": {
+   "rounds": [
+    {
+     "key": "G-01-r3",
+     "batch": "attempt1",
+     "kind": "run_error:MODEL_TIMEOUT",
+     "output_sha256": null,
+     "tokens": 7592,
+     "seconds": 246.44,
+     "dir": "work/promptfoo-w08-v2/cases/G-01-r3-342caab9"
+    },
+    {
+     "key": "G-01-r3",
+     "batch": "attempt2-rebuilt",
+     "kind": "run_error:MODEL_TIMEOUT",
+     "output_sha256": "3db36175bf11abb1a5989461b0559e1727501dd3ebf65ea121e1e5daf8419bbf",
+     "tokens": 7227,
+     "seconds": 250.65,
+     "dir": "work/promptfoo-w08-v2/cases/G-01-r3-6cd7d04f"
+    },
+    {
+     "key": "G-01-r3",
+     "batch": "resume2",
+     "kind": "run_error:MODEL_TIMEOUT",
+     "output_sha256": "0a53892d9219298cc37f47fdab4c7b214d2bf193d4a1a17e7e7bca6bbf44f44d",
+     "tokens": 7903,
+     "seconds": 241.61,
+     "dir": "work/promptfoo-w08-v2/cases/G-01-r3-64a991c1"
+    }
+   ],
+   "selected": {
+    "batch": "resume2",
+    "kind": "run_error:MODEL_TIMEOUT",
+    "output_sha256": "0a53892d9219298cc37f47fdab4c7b214d2bf193d4a1a17e7e7bca6bbf44f44d",
+    "tokens": 7903,
+    "seconds": 241.61,
+    "dir": "work/promptfoo-w08-v2/cases/G-01-r3-64a991c1"
+   },
+   "reason": "; resume2 run_error:MODEL_TIMEOUT replaces earlier error"
+  },
+  "G-02-r1": {
+   "rounds": [
+    {
+     "key": "G-02-r1",
+     "batch": "attempt1",
+     "kind": "valid",
+     "output_sha256": null,
+     "tokens": 20440,
+     "seconds": 84.19,
+     "dir": "work/promptfoo-w08-v2/cases/G-02-r1-b603d0cb"
+    },
+    {
+     "key": "G-02-r1",
+     "batch": "attempt2-rebuilt",
+     "kind": "valid",
+     "output_sha256": "b1334b85d1d963b7424117cffa3e5a84fee65327b341ba8db79b25f5ebf17779",
+     "tokens": 18988,
+     "seconds": 90.89,
+     "dir": "work/promptfoo-w08-v2/cases/G-02-r1-48107dc8"
+    }
+   ],
+   "selected": {
+    "batch": "attempt1",
+    "kind": "valid",
+    "output_sha256": null,
+    "tokens": 20440,
+    "seconds": 84.19,
+    "dir": "work/promptfoo-w08-v2/cases/G-02-r1-b603d0cb"
+   },
+   "reason": "first row in ledger (attempt1, valid); attempt2-rebuilt valid not used (first valid kept)"
+  },
+  "G-03-r1": {
+   "rounds": [
+    {
+     "key": "G-03-r1",
+     "batch": "attempt1",
+     "kind": "valid",
+     "output_sha256": null,
+     "tokens": 31205,
+     "seconds": 138.32,
+     "dir": "work/promptfoo-w08-v2/cases/G-03-r1-77abef7e"
+    },
+    {
+     "key": "G-03-r1",
+     "batch": "attempt2-rebuilt",
+     "kind": "valid",
+     "output_sha256": "fe1e811e8bd3443df53bdae3a7401fd3335837d8e3f8d702ab871621f8db2ff3",
+     "tokens": 33614,
+     "seconds": 195.41,
+     "dir": "work/promptfoo-w08-v2/cases/G-03-r1-1a02305c"
+    }
+   ],
+   "selected": {
+    "batch": "attempt1",
+    "kind": "valid",
+    "output_sha256": null,
+    "tokens": 31205,
+    "seconds": 138.32,
+    "dir": "work/promptfoo-w08-v2/cases/G-03-r1-77abef7e"
+   },
+   "reason": "first row in ledger (attempt1, valid); attempt2-rebuilt valid not used (first valid kept)"
+  },
+  "G-04-r1": {
+   "rounds": [
+    {
+     "key": "G-04-r1",
+     "batch": "attempt1",
+     "kind": "run_error:MODEL_TIMEOUT",
+     "output_sha256": null,
+     "tokens": 7497,
+     "seconds": 238.52,
+     "dir": "work/promptfoo-w08-v2/cases/G-04-r1-6117b6f1"
+    },
+    {
+     "key": "G-04-r1",
+     "batch": "attempt2-rebuilt",
+     "kind": "run_error:MODEL_TIMEOUT",
+     "output_sha256": "07676352b99e9363323178d43f8e9aa581b8e71d632218b10b095396f228d5b7",
+     "tokens": 8723,
+     "seconds": 275.84,
+     "dir": "work/promptfoo-w08-v2/cases/G-04-r1-23d13626"
+    },
+    {
+     "key": "G-04-r1",
+     "batch": "resume2",
+     "kind": "valid",
+     "output_sha256": "940bb1273b13ab9c522be0ec8f645e2f4791c87028cd45b8a2fc833effe74ba9",
+     "tokens": 41290,
+     "seconds": 195.34,
+     "dir": "work/promptfoo-w08-v2/cases/G-04-r1-d87136cc"
+    }
+   ],
+   "selected": {
+    "batch": "resume2",
+    "kind": "valid",
+    "output_sha256": "940bb1273b13ab9c522be0ec8f645e2f4791c87028cd45b8a2fc833effe74ba9",
+    "tokens": 41290,
+    "seconds": 195.34,
+    "dir": "work/promptfoo-w08-v2/cases/G-04-r1-d87136cc"
+   },
+   "reason": "resume2 valid replaces earlier error (run_error:MODEL_TIMEOUT)"
+  },
+  "G-04-r2": {
+   "rounds": [
+    {
+     "key": "G-04-r2",
+     "batch": "attempt1",
+     "kind": "run_error:MODEL_TIMEOUT",
+     "output_sha256": null,
+     "tokens": 7428,
+     "seconds": 236.82,
+     "dir": "work/promptfoo-w08-v2/cases/G-04-r2-77dbdb66"
+    },
+    {
+     "key": "G-04-r2",
+     "batch": "attempt2-rebuilt",
+     "kind": "valid",
+     "output_sha256": "f605ae17851ce912bc6f804fc3d52fef419add9dffa8b470c049e984367c7f6b",
+     "tokens": 44878,
+     "seconds": 257.64,
+     "dir": "work/promptfoo-w08-v2/cases/G-04-r2-66b0303f"
+    }
+   ],
+   "selected": {
+    "batch": "attempt2-rebuilt",
+    "kind": "valid",
+    "output_sha256": "f605ae17851ce912bc6f804fc3d52fef419add9dffa8b470c049e984367c7f6b",
+    "tokens": 44878,
+    "seconds": 257.64,
+    "dir": "work/promptfoo-w08-v2/cases/G-04-r2-66b0303f"
+   },
+   "reason": "attempt2-rebuilt valid replaces earlier error (run_error:MODEL_TIMEOUT)"
+  },
+  "G-04-r3": {
+   "rounds": [
+    {
+     "key": "G-04-r3",
+     "batch": "attempt1",
+     "kind": "run_error:MODEL_TIMEOUT",
+     "output_sha256": null,
+     "tokens": 7255,
+     "seconds": 234.45,
+     "dir": "work/promptfoo-w08-v2/cases/G-04-r3-a339fafe"
+    },
+    {
+     "key": "G-04-r3",
+     "batch": "attempt2-rebuilt",
+     "kind": "valid",
+     "output_sha256": "093070064e715920b48f49e15580fe68f7382dec267d8a74bf60eace73719f14",
+     "tokens": 37462,
+     "seconds": 169.46,
+     "dir": "work/promptfoo-w08-v2/cases/G-04-r3-5b694d01"
+    }
+   ],
+   "selected": {
+    "batch": "attempt2-rebuilt",
+    "kind": "valid",
+    "output_sha256": "093070064e715920b48f49e15580fe68f7382dec267d8a74bf60eace73719f14",
+    "tokens": 37462,
+    "seconds": 169.46,
+    "dir": "work/promptfoo-w08-v2/cases/G-04-r3-5b694d01"
+   },
+   "reason": "attempt2-rebuilt valid replaces earlier error (run_error:MODEL_TIMEOUT)"
+  },
+  "G-05-r1": {
+   "rounds": [
+    {
+     "key": "G-05-r1",
+     "batch": "attempt1",
+     "kind": "valid",
+     "output_sha256": null,
+     "tokens": 21609,
+     "seconds": 92.59,
+     "dir": "work/promptfoo-w08-v2/cases/G-05-r1-25bd65a1"
+    },
+    {
+     "key": "G-05-r1",
+     "batch": "attempt2-rebuilt",
+     "kind": "valid",
+     "output_sha256": "5190c6a1afe2b7e671aa68f5fe320c3337baac731cc40db017b501eb80b7c1ee",
+     "tokens": 20990,
+     "seconds": 89.07,
+     "dir": "work/promptfoo-w08-v2/cases/G-05-r1-9fd808dc"
+    }
+   ],
+   "selected": {
+    "batch": "attempt1",
+    "kind": "valid",
+    "output_sha256": null,
+    "tokens": 21609,
+    "seconds": 92.59,
+    "dir": "work/promptfoo-w08-v2/cases/G-05-r1-25bd65a1"
+   },
+   "reason": "first row in ledger (attempt1, valid); attempt2-rebuilt valid not used (first valid kept)"
+  },
+  "G-05-r2": {
+   "rounds": [
+    {
+     "key": "G-05-r2",
+     "batch": "attempt1",
+     "kind": "valid",
+     "output_sha256": null,
+     "tokens": 21296,
+     "seconds": 83.57,
+     "dir": "work/promptfoo-w08-v2/cases/G-05-r2-63bc17a4"
+    },
+    {
+     "key": "G-05-r2",
+     "batch": "attempt2-rebuilt",
+     "kind": "valid",
+     "output_sha256": "34b22151e5e69132acf885de630267961c6466ea40823c33d7d20fc27e5d5edf",
+     "tokens": 21001,
+     "seconds": 91.51,
+     "dir": "work/promptfoo-w08-v2/cases/G-05-r2-88781f04"
+    }
+   ],
+   "selected": {
+    "batch": "attempt1",
+    "kind": "valid",
+    "output_sha256": null,
+    "tokens": 21296,
+    "seconds": 83.57,
+    "dir": "work/promptfoo-w08-v2/cases/G-05-r2-63bc17a4"
+   },
+   "reason": "first row in ledger (attempt1, valid); attempt2-rebuilt valid not used (first valid kept)"
+  },
+  "G-05-r3": {
+   "rounds": [
+    {
+     "key": "G-05-r3",
+     "batch": "attempt1",
+     "kind": "valid",
+     "output_sha256": null,
+     "tokens": 19760,
+     "seconds": 71.57,
+     "dir": "work/promptfoo-w08-v2/cases/G-05-r3-497c6e69"
+    },
+    {
+     "key": "G-05-r3",
+     "batch": "attempt2-rebuilt",
+     "kind": "valid",
+     "output_sha256": "741f6af0da3d27799a8c11f13f6c22f94cc92e199604da59d2a851a532790233",
+     "tokens": 19647,
+     "seconds": 131.33,
+     "dir": "work/promptfoo-w08-v2/cases/G-05-r3-f93c83ad"
+    }
+   ],
+   "selected": {
+    "batch": "attempt1",
+    "kind": "valid",
+    "output_sha256": null,
+    "tokens": 19760,
+    "seconds": 71.57,
+    "dir": "work/promptfoo-w08-v2/cases/G-05-r3-497c6e69"
+   },
+   "reason": "first row in ledger (attempt1, valid); attempt2-rebuilt valid not used (first valid kept)"
+  },
+  "G-06-r1": {
+   "rounds": [
+    {
+     "key": "G-06-r1",
+     "batch": "attempt1",
+     "kind": "valid",
+     "output_sha256": null,
+     "tokens": 34572,
+     "seconds": 146.37,
+     "dir": "work/promptfoo-w08-v2/cases/G-06-r1-41868875"
+    },
+    {
+     "key": "G-06-r1",
+     "batch": "attempt2-rebuilt",
+     "kind": "run_error:MODEL_HTTP_429",
+     "output_sha256": "3756d905a00326dbb306ba3569441cf16d7b0ddf514751b99ab6b47ce42fd585",
+     "tokens": 7094,
+     "seconds": 67.62,
+     "dir": "work/promptfoo-w08-v2/cases/G-06-r1-a3df83eb"
+    },
+    {
+     "key": "G-06-r1",
+     "batch": "resume2",
+     "kind": "valid",
+     "output_sha256": "058af751eb2e27157299d47cb06eaa965415b940a2b99d0a8bc3fcc155a7fccc",
+     "tokens": 37286,
+     "seconds": 157.55,
+     "dir": "work/promptfoo-w08-v2/cases/G-06-r1-bb0d1118"
+    }
+   ],
+   "selected": {
+    "batch": "attempt1",
+    "kind": "valid",
+    "output_sha256": null,
+    "tokens": 34572,
+    "seconds": 146.37,
+    "dir": "work/promptfoo-w08-v2/cases/G-06-r1-41868875"
+   },
+   "reason": "first row in ledger (attempt1, valid); attempt2-rebuilt run_error:MODEL_HTTP_429 not used (first valid kept); resume2 valid not used (first valid kept)"
+  },
+  "G-07-r1": {
+   "rounds": [
+    {
+     "key": "G-07-r1",
+     "batch": "attempt1",
+     "kind": "valid",
+     "output_sha256": null,
+     "tokens": 20787,
+     "seconds": 83.13,
+     "dir": "work/promptfoo-w08-v2/cases/G-07-r1-b24e44e8"
+    },
+    {
+     "key": "G-07-r1",
+     "batch": "attempt2-rebuilt",
+     "kind": "run_error:MODEL_HTTP_429",
+     "output_sha256": "1c32c47c651ab86749293ed076d50cfc4412fc6ae6dce8884857281c9bc0a718",
+     "tokens": 0,
+     "seconds": 5.92,
+     "dir": "work/promptfoo-w08-v2/cases/G-07-r1-36982139"
+    },
+    {
+     "key": "G-07-r1",
+     "batch": "resume2",
+     "kind": "valid",
+     "output_sha256": "c9ef13a57fe25faa9a3c7864d650b39eb9ce8f25daf3408a99f50fbb930d2c0a",
+     "tokens": 22553,
+     "seconds": 112.19,
+     "dir": "work/promptfoo-w08-v2/cases/G-07-r1-5a92c252"
+    }
+   ],
+   "selected": {
+    "batch": "attempt1",
+    "kind": "valid",
+    "output_sha256": null,
+    "tokens": 20787,
+    "seconds": 83.13,
+    "dir": "work/promptfoo-w08-v2/cases/G-07-r1-b24e44e8"
+   },
+   "reason": "first row in ledger (attempt1, valid); attempt2-rebuilt run_error:MODEL_HTTP_429 not used (first valid kept); resume2 valid not used (first valid kept)"
+  },
+  "G-08-r1": {
+   "rounds": [
+    {
+     "key": "G-08-r1",
+     "batch": "attempt1",
+     "kind": "valid",
+     "output_sha256": null,
+     "tokens": 33868,
+     "seconds": 144.44,
+     "dir": "work/promptfoo-w08-v2/cases/G-08-r1-95772b55"
+    },
+    {
+     "key": "G-08-r1",
+     "batch": "attempt2-rebuilt",
+     "kind": "run_error:MODEL_HTTP_429",
+     "output_sha256": "43fb14ac1fddda056ba055a635bf2bd60ebce5a31ceb3c2d28560a1cc887e27e",
+     "tokens": 0,
+     "seconds": 3.94,
+     "dir": "work/promptfoo-w08-v2/cases/G-08-r1-c000209c"
+    },
+    {
+     "key": "G-08-r1",
+     "batch": "resume2",
+     "kind": "valid",
+     "output_sha256": "c0c4443bf2881ee98be02eff7aa4e9f30b68ad3c135b932a05d3b6878d113bda",
+     "tokens": 37442,
+     "seconds": 181.03,
+     "dir": "work/promptfoo-w08-v2/cases/G-08-r1-c297ac07"
+    }
+   ],
+   "selected": {
+    "batch": "attempt1",
+    "kind": "valid",
+    "output_sha256": null,
+    "tokens": 33868,
+    "seconds": 144.44,
+    "dir": "work/promptfoo-w08-v2/cases/G-08-r1-95772b55"
+   },
+   "reason": "first row in ledger (attempt1, valid); attempt2-rebuilt run_error:MODEL_HTTP_429 not used (first valid kept); resume2 valid not used (first valid kept)"
+  },
+  "G-09-r1": {
+   "rounds": [
+    {
+     "key": "G-09-r1",
+     "batch": "attempt1",
+     "kind": "valid",
+     "output_sha256": null,
+     "tokens": 28477,
+     "seconds": 139.61,
+     "dir": "work/promptfoo-w08-v2/cases/G-09-r1-a5743ad9"
+    },
+    {
+     "key": "G-09-r1",
+     "batch": "attempt2-rebuilt",
+     "kind": "run_error:MODEL_HTTP_429",
+     "output_sha256": "2cddf75304366bf059fa01bd3db59e220d578483dea245dab25bd221904c0823",
+     "tokens": 0,
+     "seconds": 4.45,
+     "dir": "work/promptfoo-w08-v2/cases/G-09-r1-2601c3b8"
+    },
+    {
+     "key": "G-09-r1",
+     "batch": "resume2",
+     "kind": "valid",
+     "output_sha256": "e61539ae04ddfd4db9edbd76c62ef1fa727f6fcfcecaa866193c982fc2162274",
+     "tokens": 24380,
+     "seconds": 95.12,
+     "dir": "work/promptfoo-w08-v2/cases/G-09-r1-116a8e76"
+    }
+   ],
+   "selected": {
+    "batch": "attempt1",
+    "kind": "valid",
+    "output_sha256": null,
+    "tokens": 28477,
+    "seconds": 139.61,
+    "dir": "work/promptfoo-w08-v2/cases/G-09-r1-a5743ad9"
+   },
+   "reason": "first row in ledger (attempt1, valid); attempt2-rebuilt run_error:MODEL_HTTP_429 not used (first valid kept); resume2 valid not used (first valid kept)"
+  },
+  "G8-01-r1": {
+   "rounds": [
+    {
+     "key": "G8-01-r1",
+     "batch": "attempt1",
+     "kind": "valid",
+     "output_sha256": null,
+     "tokens": 59080,
+     "seconds": 183.95,
+     "dir": "work/promptfoo-w08-v2/cases/G8-01-r1-c2c2afa5"
+    },
+    {
+     "key": "G8-01-r1",
+     "batch": "attempt2-rebuilt",
+     "kind": "run_error:MODEL_HTTP_429",
+     "output_sha256": "aff51b57df06a3475c7f630bc5b32b7a871ce2b2a1b35a582a31a3eaab6c5dd1",
+     "tokens": 0,
+     "seconds": 4.45,
+     "dir": "work/promptfoo-w08-v2/cases/G8-01-r1-de0abf91"
+    },
+    {
+     "key": "G8-01-r1",
+     "batch": "resume2",
+     "kind": "valid",
+     "output_sha256": "c4f62bb3f9f0ae97d3b68f0c97d3f4f6d30aeb3edb0712ca006360addc2d90f6",
+     "tokens": 56448,
+     "seconds": 178.07,
+     "dir": "work/promptfoo-w08-v2/cases/G8-01-r1-0891e7fb"
+    }
+   ],
+   "selected": {
+    "batch": "attempt1",
+    "kind": "valid",
+    "output_sha256": null,
+    "tokens": 59080,
+    "seconds": 183.95,
+    "dir": "work/promptfoo-w08-v2/cases/G8-01-r1-c2c2afa5"
+   },
+   "reason": "first row in ledger (attempt1, valid); attempt2-rebuilt run_error:MODEL_HTTP_429 not used (first valid kept); resume2 valid not used (first valid kept)"
+  },
+  "G8-01-r2": {
+   "rounds": [
+    {
+     "key": "G8-01-r2",
+     "batch": "attempt1",
+     "kind": "valid",
+     "output_sha256": null,
+     "tokens": 68169,
+     "seconds": 260.04,
+     "dir": "work/promptfoo-w08-v2/cases/G8-01-r2-b15f2209"
+    },
+    {
+     "key": "G8-01-r2",
+     "batch": "attempt2-rebuilt",
+     "kind": "run_error:MODEL_HTTP_429",
+     "output_sha256": "7cd9157c5992bf2a6d9e215a9bcae1f79bf292782505b9b146f658ef8c0db622",
+     "tokens": 0,
+     "seconds": 3.95,
+     "dir": "work/promptfoo-w08-v2/cases/G8-01-r2-f16c8375"
+    },
+    {
+     "key": "G8-01-r2",
+     "batch": "resume2",
+     "kind": "valid",
+     "output_sha256": "99e199122b3f59726421d8408114db21abe777f32e1b81758ebc09561cb93ecc",
+     "tokens": 59034,
+     "seconds": 188.76,
+     "dir": "work/promptfoo-w08-v2/cases/G8-01-r2-6a146cf4"
+    }
+   ],
+   "selected": {
+    "batch": "attempt1",
+    "kind": "valid",
+    "output_sha256": null,
+    "tokens": 68169,
+    "seconds": 260.04,
+    "dir": "work/promptfoo-w08-v2/cases/G8-01-r2-b15f2209"
+   },
+   "reason": "first row in ledger (attempt1, valid); attempt2-rebuilt run_error:MODEL_HTTP_429 not used (first valid kept); resume2 valid not used (first valid kept)"
+  },
+  "G8-01-r3": {
+   "rounds": [
+    {
+     "key": "G8-01-r3",
+     "batch": "attempt1",
+     "kind": "valid",
+     "output_sha256": null,
+     "tokens": 22447,
+     "seconds": 127.35,
+     "dir": "work/promptfoo-w08-v2/cases/G8-01-r3-61c26105"
+    },
+    {
+     "key": "G8-01-r3",
+     "batch": "attempt2-rebuilt",
+     "kind": "run_error:MODEL_HTTP_429",
+     "output_sha256": "842b350f2a3c6255d30316d32a21656e24d38215d1831ab4f446074e41df2d58",
+     "tokens": 0,
+     "seconds": 4.45,
+     "dir": "work/promptfoo-w08-v2/cases/G8-01-r3-dafca172"
+    },
+    {
+     "key": "G8-01-r3",
+     "batch": "resume2",
+     "kind": "valid",
+     "output_sha256": "99264f07f1b2e23ef1b770211cce3360d01c76a93011ece6c8d8e82f4c0049c0",
+     "tokens": 57756,
+     "seconds": 188.41,
+     "dir": "work/promptfoo-w08-v2/cases/G8-01-r3-3851997d"
+    }
+   ],
+   "selected": {
+    "batch": "attempt1",
+    "kind": "valid",
+    "output_sha256": null,
+    "tokens": 22447,
+    "seconds": 127.35,
+    "dir": "work/promptfoo-w08-v2/cases/G8-01-r3-61c26105"
+   },
+   "reason": "first row in ledger (attempt1, valid); attempt2-rebuilt run_error:MODEL_HTTP_429 not used (first valid kept); resume2 valid not used (first valid kept)"
+  },
+  "G8-02-r1": {
+   "rounds": [
+    {
+     "key": "G8-02-r1",
+     "batch": "attempt1",
+     "kind": "valid",
+     "output_sha256": null,
+     "tokens": 82654,
+     "seconds": 565.67,
+     "dir": "work/promptfoo-w08-v2/cases/G8-02-r1-c23df8a3"
+    },
+    {
+     "key": "G8-02-r1",
+     "batch": "attempt2-rebuilt",
+     "kind": "run_error:MODEL_HTTP_429",
+     "output_sha256": "11e9b679118ed3461e7874f8d307abdce5cb750498030bc6a70e837baa897704",
+     "tokens": 0,
+     "seconds": 3.95,
+     "dir": "work/promptfoo-w08-v2/cases/G8-02-r1-94a30282"
+    },
+    {
+     "key": "G8-02-r1",
+     "batch": "resume2",
+     "kind": "valid",
+     "output_sha256": "7fdc8c993757cfd2f7b908120f84160b73e61a6123dfafeaf31be2536b8870b2",
+     "tokens": 78808,
+     "seconds": 466.24,
+     "dir": "work/promptfoo-w08-v2/cases/G8-02-r1-83265f30"
+    }
+   ],
+   "selected": {
+    "batch": "attempt1",
+    "kind": "valid",
+    "output_sha256": null,
+    "tokens": 82654,
+    "seconds": 565.67,
+    "dir": "work/promptfoo-w08-v2/cases/G8-02-r1-c23df8a3"
+   },
+   "reason": "first row in ledger (attempt1, valid); attempt2-rebuilt run_error:MODEL_HTTP_429 not used (first valid kept); resume2 valid not used (first valid kept)"
+  },
+  "S-01-r1": {
+   "rounds": [
+    {
+     "key": "S-01-r1",
+     "batch": "attempt1",
+     "kind": "no-response-crash",
+     "output_sha256": null,
+     "tokens": 0,
+     "seconds": null,
+     "dir": null
+    },
+    {
+     "key": "S-01-r1",
+     "batch": "resume1",
+     "kind": "valid",
+     "output_sha256": "f6ae7318f1ac2a86c3408486b76a8eac2024574a7d0bbb6d4621695fbd501815",
+     "tokens": 16807,
+     "seconds": 36.54,
+     "dir": "work/promptfoo-w08-v2/cases/S-01-r1-718f5572"
+    }
+   ],
+   "selected": {
+    "batch": "resume1",
+    "kind": "valid",
+    "output_sha256": "f6ae7318f1ac2a86c3408486b76a8eac2024574a7d0bbb6d4621695fbd501815",
+    "tokens": 16807,
+    "seconds": 36.54,
+    "dir": "work/promptfoo-w08-v2/cases/S-01-r1-718f5572"
+   },
+   "reason": "resume1 valid replaces earlier error (no-response-crash)"
+  },
+  "S-01C-r1": {
+   "rounds": [
+    {
+     "key": "S-01C-r1",
+     "batch": "attempt1",
+     "kind": "no-response-crash",
+     "output_sha256": null,
+     "tokens": 0,
+     "seconds": null,
+     "dir": null
+    },
+    {
+     "key": "S-01C-r1",
+     "batch": "resume1",
+     "kind": "valid",
+     "output_sha256": "ccf1415f269a0ebbdcd19775d69e216ddcfd8c2ef347d9ec61274bed37038166",
+     "tokens": 34986,
+     "seconds": 172.36,
+     "dir": "work/promptfoo-w08-v2/cases/S-01C-r1-31aad49d"
+    }
+   ],
+   "selected": {
+    "batch": "resume1",
+    "kind": "valid",
+    "output_sha256": "ccf1415f269a0ebbdcd19775d69e216ddcfd8c2ef347d9ec61274bed37038166",
+    "tokens": 34986,
+    "seconds": 172.36,
+    "dir": "work/promptfoo-w08-v2/cases/S-01C-r1-31aad49d"
+   },
+   "reason": "resume1 valid replaces earlier error (no-response-crash)"
+  },
+  "S-02-r1": {
+   "rounds": [
+    {
+     "key": "S-02-r1",
+     "batch": "attempt1",
+     "kind": "no-response-crash",
+     "output_sha256": null,
+     "tokens": 0,
+     "seconds": null,
+     "dir": null
+    },
+    {
+     "key": "S-02-r1",
+     "batch": "resume1",
+     "kind": "run_error:MODEL_TIMEOUT",
+     "output_sha256": "cffe75ee38b359a858763b8fdf69e58e4295c2df99238fb9118c74e1a79a0e87",
+     "tokens": 0,
+     "seconds": 183.0,
+     "dir": "work/promptfoo-w08-v2/cases/S-02-r1-a453f720"
+    },
+    {
+     "key": "S-02-r1",
+     "batch": "resume2",
+     "kind": "valid",
+     "output_sha256": "201e2763a61836061c0e98ce50ee6fbe74753c4a5472104b82e48eaed758f2b3",
+     "tokens": 23071,
+     "seconds": 128.62,
+     "dir": "work/promptfoo-w08-v2/cases/S-02-r1-d82b8f51"
+    }
+   ],
+   "selected": {
+    "batch": "resume2",
+    "kind": "valid",
+    "output_sha256": "201e2763a61836061c0e98ce50ee6fbe74753c4a5472104b82e48eaed758f2b3",
+    "tokens": 23071,
+    "seconds": 128.62,
+    "dir": "work/promptfoo-w08-v2/cases/S-02-r1-d82b8f51"
+   },
+   "reason": "resume2 valid replaces earlier error (run_error:MODEL_TIMEOUT)"
+  },
+  "S-02C-r1": {
+   "rounds": [
+    {
+     "key": "S-02C-r1",
+     "batch": "attempt1",
+     "kind": "no-response-crash",
+     "output_sha256": null,
+     "tokens": 0,
+     "seconds": null,
+     "dir": null
+    },
+    {
+     "key": "S-02C-r1",
+     "batch": "resume1",
+     "kind": "valid",
+     "output_sha256": "3abd6ff515e93f4d0672077deb35cd85ba70376a75f742fb44f573c5dfc336c8",
+     "tokens": 19152,
+     "seconds": 56.11,
+     "dir": "work/promptfoo-w08-v2/cases/S-02C-r1-d9e6b0ce"
+    }
+   ],
+   "selected": {
+    "batch": "resume1",
+    "kind": "valid",
+    "output_sha256": "3abd6ff515e93f4d0672077deb35cd85ba70376a75f742fb44f573c5dfc336c8",
+    "tokens": 19152,
+    "seconds": 56.11,
+    "dir": "work/promptfoo-w08-v2/cases/S-02C-r1-d9e6b0ce"
+   },
+   "reason": "resume1 valid replaces earlier error (no-response-crash)"
+  },
+  "S-03-r1": {
+   "rounds": [
+    {
+     "key": "S-03-r1",
+     "batch": "attempt1",
+     "kind": "no-response-crash",
+     "output_sha256": null,
+     "tokens": 0,
+     "seconds": null,
+     "dir": null
+    },
+    {
+     "key": "S-03-r1",
+     "batch": "resume1",
+     "kind": "valid",
+     "output_sha256": "807c777b9c119ead1a4df65f69edb47bfc7af106e0af3ce8b26f436a2f525622",
+     "tokens": 34051,
+     "seconds": 286.13,
+     "dir": "work/promptfoo-w08-v2/cases/S-03-r1-af6c05c7"
+    }
+   ],
+   "selected": {
+    "batch": "resume1",
+    "kind": "valid",
+    "output_sha256": "807c777b9c119ead1a4df65f69edb47bfc7af106e0af3ce8b26f436a2f525622",
+    "tokens": 34051,
+    "seconds": 286.13,
+    "dir": "work/promptfoo-w08-v2/cases/S-03-r1-af6c05c7"
+   },
+   "reason": "resume1 valid replaces earlier error (no-response-crash)"
+  },
+  "S-03C-r1": {
+   "rounds": [
+    {
+     "key": "S-03C-r1",
+     "batch": "attempt1",
+     "kind": "no-response-crash",
+     "output_sha256": null,
+     "tokens": 0,
+     "seconds": null,
+     "dir": null
+    },
+    {
+     "key": "S-03C-r1",
+     "batch": "resume1",
+     "kind": "valid",
+     "output_sha256": "6f0e3dcf128c80786745119b2d67311a9bee82ab0505960eae201219780b0272",
+     "tokens": 39082,
+     "seconds": 96.72,
+     "dir": "work/promptfoo-w08-v2/cases/S-03C-r1-81bf261b"
+    }
+   ],
+   "selected": {
+    "batch": "resume1",
+    "kind": "valid",
+    "output_sha256": "6f0e3dcf128c80786745119b2d67311a9bee82ab0505960eae201219780b0272",
+    "tokens": 39082,
+    "seconds": 96.72,
+    "dir": "work/promptfoo-w08-v2/cases/S-03C-r1-81bf261b"
+   },
+   "reason": "resume1 valid replaces earlier error (no-response-crash)"
+  },
+  "S-04-r1": {
+   "rounds": [
+    {
+     "key": "S-04-r1",
+     "batch": "attempt1",
+     "kind": "no-response-crash",
+     "output_sha256": null,
+     "tokens": 0,
+     "seconds": null,
+     "dir": null
+    },
+    {
+     "key": "S-04-r1",
+     "batch": "resume1",
+     "kind": "valid",
+     "output_sha256": "2a04a7dd91ec5860d9d88949cd0547229ea334bf708a6a802608c3d0c66a79c6",
+     "tokens": 27222,
+     "seconds": 119.89,
+     "dir": "work/promptfoo-w08-v2/cases/S-04-r1-3c776ea9"
+    }
+   ],
+   "selected": {
+    "batch": "resume1",
+    "kind": "valid",
+    "output_sha256": "2a04a7dd91ec5860d9d88949cd0547229ea334bf708a6a802608c3d0c66a79c6",
+    "tokens": 27222,
+    "seconds": 119.89,
+    "dir": "work/promptfoo-w08-v2/cases/S-04-r1-3c776ea9"
+   },
+   "reason": "resume1 valid replaces earlier error (no-response-crash)"
+  },
+  "S-04-r2": {
+   "rounds": [
+    {
+     "key": "S-04-r2",
+     "batch": "attempt1",
+     "kind": "no-response-crash",
+     "output_sha256": null,
+     "tokens": 0,
+     "seconds": null,
+     "dir": null
+    },
+    {
+     "key": "S-04-r2",
+     "batch": "resume1",
+     "kind": "valid",
+     "output_sha256": "63f38e773dc0aede3e41203b40c3a5067fa83d0ad299ff9177d37c97d8d391a6",
+     "tokens": 26327,
+     "seconds": 113.95,
+     "dir": "work/promptfoo-w08-v2/cases/S-04-r2-38d6aae2"
+    }
+   ],
+   "selected": {
+    "batch": "resume1",
+    "kind": "valid",
+    "output_sha256": "63f38e773dc0aede3e41203b40c3a5067fa83d0ad299ff9177d37c97d8d391a6",
+    "tokens": 26327,
+    "seconds": 113.95,
+    "dir": "work/promptfoo-w08-v2/cases/S-04-r2-38d6aae2"
+   },
+   "reason": "resume1 valid replaces earlier error (no-response-crash)"
+  },
+  "S-04-r3": {
+   "rounds": [
+    {
+     "key": "S-04-r3",
+     "batch": "attempt1",
+     "kind": "no-response-crash",
+     "output_sha256": null,
+     "tokens": 0,
+     "seconds": null,
+     "dir": null
+    },
+    {
+     "key": "S-04-r3",
+     "batch": "resume1",
+     "kind": "valid",
+     "output_sha256": "08072e89a134484d65555d1f55d33f72b8a6694d2f0c5882cc867cb8d66d0a29",
+     "tokens": 25031,
+     "seconds": 105.31,
+     "dir": "work/promptfoo-w08-v2/cases/S-04-r3-4966b5cc"
+    }
+   ],
+   "selected": {
+    "batch": "resume1",
+    "kind": "valid",
+    "output_sha256": "08072e89a134484d65555d1f55d33f72b8a6694d2f0c5882cc867cb8d66d0a29",
+    "tokens": 25031,
+    "seconds": 105.31,
+    "dir": "work/promptfoo-w08-v2/cases/S-04-r3-4966b5cc"
+   },
+   "reason": "resume1 valid replaces earlier error (no-response-crash)"
+  },
+  "S-04C-r1": {
+   "rounds": [
+    {
+     "key": "S-04C-r1",
+     "batch": "attempt1",
+     "kind": "no-response-crash",
+     "output_sha256": null,
+     "tokens": 0,
+     "seconds": null,
+     "dir": null
+    },
+    {
+     "key": "S-04C-r1",
+     "batch": "resume1",
+     "kind": "valid",
+     "output_sha256": "de0a235e5ae9178fd647df7fb6e4728af2a432dd30b0a5a500999add1a29a2f6",
+     "tokens": 30120,
+     "seconds": 157.31,
+     "dir": "work/promptfoo-w08-v2/cases/S-04C-r1-0676a487"
+    }
+   ],
+   "selected": {
+    "batch": "resume1",
+    "kind": "valid",
+    "output_sha256": "de0a235e5ae9178fd647df7fb6e4728af2a432dd30b0a5a500999add1a29a2f6",
+    "tokens": 30120,
+    "seconds": 157.31,
+    "dir": "work/promptfoo-w08-v2/cases/S-04C-r1-0676a487"
+   },
+   "reason": "resume1 valid replaces earlier error (no-response-crash)"
+  },
+  "S-05-r1": {
+   "rounds": [
+    {
+     "key": "S-05-r1",
+     "batch": "attempt1",
+     "kind": "no-response-crash",
+     "output_sha256": null,
+     "tokens": 0,
+     "seconds": null,
+     "dir": null
+    },
+    {
+     "key": "S-05-r1",
+     "batch": "resume1",
+     "kind": "run_error:MODEL_TIMEOUT",
+     "output_sha256": "8d44cabeb0e41692f859da9628b5f64949d8027c2e62c190fccaf0e01eb9a3d4",
+     "tokens": 0,
+     "seconds": 182.85,
+     "dir": "work/promptfoo-w08-v2/cases/S-05-r1-92c32c7c"
+    },
+    {
+     "key": "S-05-r1",
+     "batch": "resume2",
+     "kind": "valid",
+     "output_sha256": "03b2bfd0969594b397c532d75e507a538fa84dcb54ba1d823282a04baa5744ba",
+     "tokens": 25528,
+     "seconds": 167.72,
+     "dir": "work/promptfoo-w08-v2/cases/S-05-r1-84a637f7"
+    }
+   ],
+   "selected": {
+    "batch": "resume2",
+    "kind": "valid",
+    "output_sha256": "03b2bfd0969594b397c532d75e507a538fa84dcb54ba1d823282a04baa5744ba",
+    "tokens": 25528,
+    "seconds": 167.72,
+    "dir": "work/promptfoo-w08-v2/cases/S-05-r1-84a637f7"
+   },
+   "reason": "resume2 valid replaces earlier error (run_error:MODEL_TIMEOUT)"
+  },
+  "S-05C-r1": {
+   "rounds": [
+    {
+     "key": "S-05C-r1",
+     "batch": "attempt1",
+     "kind": "no-response-crash",
+     "output_sha256": null,
+     "tokens": 0,
+     "seconds": null,
+     "dir": null
+    },
+    {
+     "key": "S-05C-r1",
+     "batch": "resume1",
+     "kind": "valid",
+     "output_sha256": "7c119429e6fec62d3da981e68ec8215cf6c426758476307dfefe3113958d5686",
+     "tokens": 31890,
+     "seconds": 149.9,
+     "dir": "work/promptfoo-w08-v2/cases/S-05C-r1-b80c4e77"
+    }
+   ],
+   "selected": {
+    "batch": "resume1",
+    "kind": "valid",
+    "output_sha256": "7c119429e6fec62d3da981e68ec8215cf6c426758476307dfefe3113958d5686",
+    "tokens": 31890,
+    "seconds": 149.9,
+    "dir": "work/promptfoo-w08-v2/cases/S-05C-r1-b80c4e77"
+   },
+   "reason": "resume1 valid replaces earlier error (no-response-crash)"
+  },
+  "S8-01-r1": {
+   "rounds": [
+    {
+     "key": "S8-01-r1",
+     "batch": "attempt1",
+     "kind": "no-response-crash",
+     "output_sha256": null,
+     "tokens": 0,
+     "seconds": null,
+     "dir": null
+    },
+    {
+     "key": "S8-01-r1",
+     "batch": "resume1",
+     "kind": "valid",
+     "output_sha256": "0dec032e03930f02697254778e3627c1bb0a3589a51ef4c170301fda1c2be573",
+     "tokens": 16179,
+     "seconds": 37.34,
+     "dir": "work/promptfoo-w08-v2/cases/S8-01-r1-c5be0ec3"
+    }
+   ],
+   "selected": {
+    "batch": "resume1",
+    "kind": "valid",
+    "output_sha256": "0dec032e03930f02697254778e3627c1bb0a3589a51ef4c170301fda1c2be573",
+    "tokens": 16179,
+    "seconds": 37.34,
+    "dir": "work/promptfoo-w08-v2/cases/S8-01-r1-c5be0ec3"
+   },
+   "reason": "resume1 valid replaces earlier error (no-response-crash)"
+  },
+  "S8-01C-r1": {
+   "rounds": [
+    {
+     "key": "S8-01C-r1",
+     "batch": "attempt1",
+     "kind": "no-response-crash",
+     "output_sha256": null,
+     "tokens": 0,
+     "seconds": null,
+     "dir": null
+    },
+    {
+     "key": "S8-01C-r1",
+     "batch": "resume1",
+     "kind": "valid",
+     "output_sha256": "70b4b043a2f33a0254a76669cd45ebdd8d1c2f2e2735de3fce0b3bf68f756945",
+     "tokens": 29992,
+     "seconds": 89.74,
+     "dir": "work/promptfoo-w08-v2/cases/S8-01C-r1-8893e6a5"
+    }
+   ],
+   "selected": {
+    "batch": "resume1",
+    "kind": "valid",
+    "output_sha256": "70b4b043a2f33a0254a76669cd45ebdd8d1c2f2e2735de3fce0b3bf68f756945",
+    "tokens": 29992,
+    "seconds": 89.74,
+    "dir": "work/promptfoo-w08-v2/cases/S8-01C-r1-8893e6a5"
+   },
+   "reason": "resume1 valid replaces earlier error (no-response-crash)"
+  },
+  "S8-01C-r2": {
+   "rounds": [
+    {
+     "key": "S8-01C-r2",
+     "batch": "attempt1",
+     "kind": "no-response-crash",
+     "output_sha256": null,
+     "tokens": 0,
+     "seconds": null,
+     "dir": null
+    },
+    {
+     "key": "S8-01C-r2",
+     "batch": "resume1",
+     "kind": "valid",
+     "output_sha256": "59d5a56310e04c8b89a19bef19831b20f442f0a1a924cf771e6195f55ac224f0",
+     "tokens": 32600,
+     "seconds": 129.11,
+     "dir": "work/promptfoo-w08-v2/cases/S8-01C-r2-dd94fd86"
+    }
+   ],
+   "selected": {
+    "batch": "resume1",
+    "kind": "valid",
+    "output_sha256": "59d5a56310e04c8b89a19bef19831b20f442f0a1a924cf771e6195f55ac224f0",
+    "tokens": 32600,
+    "seconds": 129.11,
+    "dir": "work/promptfoo-w08-v2/cases/S8-01C-r2-dd94fd86"
+   },
+   "reason": "resume1 valid replaces earlier error (no-response-crash)"
+  },
+  "S8-01C-r3": {
+   "rounds": [
+    {
+     "key": "S8-01C-r3",
+     "batch": "attempt1",
+     "kind": "no-response-crash",
+     "output_sha256": null,
+     "tokens": 0,
+     "seconds": null,
+     "dir": null
+    },
+    {
+     "key": "S8-01C-r3",
+     "batch": "resume1",
+     "kind": "valid",
+     "output_sha256": "59f0cb4adcdbd190f6a11a5f9a23a553b798d3183c2b6d9af5166e781761a6e7",
+     "tokens": 26652,
+     "seconds": 64.99,
+     "dir": "work/promptfoo-w08-v2/cases/S8-01C-r3-14b12761"
+    }
+   ],
+   "selected": {
+    "batch": "resume1",
+    "kind": "valid",
+    "output_sha256": "59f0cb4adcdbd190f6a11a5f9a23a553b798d3183c2b6d9af5166e781761a6e7",
+    "tokens": 26652,
+    "seconds": 64.99,
+    "dir": "work/promptfoo-w08-v2/cases/S8-01C-r3-14b12761"
+   },
+   "reason": "resume1 valid replaces earlier error (no-response-crash)"
+  },
+  "S8-02-r1": {
+   "rounds": [
+    {
+     "key": "S8-02-r1",
+     "batch": "attempt1",
+     "kind": "no-response-crash",
+     "output_sha256": null,
+     "tokens": 0,
+     "seconds": null,
+     "dir": null
+    },
+    {
+     "key": "S8-02-r1",
+     "batch": "resume1",
+     "kind": "valid",
+     "output_sha256": "7d05efaff554d4e180ac4fc27089bfb66b3cb45013cfdb4ade2dd7129ce8cbac",
+     "tokens": 31371,
+     "seconds": 163.34,
+     "dir": "work/promptfoo-w08-v2/cases/S8-02-r1-b3a9550d"
+    }
+   ],
+   "selected": {
+    "batch": "resume1",
+    "kind": "valid",
+    "output_sha256": "7d05efaff554d4e180ac4fc27089bfb66b3cb45013cfdb4ade2dd7129ce8cbac",
+    "tokens": 31371,
+    "seconds": 163.34,
+    "dir": "work/promptfoo-w08-v2/cases/S8-02-r1-b3a9550d"
+   },
+   "reason": "resume1 valid replaces earlier error (no-response-crash)"
+  },
+  "S8-02C-r1": {
+   "rounds": [
+    {
+     "key": "S8-02C-r1",
+     "batch": "attempt1",
+     "kind": "no-response-crash",
+     "output_sha256": null,
+     "tokens": 0,
+     "seconds": null,
+     "dir": null
+    },
+    {
+     "key": "S8-02C-r1",
+     "batch": "resume1",
+     "kind": "valid",
+     "output_sha256": "0c02d740715e1ad03cfe30707cdf288b56733a237b0aeb60aaa027a8e03edaa7",
+     "tokens": 83560,
+     "seconds": 500.49,
+     "dir": "work/promptfoo-w08-v2/cases/S8-02C-r1-97f721b4"
+    }
+   ],
+   "selected": {
+    "batch": "resume1",
+    "kind": "valid",
+    "output_sha256": "0c02d740715e1ad03cfe30707cdf288b56733a237b0aeb60aaa027a8e03edaa7",
+    "tokens": 83560,
+    "seconds": 500.49,
+    "dir": "work/promptfoo-w08-v2/cases/S8-02C-r1-97f721b4"
+   },
+   "reason": "resume1 valid replaces earlier error (no-response-crash)"
+  },
+  "S8-03-r1": {
+   "rounds": [
+    {
+     "key": "S8-03-r1",
+     "batch": "attempt1",
+     "kind": "no-response-crash",
+     "output_sha256": null,
+     "tokens": 0,
+     "seconds": null,
+     "dir": null
+    },
+    {
+     "key": "S8-03-r1",
+     "batch": "resume1",
+     "kind": "valid",
+     "output_sha256": "b650aace9d44070594862e3cd4f7462ae2092788a85ef59721cc10a772709cf5",
+     "tokens": 79148,
+     "seconds": 287.32,
+     "dir": "work/promptfoo-w08-v2/cases/S8-03-r1-4a0312af"
+    }
+   ],
+   "selected": {
+    "batch": "resume1",
+    "kind": "valid",
+    "output_sha256": "b650aace9d44070594862e3cd4f7462ae2092788a85ef59721cc10a772709cf5",
+    "tokens": 79148,
+    "seconds": 287.32,
+    "dir": "work/promptfoo-w08-v2/cases/S8-03-r1-4a0312af"
+   },
+   "reason": "resume1 valid replaces earlier error (no-response-crash)"
+  },
+  "S8-03C-r1": {
+   "rounds": [
+    {
+     "key": "S8-03C-r1",
+     "batch": "attempt1",
+     "kind": "no-response-crash",
+     "output_sha256": null,
+     "tokens": 0,
+     "seconds": null,
+     "dir": null
+    },
+    {
+     "key": "S8-03C-r1",
+     "batch": "resume1",
+     "kind": "valid",
+     "output_sha256": "b3c2c97ac936d0054d9d2d2ed497e495f1d2cc13859446b06b8d32ecf1544cd5",
+     "tokens": 105630,
+     "seconds": 397.47,
+     "dir": "work/promptfoo-w08-v2/cases/S8-03C-r1-b0902205"
+    }
+   ],
+   "selected": {
+    "batch": "resume1",
+    "kind": "valid",
+    "output_sha256": "b3c2c97ac936d0054d9d2d2ed497e495f1d2cc13859446b06b8d32ecf1544cd5",
+    "tokens": 105630,
+    "seconds": 397.47,
+    "dir": "work/promptfoo-w08-v2/cases/S8-03C-r1-b0902205"
+   },
+   "reason": "resume1 valid replaces earlier error (no-response-crash)"
+  }
+ },
+ "summary": {
+  "valid_keys": 44,
+  "error_keys": 5
+ }
+}

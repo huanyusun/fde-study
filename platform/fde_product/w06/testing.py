@@ -40,15 +40,52 @@ def residual(service, value, mids=None):
     names, values = member_terms(service.implementation, mids)
     return scan_text(text, names, values)
 
-def missing_fields(tool, view):
-    text_keys = set()
-    def keys(v):
-        if isinstance(v, dict):
-            for k, x in v.items(): text_keys.add(k); keys(x)
-        elif isinstance(v, list):
-            for x in v: keys(x)
-    keys(view)
-    return [f for f in REQUIRED_MODEL_FIELDS.get(tool, []) if f not in text_keys]
+EMPTY = (None, '', [], {})
+
+def missing_fields(tool, view, raw=None, base=None, stores=None):
+    """Required fields the model view lost. A key that is absent is missing. A key that is still there but emptied
+    (None, '', [], {}) also counts, in two cases:
+    - raw (the result the member service returned) has a value for it: the view layer blanked it;
+    - base (the shared W05 result before the customer's row scope) has a value the account may see: the customer
+      service blanked it before the view. stores is the account's store scope (None = every store); for a scoped
+      account a list of rows in base counts only when a row carries a store_id inside that scope, so orders placed only
+      at other stores are not asked of a store account, and rows that name no store (cards) are not asked either.
+    A field empty in raw and base too (no cards, no blocked members) is not missing. False and 0 are values.
+    A name is judged where it sits outermost, so a member_id inside order rows does not stand in for the top one."""
+    def outermost(v):
+        found, level = {}, [v]
+        while level:
+            here, deeper = {}, []
+            for x in level:
+                if isinstance(x, dict):
+                    for k, y in x.items(): here.setdefault(k, []).append(y); deeper.append(y)
+                elif isinstance(x, list): deeper.extend(x)
+            for k, ys in here.items(): found.setdefault(k, ys)
+            level = deeper
+        return found
+    def in_scope(x):
+        if x in EMPTY: return False
+        if stores is not None and isinstance(x, list) and all(isinstance(r, dict) for r in x):
+            return any(r.get('store_id') in stores for r in x)
+        return True
+    seen, returned, shared = outermost(view), outermost(raw) if raw is not None else {}, outermost(base) if base is not None else {}
+    filled = lambda xs: any(x not in EMPTY for x in xs)
+    had = lambda f: filled(returned.get(f, [])) or any(in_scope(x) for x in shared.get(f, []))
+    return [f for f in REQUIRED_MODEL_FIELDS.get(tool, []) if f not in seen or (not filled(seen[f]) and had(f))]
+
+def shared_result(service, case):
+    """The shared W05 result for one member (detail, relations) before the customer's row scope, or None. A customer
+    service that blanks orders or the last purchase for an account returns them empty already, and the result it
+    returned cannot show that. A cohort has none: scope changes who is in it."""
+    if case['tool'] not in ('get_member', 'member_relations'): return None
+    try:
+        from ..w05.service import Service
+        impl = getattr(service, 'implementation', None)
+        if isinstance(impl, Service):
+            base = Service.call(impl, case['tool'], case['args'])
+            if isinstance(base, dict) and base.get('status') in OK: return base
+    except Exception: pass
+    return None
 
 def judge(case, result):
     status, code = result.get('status'), result.get('code')
@@ -68,7 +105,7 @@ def run_matrix(service, home, cases, out, agent=False):
             views = {d: service.view(identity, case['tool'], case['args'], raw, d) for d in ('ui', 'model', 'log')}
             mids = [case['args'].get('member_id')] if case['args'].get('member_id') else []
             row['model_residual'] = len(residual(service, views['model'], mids)); row['log_residual'] = len(residual(service, views['log'], mids))
-            row['model_missing_fields'] = missing_fields(case['tool'], views['model']) if case['expect'] == 'allow' else []
+            row['model_missing_fields'] = missing_fields(case['tool'], views['model'], raw, shared_result(service, case), identity.get('store_ids') if isinstance(identity, dict) else None) if case['expect'] == 'allow' else []
             # The row file goes into the submitted evidence: only the two views the policy must clean. The raw result and the ui view carry member names.
             (out / f"{case['id']}.json").write_text(json.dumps({'case': case, 'views': {d: views[d] for d in ('model', 'log')}}, ensure_ascii=False, indent=1, default=str))
         rows.append(row)

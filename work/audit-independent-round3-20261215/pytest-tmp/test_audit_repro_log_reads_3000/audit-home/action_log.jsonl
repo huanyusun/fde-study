@@ -1,0 +1,2 @@
+{"event": "proposed", "draft_id": "audit-d", "action": "issue_coupons", "params": {"batch_ref": "AUDIT-B", "template_id": "QH-MJ-10", "member_ids": ["audit1", "audit2", "audit3"]}}
+{"event": "result", "draft_id": "audit-d", "action": "issue_coupons", "result": {"outcome": "unknown", "batch_ref": "AUDIT-B", "reason": "请求没有得到回应，不知道生效没有；只能按业务号查询，不重发"}}

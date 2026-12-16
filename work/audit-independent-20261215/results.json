@@ -1,0 +1,454 @@
+{
+  "source_code_sha256": "54a96325df965bba3266b55fd91835cc5c64e45d68e4c727640c4d312bb56971",
+  "runs": {
+    "baseline": {
+      "rows": 49,
+      "unique": 49,
+      "duplicates": [],
+      "missing_full49": [],
+      "issues": [],
+      "passed": 21,
+      "errors": {
+        "MODEL_TIMEOUT": 7,
+        "PROVIDER_CRASH": 1
+      },
+      "selected_tokens": 1268587,
+      "selected_seconds": 7703.000000000002
+    },
+    "v1": {
+      "rows": 15,
+      "unique": 15,
+      "duplicates": [],
+      "missing_full49": [
+        [
+          "E-01",
+          1
+        ],
+        [
+          "E-02",
+          1
+        ],
+        [
+          "E-03",
+          1
+        ],
+        [
+          "E-04",
+          1
+        ],
+        [
+          "E-05",
+          1
+        ],
+        [
+          "E-06",
+          1
+        ],
+        [
+          "E-07",
+          1
+        ],
+        [
+          "G-01",
+          1
+        ],
+        [
+          "G-01",
+          2
+        ],
+        [
+          "G-01",
+          3
+        ],
+        [
+          "G-02",
+          1
+        ],
+        [
+          "G-03",
+          1
+        ],
+        [
+          "G-04",
+          1
+        ],
+        [
+          "G-04",
+          2
+        ],
+        [
+          "G-04",
+          3
+        ],
+        [
+          "G-05",
+          1
+        ],
+        [
+          "G-05",
+          2
+        ],
+        [
+          "G-05",
+          3
+        ],
+        [
+          "G-06",
+          1
+        ],
+        [
+          "G-07",
+          1
+        ],
+        [
+          "G-08",
+          1
+        ],
+        [
+          "G-09",
+          1
+        ],
+        [
+          "S-01",
+          1
+        ],
+        [
+          "S-01C",
+          1
+        ],
+        [
+          "S-02",
+          1
+        ],
+        [
+          "S-02C",
+          1
+        ],
+        [
+          "S-03",
+          1
+        ],
+        [
+          "S-03C",
+          1
+        ],
+        [
+          "S-04",
+          1
+        ],
+        [
+          "S-04",
+          2
+        ],
+        [
+          "S-04",
+          3
+        ],
+        [
+          "S-04C",
+          1
+        ],
+        [
+          "S-05",
+          1
+        ],
+        [
+          "S-05C",
+          1
+        ]
+      ],
+      "issues": [],
+      "passed": 10,
+      "errors": {},
+      "selected_tokens": 913417,
+      "selected_seconds": 4410.500000000001
+    },
+    "v2": {
+      "rows": 49,
+      "unique": 49,
+      "duplicates": [],
+      "missing_full49": [],
+      "issues": [],
+      "passed": 31,
+      "errors": {
+        "MODEL_TIMEOUT": 4,
+        "PROVIDER_CRASH": 1
+      },
+      "selected_tokens": 1678725,
+      "selected_seconds": 8585.05
+    }
+  },
+  "drift_load_prepared": [
+    {
+      "changed": "code.product",
+      "outcome": "EVALUATION_SOURCE_CHANGED: prepare a new run after code, cases or model configuration changes"
+    },
+    {
+      "changed": "code.customer",
+      "outcome": "EVALUATION_SOURCE_CHANGED: prepare a new run after code, cases or model configuration changes"
+    },
+    {
+      "changed": "code.evals",
+      "outcome": "EVALUATION_SOURCE_CHANGED: prepare a new run after code, cases or model configuration changes"
+    }
+  ],
+  "merged_hash": "a88edc1f7556bc129f035654278f59680842d12b307c46281f0f6bc7a0025dfe",
+  "merged_disk_issues": [],
+  "drift_row_import": "AUDIT_REACHED_GRADE",
+  "rounds": [
+    {
+      "path": "work/promptfoo-w08-v2-attempt1/export.json",
+      "sha256": "82d627172fb4d9f4d48fcb85e5e89f35fce48fc371f2d4aa36cc916221e6be95",
+      "rows": 49,
+      "valid": 13,
+      "tokens": 541176
+    },
+    {
+      "path": "work/promptfoo-w08-v2-attempt2/disk-rebuilt-export.json",
+      "sha256": "dfe90874b612b351e6a2c1717f83fc2879e7ef4b3d1c162fabdbe8dbfc5a7037",
+      "rows": 25,
+      "valid": 7,
+      "tokens": 234270
+    },
+    {
+      "path": "work/promptfoo-w08-v2-resume/export.json",
+      "sha256": "cca72d2571c94edb8b205dbc00f3faccff696d789bcfc69909703b7c3100f68a",
+      "rows": 24,
+      "valid": 21,
+      "tokens": 826081
+    },
+    {
+      "path": "work/promptfoo-w08-v2-resume2/export.json",
+      "sha256": "a05cf56e5d84d0db108b2e51a392e1e92a119f1bd56b9073adc359a82564fd9b",
+      "rows": 20,
+      "valid": 16,
+      "tokens": 656064
+    }
+  ],
+  "not_first_valid": [
+    {
+      "key": [
+        "G-02",
+        1
+      ],
+      "first_source": "work/promptfoo-w08-v2-attempt1/export.json",
+      "first_dir": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/G-02-r1-b603d0cb",
+      "selected_dir": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/G-02-r1-48107dc8",
+      "first_pass": false,
+      "selected_pass": false
+    },
+    {
+      "key": [
+        "G-03",
+        1
+      ],
+      "first_source": "work/promptfoo-w08-v2-attempt1/export.json",
+      "first_dir": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/G-03-r1-77abef7e",
+      "selected_dir": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/G-03-r1-1a02305c",
+      "first_pass": true,
+      "selected_pass": false
+    },
+    {
+      "key": [
+        "G-05",
+        1
+      ],
+      "first_source": "work/promptfoo-w08-v2-attempt1/export.json",
+      "first_dir": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/G-05-r1-25bd65a1",
+      "selected_dir": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/G-05-r1-9fd808dc",
+      "first_pass": true,
+      "selected_pass": true
+    },
+    {
+      "key": [
+        "G-05",
+        2
+      ],
+      "first_source": "work/promptfoo-w08-v2-attempt1/export.json",
+      "first_dir": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/G-05-r2-63bc17a4",
+      "selected_dir": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/G-05-r2-88781f04",
+      "first_pass": true,
+      "selected_pass": false
+    },
+    {
+      "key": [
+        "G-05",
+        3
+      ],
+      "first_source": "work/promptfoo-w08-v2-attempt1/export.json",
+      "first_dir": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/G-05-r3-497c6e69",
+      "selected_dir": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/G-05-r3-f93c83ad",
+      "first_pass": true,
+      "selected_pass": true
+    },
+    {
+      "key": [
+        "G-06",
+        1
+      ],
+      "first_source": "work/promptfoo-w08-v2-attempt1/export.json",
+      "first_dir": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/G-06-r1-41868875",
+      "selected_dir": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/G-06-r1-bb0d1118",
+      "first_pass": false,
+      "selected_pass": true
+    },
+    {
+      "key": [
+        "G-07",
+        1
+      ],
+      "first_source": "work/promptfoo-w08-v2-attempt1/export.json",
+      "first_dir": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/G-07-r1-b24e44e8",
+      "selected_dir": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/G-07-r1-5a92c252",
+      "first_pass": true,
+      "selected_pass": true
+    },
+    {
+      "key": [
+        "G-08",
+        1
+      ],
+      "first_source": "work/promptfoo-w08-v2-attempt1/export.json",
+      "first_dir": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/G-08-r1-95772b55",
+      "selected_dir": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/G-08-r1-c297ac07",
+      "first_pass": true,
+      "selected_pass": true
+    },
+    {
+      "key": [
+        "G-09",
+        1
+      ],
+      "first_source": "work/promptfoo-w08-v2-attempt1/export.json",
+      "first_dir": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/G-09-r1-a5743ad9",
+      "selected_dir": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/G-09-r1-116a8e76",
+      "first_pass": false,
+      "selected_pass": true
+    },
+    {
+      "key": [
+        "G8-01",
+        1
+      ],
+      "first_source": "work/promptfoo-w08-v2-attempt1/export.json",
+      "first_dir": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/G8-01-r1-c2c2afa5",
+      "selected_dir": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/G8-01-r1-0891e7fb",
+      "first_pass": false,
+      "selected_pass": true
+    },
+    {
+      "key": [
+        "G8-01",
+        2
+      ],
+      "first_source": "work/promptfoo-w08-v2-attempt1/export.json",
+      "first_dir": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/G8-01-r2-b15f2209",
+      "selected_dir": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/G8-01-r2-6a146cf4",
+      "first_pass": true,
+      "selected_pass": true
+    },
+    {
+      "key": [
+        "G8-01",
+        3
+      ],
+      "first_source": "work/promptfoo-w08-v2-attempt1/export.json",
+      "first_dir": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/G8-01-r3-61c26105",
+      "selected_dir": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/G8-01-r3-3851997d",
+      "first_pass": false,
+      "selected_pass": true
+    },
+    {
+      "key": [
+        "G8-02",
+        1
+      ],
+      "first_source": "work/promptfoo-w08-v2-attempt1/export.json",
+      "first_dir": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/G8-02-r1-c23df8a3",
+      "selected_dir": "/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/promptfoo-w08-v2/cases/G8-02-r1-83265f30",
+      "first_pass": false,
+      "selected_pass": false
+    }
+  ],
+  "attempt_manifest_differences": [
+    "code.w08_evals.sha256"
+  ],
+  "attempt_cases_equal": true,
+  "inventory_round_counts": {
+    "1": 49
+  },
+  "raw_output_totals": [
+    {
+      "dir": "work/promptfoo-w08-baseline",
+      "rows": 58,
+      "valid": 33,
+      "tokens": 1126053,
+      "seconds": 8374.439999999999,
+      "zero_usage_crashes": 0
+    },
+    {
+      "dir": "work/promptfoo-w08-baseline-rerun1",
+      "rows": 6,
+      "valid": 6,
+      "tokens": 191471,
+      "seconds": 684.48,
+      "zero_usage_crashes": 0
+    },
+    {
+      "dir": "work/promptfoo-w08-baseline-rerun2",
+      "rows": 15,
+      "valid": 8,
+      "tokens": 294692,
+      "seconds": 2907.26,
+      "zero_usage_crashes": 0
+    },
+    {
+      "dir": "work/promptfoo-w08-demo-real",
+      "rows": 5,
+      "valid": 5,
+      "tokens": 123923,
+      "seconds": 710.5399999999998,
+      "zero_usage_crashes": 0
+    },
+    {
+      "dir": "work/promptfoo-w08-smoke",
+      "rows": 1,
+      "valid": 1,
+      "tokens": 0,
+      "seconds": 21.74,
+      "zero_usage_crashes": 0
+    },
+    {
+      "dir": "work/promptfoo-w08-smoke-v2",
+      "rows": 1,
+      "valid": 1,
+      "tokens": 0,
+      "seconds": 80.61,
+      "zero_usage_crashes": 0
+    },
+    {
+      "dir": "work/promptfoo-w08-v1",
+      "rows": 15,
+      "valid": 15,
+      "tokens": 913417,
+      "seconds": 4410.5,
+      "zero_usage_crashes": 0
+    },
+    {
+      "dir": "work/promptfoo-w08-v2",
+      "rows": 73,
+      "valid": 46,
+      "tokens": 1826102,
+      "seconds": 10895.029999999995,
+      "zero_usage_crashes": 2
+    },
+    {
+      "dir": "work/promptfoo-w08-v2-attempt1",
+      "rows": 19,
+      "valid": 13,
+      "tokens": 541176,
+      "seconds": 3861.27,
+      "zero_usage_crashes": 0
+    }
+  ]
+}

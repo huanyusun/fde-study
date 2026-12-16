@@ -1,0 +1,9 @@
+{
+  "matching_receipt_importer_only_positive": "ACCEPT",
+  "historical_increments_old_side": {
+    "correct": true,
+    "old-files999": true,
+    "old-extra-null": true
+  },
+  "forbidden_logic_assignments": []
+}

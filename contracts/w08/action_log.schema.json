@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fde:w08:action-log-event:0.1",
+  "title": "artifacts/w08/action_log.jsonl 的一行：一次动作在某一步发生了什么",
+  "description": "每个动作从建议到结果写多行，同一动作的各行共用 draft_id。行只追加，不改写。会员只写统一会员编号，不写姓名和手机号。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["log_version", "seq", "at", "event", "draft_id", "session_id", "account_id", "action", "action_id", "ontology_version", "security_policy"],
+  "properties": {
+    "log_version": {"const": "w08-action-log-1"},
+    "seq": {"type": "integer", "minimum": 1, "description": "本文件内递增"},
+    "at": {"type": "string", "format": "date-time"},
+    "event": {"enum": ["proposed", "refused", "confirmation_requested", "confirmed", "confirmation_refused", "rejected", "superseded", "executed", "result", "queried", "notified", "undo_requested", "undone", "undo_refused"]},
+    "draft_id": {"type": "string", "minLength": 1, "maxLength": 80},
+    "session_id": {"type": "string", "minLength": 1, "maxLength": 80},
+    "account_id": {"type": "string", "minLength": 1, "description": "发起会话的登录账号（W06 账号表）"},
+    "action": {"type": "string", "pattern": "^[a-z][a-z0-9_]{0,63}$", "description": "Agent 工具名"},
+    "action_id": {"type": "string", "pattern": "^QH-ACT-[A-Z0-9-]+$", "description": "动作定义编号（W08 动作定义文件）"},
+    "ontology_version": {"type": "string", "minLength": 1, "description": "动作定义所引用的本体版本"},
+    "security_policy": {"type": "string", "pattern": "^[a-z0-9-]+@[0-9.]+$", "description": "W06 策略 ID 与版本，例如 qinghe-member-data-boundary@0.2.2"},
+    "tier": {"enum": ["confirm_before", "notify_after", "deny"], "description": "确认策略给出的档位：执行前确认、执行后通知、不执行"},
+    "params": {"type": "object", "description": "动作参数（proposed、confirmation_requested、confirmed 必填）"},
+    "params_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "description": "参数的哈希；确认绑定在这个哈希上，参数一变就要重新确认"},
+    "diff": {"type": "object", "description": "确认时给确认人看的差异：看什么，和确认人谈"},
+    "excluded": {"type": "array", "items": {"type": "object", "required": ["member_id", "reason"], "properties": {"member_id": {"type": "string"}, "reason": {"type": "string"}}}},
+    "reason": {"type": "string", "description": "refused、rejected、undo_refused 必填：拒绝或不执行的理由"},
+    "reason_code": {"type": "string"},
+    "confirmer": {"type": "object", "description": "confirmed、rejected 必填：谁、以什么角色确认", "required": ["account_id", "role"], "properties": {"account_id": {"type": "string"}, "role": {"type": "string"}}},
+    "idempotency_key": {"type": "string", "description": "executed、queried 必填"},
+    "outcome": {"enum": ["applied", "partial", "failed", "unknown", "refused_by_system"], "description": "result 必填"},
+    "result": {"type": "object", "description": "result、queried、undone 必填：外部系统返回的结果摘要（逐会员成功与失败）"},
+    "notification": {"type": "object", "description": "notified 必填：通知给谁、清单文件"},
+    "supersedes": {"type": "string", "description": "superseded：被哪一份新草案替代"}
+  },
+  "allOf": [
+    {"if": {"properties": {"event": {"enum": ["proposed", "confirmation_requested", "confirmed"]}}}, "then": {"required": ["params", "params_sha256", "tier"]}},
+    {"if": {"properties": {"event": {"enum": ["refused", "confirmation_refused", "rejected", "undo_refused"]}}}, "then": {"required": ["reason"]}},
+    {"if": {"properties": {"event": {"enum": ["confirmed", "confirmation_refused", "rejected"]}}}, "then": {"required": ["confirmer", "params_sha256"]}},
+    {"if": {"properties": {"event": {"enum": ["executed", "queried"]}}}, "then": {"required": ["idempotency_key"]}},
+    {"if": {"properties": {"event": {"const": "result"}}}, "then": {"required": ["outcome", "result"]}},
+    {"if": {"properties": {"event": {"const": "notified"}}}, "then": {"required": ["notification"]}}
+  ]
+}

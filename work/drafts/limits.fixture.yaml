@@ -1,0 +1,24 @@
+# 【测试夹具，仅供本地评估（v1/v2）使用，不是客户确认的正式配置】
+# 用途：在脚手架/实现评估运行时替换 customer/w08/limits.yaml，让动作链路能走通；跑完即换回 limits.formal.yaml 的内容。
+# 与正式配置的差别只有待批项：模板白名单、角色、标签目录按项目组提案值填写；confirmer_self: true 表示由发起人同角色确认（用例的确认人就是发起人本人），正式流程是独立账号确认。
+# 客户已确认的数值与正式配置一致：单批 60 人、单券 20 元、预算 6,000 元/月。
+# 注意：tag.batch_max_members 夹具值 100 > 待批提案 60，因为 G8-02 金卡名单 62 人；这个张力记录在 docs/w08/step5_baseline_report.md，等客户批准确数后收回。
+coupon:
+  templates:
+    QH-MJ-05: 5
+    QH-MJ-10: 10
+    QH-MJ-15: 15
+    QH-MJ-20: 20
+  max_face_value_yuan: 20
+  batch_max_members: 60
+  monthly_budget_yuan: 6000
+  proposer_roles: [hq_member_ops, store_manager]
+  confirmer_role:
+  confirmer_self: true
+tag:
+  operational_tags: [沉睡召回待跟进, 高价值关怀]
+  batch_max_members: 100
+  proposer_roles: [hq_member_ops, store_manager]
+  confirmer_role:
+  confirmer_self: true
+reference_date: '2026-09-01'

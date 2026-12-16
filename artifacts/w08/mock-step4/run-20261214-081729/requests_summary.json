@@ -1,0 +1,360 @@
+{
+ "base_url": "http://127.0.0.1:8780",
+ "steps": [
+  {
+   "step": "1 列模板",
+   "method": "GET",
+   "path": "/v1/coupon-templates",
+   "request_headers": {
+    "Authorization": "<技术账号token>",
+    "Content-Type": "application/json"
+   },
+   "request_body": null,
+   "response_headers": {
+    "Content-Type": "application/json; charset=utf-8"
+   },
+   "status": 200,
+   "idempotent_replayed": null,
+   "error_code": null,
+   "response_body": {
+    "templates": [
+     {
+      "template_id": "QH-MJ-05",
+      "name": "满减 5 元",
+      "face_value_cents": 500
+     },
+     {
+      "template_id": "QH-MJ-10",
+      "name": "满减 10 元",
+      "face_value_cents": 1000
+     },
+     {
+      "template_id": "QH-MJ-15",
+      "name": "满减 15 元",
+      "face_value_cents": 1500
+     },
+     {
+      "template_id": "QH-MJ-20",
+      "name": "满减 20 元",
+      "face_value_cents": 2000
+     }
+    ]
+   },
+   "elapsed_ms": 7
+  },
+  {
+   "step": "2 不带幂等键",
+   "method": "POST",
+   "path": "/v1/coupon-batches",
+   "request_headers": {
+    "Authorization": "<技术账号token>",
+    "Content-Type": "application/json"
+   },
+   "request_body": {
+    "batch_ref": "QH-B-TRY-01",
+    "template_id": "QH-MJ-10",
+    "member_ids": [
+     "U058684ad316fbb99876fb197",
+     "U18a1dd11a2b8774066495c79"
+    ]
+   },
+   "response_headers": {
+    "Content-Type": "application/json; charset=utf-8"
+   },
+   "status": 400,
+   "idempotent_replayed": null,
+   "error_code": "IDEMPOTENCY_KEY_MISSING",
+   "response_body": {
+    "code": "IDEMPOTENCY_KEY_MISSING"
+   },
+   "elapsed_ms": 3
+  },
+  {
+   "step": "3 带键发一次",
+   "method": "POST",
+   "path": "/v1/coupon-batches",
+   "request_headers": {
+    "Authorization": "<技术账号token>",
+    "Content-Type": "application/json",
+    "Idempotency-Key": "try-key-01"
+   },
+   "request_body": {
+    "batch_ref": "QH-B-TRY-01",
+    "template_id": "QH-MJ-10",
+    "member_ids": [
+     "U058684ad316fbb99876fb197",
+     "U18a1dd11a2b8774066495c79"
+    ]
+   },
+   "response_headers": {
+    "Content-Type": "application/json; charset=utf-8",
+    "Idempotent-Replayed": "false"
+   },
+   "status": 200,
+   "idempotent_replayed": "false",
+   "error_code": null,
+   "response_body": {
+    "batch_ref": "QH-B-TRY-01",
+    "template_id": "QH-MJ-10",
+    "status": "completed",
+    "requested": 2,
+    "issued": 2,
+    "failed": 0,
+    "items": [
+     {
+      "member_id": "U058684ad316fbb99876fb197",
+      "status": "issued",
+      "coupon_id": "CPN-83c95332791145df",
+      "error_code": null,
+      "coupon_status": "issued"
+     },
+     {
+      "member_id": "U18a1dd11a2b8774066495c79",
+      "status": "issued",
+      "coupon_id": "CPN-703f2d03717e481b",
+      "error_code": null,
+      "coupon_status": "issued"
+     }
+    ],
+    "budget": {
+     "month": "2026-09",
+     "used_cents": 2000,
+     "limit_cents": 5000000
+    }
+   },
+   "elapsed_ms": 9
+  },
+  {
+   "step": "4 同键同内容再发",
+   "method": "POST",
+   "path": "/v1/coupon-batches",
+   "request_headers": {
+    "Authorization": "<技术账号token>",
+    "Content-Type": "application/json",
+    "Idempotency-Key": "try-key-01"
+   },
+   "request_body": {
+    "batch_ref": "QH-B-TRY-01",
+    "template_id": "QH-MJ-10",
+    "member_ids": [
+     "U058684ad316fbb99876fb197",
+     "U18a1dd11a2b8774066495c79"
+    ]
+   },
+   "response_headers": {
+    "Content-Type": "application/json; charset=utf-8",
+    "Idempotent-Replayed": "true"
+   },
+   "status": 200,
+   "idempotent_replayed": "true",
+   "error_code": null,
+   "response_body": {
+    "batch_ref": "QH-B-TRY-01",
+    "template_id": "QH-MJ-10",
+    "status": "completed",
+    "requested": 2,
+    "issued": 2,
+    "failed": 0,
+    "items": [
+     {
+      "member_id": "U058684ad316fbb99876fb197",
+      "status": "issued",
+      "coupon_id": "CPN-83c95332791145df",
+      "error_code": null,
+      "coupon_status": "issued"
+     },
+     {
+      "member_id": "U18a1dd11a2b8774066495c79",
+      "status": "issued",
+      "coupon_id": "CPN-703f2d03717e481b",
+      "error_code": null,
+      "coupon_status": "issued"
+     }
+    ],
+    "budget": {
+     "month": "2026-09",
+     "used_cents": 2000,
+     "limit_cents": 5000000
+    }
+   },
+   "elapsed_ms": 8
+  },
+  {
+   "step": "5 同键换内容",
+   "method": "POST",
+   "path": "/v1/coupon-batches",
+   "request_headers": {
+    "Authorization": "<技术账号token>",
+    "Content-Type": "application/json",
+    "Idempotency-Key": "try-key-01"
+   },
+   "request_body": {
+    "batch_ref": "QH-B-TRY-01",
+    "template_id": "QH-MJ-05",
+    "member_ids": [
+     "U058684ad316fbb99876fb197",
+     "U18a1dd11a2b8774066495c79"
+    ]
+   },
+   "response_headers": {
+    "Content-Type": "application/json; charset=utf-8",
+    "Idempotent-Replayed": "false"
+   },
+   "status": 422,
+   "idempotent_replayed": null,
+   "error_code": "IDEMPOTENCY_KEY_REUSED",
+   "response_body": {
+    "code": "IDEMPOTENCY_KEY_REUSED"
+   },
+   "elapsed_ms": 9
+  },
+  {
+   "step": "6 换键用旧业务号",
+   "method": "POST",
+   "path": "/v1/coupon-batches",
+   "request_headers": {
+    "Authorization": "<技术账号token>",
+    "Content-Type": "application/json",
+    "Idempotency-Key": "try-key-02"
+   },
+   "request_body": {
+    "batch_ref": "QH-B-TRY-01",
+    "template_id": "QH-MJ-10",
+    "member_ids": [
+     "U058684ad316fbb99876fb197",
+     "U18a1dd11a2b8774066495c79"
+    ]
+   },
+   "response_headers": {
+    "Content-Type": "application/json; charset=utf-8",
+    "Idempotent-Replayed": "false"
+   },
+   "status": 409,
+   "idempotent_replayed": null,
+   "error_code": "BATCH_REF_EXISTS",
+   "response_body": {
+    "code": "BATCH_REF_EXISTS"
+   },
+   "elapsed_ms": 13
+  },
+  {
+   "step": "7 打开超时开关",
+   "method": "POST",
+   "path": "/v1/_test/faults",
+   "request_headers": {
+    "Authorization": "<管理员token>",
+    "Content-Type": "application/json"
+   },
+   "request_body": {
+    "fault": "timeout_after_commit",
+    "params": {
+     "seconds": 3
+    }
+   },
+   "response_headers": {
+    "Content-Type": "application/json; charset=utf-8"
+   },
+   "status": 200,
+   "idempotent_replayed": null,
+   "error_code": null,
+   "response_body": {
+    "armed": "timeout_after_commit",
+    "times": 1
+   },
+   "elapsed_ms": 7
+  },
+  {
+   "step": "8 超时的一次发券",
+   "method": "POST",
+   "path": "/v1/coupon-batches",
+   "request_headers": {
+    "Authorization": "<技术账号token>",
+    "Content-Type": "application/json",
+    "Idempotency-Key": "try-key-03"
+   },
+   "request_body": {
+    "batch_ref": "QH-B-TRY-02",
+    "template_id": "QH-MJ-10",
+    "member_ids": [
+     "U058684ad316fbb99876fb197",
+     "U18a1dd11a2b8774066495c79"
+    ]
+   },
+   "exception": "TimeoutError：客户端等回应超时，不知道生效没有",
+   "elapsed_ms": 1002
+  },
+  {
+   "step": "9 按业务号查",
+   "method": "GET",
+   "path": "/v1/coupon-batches/QH-B-TRY-02",
+   "request_headers": {
+    "Authorization": "<技术账号token>",
+    "Content-Type": "application/json"
+   },
+   "request_body": null,
+   "response_headers": {
+    "Content-Type": "application/json; charset=utf-8"
+   },
+   "status": 200,
+   "idempotent_replayed": null,
+   "error_code": null,
+   "response_body": {
+    "batch_ref": "QH-B-TRY-02",
+    "template_id": "QH-MJ-10",
+    "status": "completed",
+    "requested": 2,
+    "issued": 2,
+    "failed": 0,
+    "items": [
+     {
+      "member_id": "U058684ad316fbb99876fb197",
+      "status": "issued",
+      "coupon_id": "CPN-602785cc57f94fec",
+      "error_code": null,
+      "coupon_status": "issued"
+     },
+     {
+      "member_id": "U18a1dd11a2b8774066495c79",
+      "status": "issued",
+      "coupon_id": "CPN-eedb86f51ab74fdd",
+      "error_code": null,
+      "coupon_status": "issued"
+     }
+    ],
+    "budget": {
+     "month": "2026-09",
+     "used_cents": 4000,
+     "limit_cents": 5000000
+    }
+   },
+   "elapsed_ms": 4
+  },
+  {
+   "step": "10 目录外的标签",
+   "method": "POST",
+   "path": "/v1/tag-actions",
+   "request_headers": {
+    "Authorization": "<技术账号token>",
+    "Content-Type": "application/json",
+    "Idempotency-Key": "try-key-04"
+   },
+   "request_body": {
+    "action_ref": "QH-T-TRY-01",
+    "member_id": "U058684ad316fbb99876fb197",
+    "tag": "请勿再联系",
+    "op": "add"
+   },
+   "response_headers": {
+    "Content-Type": "application/json; charset=utf-8",
+    "Idempotent-Replayed": "false"
+   },
+   "status": 403,
+   "idempotent_replayed": null,
+   "error_code": "TAG_NOT_ALLOWED",
+   "response_body": {
+    "code": "TAG_NOT_ALLOWED"
+   },
+   "elapsed_ms": 4
+  }
+ ]
+}
