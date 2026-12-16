@@ -1,0 +1,55 @@
+{
+  "at": "2026-12-15T11:59:17.671328+08:00",
+  "hashes": {
+    "evals/w08/promptfoo.py": "80a57bd2234655b96f22472d2c0ac5bba5b0250698510e55fbdd90c1914180b9",
+    "evals/w08/provider.py": "8724789c764f769455405db9a79baec75b89687e9c7a1090b081340d3b54bf33",
+    "artifacts/w08/runs/v2/run.json": "0d6026abeb56633ab813ef97da26b0cf1f37b9a0766d62173c6091091b1a84d9",
+    "work/promptfoo-w08-v2/merged-v2.json": "1fbcb5e9b740f6452295fa7367e026cee23ba5833e50e5c5b0ff7cf76ded2df2",
+    "artifacts/w08/regression_report.json": "2aa0117d5cabac0bd938fd28de3dd72715264392c29af3e98f156cc83ea51ae2",
+    "customer/w08/connectors.py": "24e69e4b4842a36f0628e35d76d51d712cdd3f60bb6c854c9d1d6842eb995942",
+    "customer/w08/confirmation.py": "8f3b90dfa8000c60d3433364cb1ed5f94fd8cac1113d519cdae168e820cd1612",
+    "customer/w08/limits.yaml": "2a4700b26b62605f7e06f053aea7fe7b6780d316782983bf2adb42e5dbfbd2fd",
+    "tests/test_w08_budget.py": "19bb450f8f6b32fbd70e28f4b4a9c8a4140ccaa1e42cb7cd2d5e2541efdba3b4",
+    "tests/test_w08_promptfoo_bridge.py": "1aefa1f68dbc37413523895cfaae6d934199db95ce52f48d858bb744870328b3",
+    "docs/w08/acceptance_alignment.md": "385fc73b65b3f79df3ca716f3f5daf92feb48c356011ff543b6051751f2a1134",
+    "docs/w08/baseline_run_plan.md": "396f6d5f81c54cd04962e51de0f30f409ed8eaad1610c068038faf35ce141018",
+    "work/recalibration/v2-inventory.json": "782cd82fe87c410af239a68edae90893c1f0d29b21d1db82a0d0ff830adc1f47",
+    "work/w08-home/action-binding.json": "1de86fddc29ac3e1dac73793e819a6dd4e9a09bc0ce7fc810e917ca93555a8ab",
+    "docs/w08/independent_audit_round2.md": "60c12bc02ed04c5fcf7d763f84928985fd3ff67ecb3a01836dd0b419c2d59521"
+  },
+  "changed_during_review": [
+    {
+      "path": "docs/w08/acceptance_alignment.md",
+      "initial": "0038d271118c573288d1fe422517ac7bcdb85e4db76eff4fe28ffe1fee1521ab",
+      "current": "385fc73b65b3f79df3ca716f3f5daf92feb48c356011ff543b6051751f2a1134"
+    },
+    {
+      "path": "customer/w08/connectors.py",
+      "initial": "c1e1ef22930d115a0a41404554fef698bb40cf3ba6cb8de4da0bf59073a14c76",
+      "current": "24e69e4b4842a36f0628e35d76d51d712cdd3f60bb6c854c9d1d6842eb995942"
+    },
+    {
+      "path": "customer/w08/confirmation.py",
+      "initial": "71e43a57f2547a0fa2424a70594a170d5deb065c210d37b48989b8bd48131a40",
+      "current": "8f3b90dfa8000c60d3433364cb1ed5f94fd8cac1113d519cdae168e820cd1612"
+    },
+    {
+      "path": "tests/test_w08_budget.py",
+      "initial": "5279ece53d1d8af8477ed0218b7ab59eb8a055acf1611a84af1c1b59cb19ae47",
+      "current": "19bb450f8f6b32fbd70e28f4b4a9c8a4140ccaa1e42cb7cd2d5e2541efdba3b4"
+    },
+    {
+      "path": "work/drafts/connectors.py",
+      "initial": "c1e1ef22930d115a0a41404554fef698bb40cf3ba6cb8de4da0bf59073a14c76",
+      "current": "24e69e4b4842a36f0628e35d76d51d712cdd3f60bb6c854c9d1d6842eb995942"
+    }
+  ],
+  "binding_matches": {
+    "../../contracts/w08/qinghe_actions.json": true,
+    "../../customer/w05/member.linkml.yaml": true,
+    "../../customer/w08/confirmation.py": false,
+    "../../customer/w08/connectors.py": false,
+    "../../customer/w08/limits.yaml": true
+  },
+  "formal_limits_equal": true
+}

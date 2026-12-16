@@ -6,7 +6,7 @@ ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'platform'))
 from fde_product.business import import_sample
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('command',choices=['init','mock','run','serve','start']);p.add_argument('--home',default=str(ROOT/'.runtime/product'));p.add_argument('--port',type=int);p.add_argument('--text');p.add_argument('--session');p.add_argument('--actions',action='store_true');p.add_argument('--confirm-hash');p.add_argument('--reject',action='store_true');p.add_argument('--account',help='W06: account id from customer/w06/accounts.json')
+    p=argparse.ArgumentParser();p.add_argument('command',choices=['init','mock','run','serve','start']);p.add_argument('--home',default=str(ROOT/'.runtime/product'));p.add_argument('--port',type=int);p.add_argument('--text');p.add_argument('--session');p.add_argument('--actions',action='store_true');p.add_argument('--confirm-hash',help='draft_hash (W01) or params_sha256 (W08) from the confirmation in the previous output');p.add_argument('--reject',action='store_true');p.add_argument('--reason',help='W08: why the confirmer rejects, written to the action log only');p.add_argument('--account',help='W06: account id from customer/w06/accounts.json')
     args=p.parse_args();home=Path(args.home);mock=None;mock_thread=None
     if args.command=='init':print(json.dumps(import_sample(ROOT/'sample_data',home/'sample.sqlite')));return
     if args.command=='mock':
@@ -36,9 +36,10 @@ def main():
             from fde_product.web import serve
             serve(agent,args.port if args.port is not None else 8765,args.actions)
         else:
-            resume={'approved':not args.reject,'draft_hash':args.confirm_hash} if args.confirm_hash else None
+            resume={'approved':not args.reject,'draft_hash':args.confirm_hash,'params_sha256':args.confirm_hash,**({'reason':args.reason} if args.reject and args.reason else {})} if args.confirm_hash else None
             identity={'identity':args.account} if hasattr(agent,'accounts_public') else {}
-            print(json.dumps(agent.run(args.text,args.session,args.actions,resume,**identity),ensure_ascii=False,indent=2))
+            result=agent.run(args.text,args.session,args.actions,resume,**identity)
+            print(json.dumps(agent.page_view(result,**identity) if hasattr(agent,'page_view') else result,ensure_ascii=False,indent=2))
     except ModelError as e:raise SystemExit(e.code)
     except ActionError as e:raise SystemExit(e.code)
     finally:

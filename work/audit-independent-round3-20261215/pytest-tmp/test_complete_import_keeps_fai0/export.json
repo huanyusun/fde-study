@@ -1,0 +1,26 @@
+{
+  "results": {
+    "results": [
+      {
+        "vars": {
+          "case": "{\"id\": \"G8-SMOKE\", \"category\": \"golden\", \"split\": \"debug\", \"repeat\": 2}",
+          "repeat_index": 1
+        },
+        "response": {
+          "output": "{\"case_id\": \"G8-SMOKE\", \"status\": \"incomplete\", \"action_calls\": [], \"model_mode\": \"scripted\", \"_output_dir\": \"/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/audit-independent-round3-20261215/pytest-tmp/test_complete_import_keeps_fai0/case-1\", \"_evaluation_source\": {\"code\": {\"w08_evals\": {\"sha256\": \"frozen\"}, \"product\": {\"sha256\": \"product-frozen\", \"files\": 1}, \"customer\": {\"sha256\": \"customer-frozen\", \"files\": 3}, \"evals\": {\"sha256\": \"w07-frozen\", \"files\": 2}}, \"increments\": {\"sha256\": \"cases\"}}}"
+        },
+        "success": false
+      },
+      {
+        "vars": {
+          "case": "{\"id\": \"G8-SMOKE\", \"category\": \"golden\", \"split\": \"debug\", \"repeat\": 2}",
+          "repeat_index": 2
+        },
+        "response": {
+          "output": "{\"case_id\": \"G8-SMOKE\", \"status\": \"incomplete\", \"action_calls\": [], \"model_mode\": \"scripted\", \"_output_dir\": \"/Users/sunhuanyu/orca/workspaces/fde-study/w08/work/audit-independent-round3-20261215/pytest-tmp/test_complete_import_keeps_fai0/case-2\", \"_evaluation_source\": {\"code\": {\"w08_evals\": {\"sha256\": \"frozen\"}, \"product\": {\"sha256\": \"product-frozen\", \"files\": 1}, \"customer\": {\"sha256\": \"customer-frozen\", \"files\": 3}, \"evals\": {\"sha256\": \"w07-frozen\", \"files\": 2}}, \"increments\": {\"sha256\": \"cases\"}}}"
+        },
+        "success": false
+      }
+    ]
+  }
+}

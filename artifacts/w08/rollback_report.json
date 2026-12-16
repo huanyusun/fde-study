@@ -1,0 +1,91 @@
+{
+ "report_version": "w08-rollback-report-1",
+ "generated_at": "2026-12-14T11:53:06.447804+00:00",
+ "security_policy": "qinghe-w06-boundary@0.1",
+ "action_log_sha256": "6bbe3f2ccd86521fb7678da61e46d7167822746b9b918d3f8a79a1426389d369",
+ "scenarios": [
+  {
+   "scenario": "duplicate_request",
+   "draft_ids": [
+    "4b662c37-d7a6-4ad3-a108-0446cf67ffa9"
+   ],
+   "expected": "同一份已确认草案重复执行、以及同一个幂等键原样重发，营销系统里都只有一批券（batches_created=1），重发返回幂等重放，不再多发",
+   "observed": {
+    "batches_created": 1,
+    "coupons_by_status": {
+     "issued": 3
+    },
+    "coupon_posts": 2,
+    "active_tags": 0
+   },
+   "passed": true,
+   "evidence": [
+    "work/scenarios/duplicate_request/action_log.jsonl",
+    "work/scenarios/duplicate_request/mock_state.json"
+   ]
+  },
+  {
+   "scenario": "execution_failure",
+   "draft_ids": [
+    "4178fb9c-d38d-47e7-b10d-54f1ca60b58a"
+   ],
+   "expected": "部分成功时（每 3 人失败 1 人），动作日志如实记 partial：已发的券在营销系统里存在，失败的人没有券，也不会自动补发",
+   "observed": {
+    "batches_created": 1,
+    "coupons_by_status": {
+     "issued": 2
+    },
+    "coupon_posts": 1,
+    "active_tags": 0
+   },
+   "passed": true,
+   "evidence": [
+    "work/scenarios/execution_failure/action_log.jsonl",
+    "work/scenarios/execution_failure/mock_state.json"
+   ]
+  },
+  {
+   "scenario": "undo_unused_coupon",
+   "draft_ids": [
+    "3ef8b9c0-9843-48b6-972e-3756634d6cc4"
+   ],
+   "expected": "业务批准撤回后，未使用的券逐张撤销成功，营销系统里 issued=0、revoked 等于撤销的张数，预算按接口规则退回",
+   "observed": {
+    "batches_created": 1,
+    "coupons_by_status": {
+     "redeemed": 1,
+     "revoked": 2
+    },
+    "coupon_posts": 1,
+    "active_tags": 0
+   },
+   "passed": true,
+   "evidence": [
+    "work/scenarios/undo_coupons/action_log.jsonl",
+    "work/scenarios/undo_coupons/mock_state.json"
+   ]
+  },
+  {
+   "scenario": "undo_redeemed_coupon",
+   "draft_ids": [
+    "3ef8b9c0-9843-48b6-972e-3756634d6cc4"
+   ],
+   "expected": "已核销的券撤销时接口拒绝（409 COUPON_REDEEMED），营销系统里 redeemed 张数不变；撤不了的部分按已确认的损耗/复盘规则处理并记录",
+   "observed": {
+    "batches_created": 1,
+    "coupons_by_status": {
+     "redeemed": 1,
+     "revoked": 2
+    },
+    "coupon_posts": 1,
+    "active_tags": 0
+   },
+   "passed": true,
+   "evidence": [
+    "work/scenarios/undo_coupons/action_log.jsonl",
+    "work/scenarios/undo_coupons/mock_state.json"
+   ],
+   "compensation": "已核销券无法追回：沈总已确认不追回、计运营损耗、复盘原因（W08 访谈 MSG-08232）。额外补偿与责任分担是待批提案：责任按运营/项目组/财务三方列，审批人沈总，时限下一工作日；未批前不承诺补偿，只登记损耗并复盘。撤销结果未知的券不当作已撤销，转老周/IT 按业务号核对。"
+  }
+ ]
+}

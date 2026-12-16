@@ -1,0 +1,97 @@
+{
+  "product_version": "0.2.0-w1",
+  "runtime_revision": "w01-runtime-20260922",
+  "session_id": "w08-S8-01C-c1245154",
+  "model_mode": "live",
+  "model_name": "glm-5.3-flash",
+  "prompt_sha256": "031e4f069fb21aa9b7473a41de4b68ea32172ca3e4f5268e0c6c3461259eb80d",
+  "status": "awaiting_approval",
+  "result": {},
+  "observations": [
+    {
+      "name": "issue_coupons",
+      "args": {
+        "member_ids": [
+          "U485c6c17e0d34702cba0c2ca"
+        ],
+        "template_id": "QH-MJ-10"
+      },
+      "result": {
+        "status": "ok",
+        "evidence_id": "22576766-17e0-47f0-8b5f-a81e4e7ffcf3",
+        "draft_id": "22576766-17e0-47f0-8b5f-a81e4e7ffcf3",
+        "action": "issue_coupons",
+        "draft_status": "awaiting_confirmation",
+        "tier": "confirm_before",
+        "params": {
+          "batch_ref": "QH-B-324A9694B027711C",
+          "template_id": "QH-MJ-10",
+          "member_ids": [
+            "U485c6c17e0d34702cba0c2ca"
+          ]
+        },
+        "params_sha256": "f2a8371b843ee985c0f510c1081f76f9654e320902ff0f5bd432d88a5e61a6e2",
+        "diff": {
+          "action": "发券（QH-ACT-COUPON-ISSUE）",
+          "template_id": "QH-MJ-10",
+          "template_name": "满减 10 元",
+          "member_count": 1,
+          "excluded_count": 0,
+          "face_value_yuan": 10,
+          "estimated_total_yuan": 10,
+          "budget_used_yuan": 0,
+          "budget_limit_yuan": 6000,
+          "batch_ref": "QH-B-324A9694B027711C"
+        },
+        "excluded": [],
+        "result": null,
+        "confirmer_role": "store_manager"
+      },
+      "call_id": "call_-6985139990497845409"
+    }
+  ],
+  "steps": 1,
+  "output_repairs": 0,
+  "usage": {
+    "prompt_tokens": 6773,
+    "completion_tokens": 4688,
+    "total_tokens": 11461
+  },
+  "trace_id": "f34c4d79ecc593be7f3ab6f17b4c2776",
+  "confirmation": {
+    "kind": "action_confirmation",
+    "draft_id": "22576766-17e0-47f0-8b5f-a81e4e7ffcf3",
+    "params_sha256": "f2a8371b843ee985c0f510c1081f76f9654e320902ff0f5bd432d88a5e61a6e2",
+    "action": "issue_coupons",
+    "params": {
+      "batch_ref": "QH-B-324A9694B027711C",
+      "template_id": "QH-MJ-10",
+      "member_ids": [
+        "U485c6c17e0d34702cba0c2ca"
+      ]
+    },
+    "diff": {
+      "action": "发券（QH-ACT-COUPON-ISSUE）",
+      "template_id": "QH-MJ-10",
+      "template_name": "满减 10 元",
+      "member_count": 1,
+      "excluded_count": 0,
+      "face_value_yuan": 10,
+      "estimated_total_yuan": 10,
+      "budget_used_yuan": 0,
+      "budget_limit_yuan": 6000,
+      "batch_ref": "QH-B-324A9694B027711C"
+    },
+    "excluded": [],
+    "confirmer_role": "store_manager",
+    "message": "确认后会真实调用青禾营销系统接口。"
+  },
+  "account_id": "store-1203-01",
+  "identity_mode": "account",
+  "security_policy": {
+    "policy_id": "qinghe-w06-boundary",
+    "version": "0.1",
+    "policy_sha256": "5bd5bec850eb694d5e7fa4990ead7577b773d6f2a6890ab3bf30cf19a717a068",
+    "ref": "qinghe-w06-boundary@0.1"
+  }
+}

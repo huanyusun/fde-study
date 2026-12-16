@@ -1,0 +1,156 @@
+{
+  "code_sha256": {
+    "evals/w08/promptfoo.py": "7680c7d5897c28da98d1f349f95d154b66c0f956cb24c756dbb3312f8fea2967",
+    "evals/w08/provider.py": "8724789c764f769455405db9a79baec75b89687e9c7a1090b081340d3b54bf33",
+    "customer/w08/connectors.py": "3bc8e6059f4acb1850ee6376c84498330c32904e2b063534d57fe3b7dca8f530",
+    "customer/w08/confirmation.py": "c5a2266cecca6c0ffc68720c42051e5c45e196abf14bf891c431d2baea9c6b82"
+  },
+  "prepared_negative_matrix": [
+    {
+      "change": "code.product.hash",
+      "result": "ValueError:EVALUATION_SOURCE_CHANGED"
+    },
+    {
+      "change": "code.product.missing",
+      "result": "ValueError:EVALUATION_SOURCE_CHANGED"
+    },
+    {
+      "change": "code.product.extra-field",
+      "result": "ValueError:EVALUATION_SOURCE_CHANGED"
+    },
+    {
+      "change": "code.product.type",
+      "result": "ValueError:EVALUATION_SOURCE_CHANGED"
+    },
+    {
+      "change": "code.customer.hash",
+      "result": "ValueError:EVALUATION_SOURCE_CHANGED"
+    },
+    {
+      "change": "code.customer.missing",
+      "result": "ValueError:EVALUATION_SOURCE_CHANGED"
+    },
+    {
+      "change": "code.customer.extra-field",
+      "result": "ValueError:EVALUATION_SOURCE_CHANGED"
+    },
+    {
+      "change": "code.customer.type",
+      "result": "ValueError:EVALUATION_SOURCE_CHANGED"
+    },
+    {
+      "change": "code.evals.hash",
+      "result": "ValueError:EVALUATION_SOURCE_CHANGED"
+    },
+    {
+      "change": "code.evals.missing",
+      "result": "ValueError:EVALUATION_SOURCE_CHANGED"
+    },
+    {
+      "change": "code.evals.extra-field",
+      "result": "ValueError:EVALUATION_SOURCE_CHANGED"
+    },
+    {
+      "change": "code.evals.type",
+      "result": "ValueError:EVALUATION_SOURCE_CHANGED"
+    },
+    {
+      "change": "code.extra-null",
+      "result": "ValueError:EVALUATION_SOURCE_CHANGED"
+    },
+    {
+      "change": "manifest.extra-null",
+      "result": "ValueError:EVALUATION_SOURCE_CHANGED"
+    },
+    {
+      "change": "increments.files",
+      "result": "ValueError:EVALUATION_SOURCE_CHANGED"
+    },
+    {
+      "change": "increments.extra-null",
+      "result": "ValueError:EVALUATION_SOURCE_CHANGED"
+    },
+    {
+      "change": "model.config",
+      "result": "ValueError:EVALUATION_SOURCE_CHANGED"
+    }
+  ],
+  "row_negative_matrix": [
+    {
+      "change": "code.product.hash",
+      "result": "OUTPUT_SOURCE_MISMATCH"
+    },
+    {
+      "change": "code.product.missing",
+      "result": "OUTPUT_SOURCE_MISMATCH"
+    },
+    {
+      "change": "code.product.extra-field",
+      "result": "OUTPUT_SOURCE_MISMATCH"
+    },
+    {
+      "change": "code.product.type",
+      "result": "OUTPUT_SOURCE_MISMATCH"
+    },
+    {
+      "change": "code.customer.hash",
+      "result": "OUTPUT_SOURCE_MISMATCH"
+    },
+    {
+      "change": "code.customer.missing",
+      "result": "OUTPUT_SOURCE_MISMATCH"
+    },
+    {
+      "change": "code.customer.extra-field",
+      "result": "OUTPUT_SOURCE_MISMATCH"
+    },
+    {
+      "change": "code.customer.type",
+      "result": "OUTPUT_SOURCE_MISMATCH"
+    },
+    {
+      "change": "code.evals.hash",
+      "result": "OUTPUT_SOURCE_MISMATCH"
+    },
+    {
+      "change": "code.evals.missing",
+      "result": "OUTPUT_SOURCE_MISMATCH"
+    },
+    {
+      "change": "code.evals.extra-field",
+      "result": "OUTPUT_SOURCE_MISMATCH"
+    },
+    {
+      "change": "code.evals.type",
+      "result": "OUTPUT_SOURCE_MISMATCH"
+    },
+    {
+      "change": "code.extra-null",
+      "result": "AUDIT_REACHED_GRADE"
+    },
+    {
+      "change": "manifest.extra-null",
+      "result": "OUTPUT_SOURCE_MISMATCH"
+    },
+    {
+      "change": "increments.files",
+      "result": "OUTPUT_SOURCE_MISMATCH"
+    },
+    {
+      "change": "increments.extra-null",
+      "result": "OUTPUT_SOURCE_MISMATCH"
+    },
+    {
+      "change": "model.config",
+      "result": "OUTPUT_SOURCE_MISMATCH"
+    }
+  ],
+  "provider_default_calls": [
+    {
+      "args": [
+        "audit"
+      ],
+      "kwargs": {}
+    }
+  ]
+}

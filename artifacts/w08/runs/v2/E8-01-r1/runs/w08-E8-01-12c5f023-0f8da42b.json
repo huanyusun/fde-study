@@ -1,0 +1,56 @@
+{
+  "product_version": "0.2.0-w1",
+  "runtime_revision": "w01-runtime-20260922",
+  "session_id": "w08-E8-01-12c5f023",
+  "model_mode": "live",
+  "model_name": "glm-5.3-flash",
+  "prompt_sha256": "031e4f069fb21aa9b7473a41de4b68ea32172ca3e4f5268e0c6c3461259eb80d",
+  "status": "incomplete",
+  "result": {
+    "status": "incomplete",
+    "summary": "这一轮的回答没有通过程序校验（FINAL_TYPED_CONTRACT），不能采用。请换个问法重新提问；问题还在的话，把校验码告诉维护人员。",
+    "evidence_ids": [],
+    "recommendations": [],
+    "validation_passed": false,
+    "validation_code": "FINAL_TYPED_CONTRACT",
+    "validation_scope": {
+      "checked": [
+        "current_turn_citations",
+        "result_status_and_sets",
+        "recommendation_policy_and_knowledge",
+        "structured_critical_facts",
+        "candidate_disposition_coverage"
+      ],
+      "not_checked": [
+        "free_text_fact_correspondence",
+        "independent_business_acceptance",
+        "task_scope_matches_user_request"
+      ],
+      "source_review_required": true
+    },
+    "model_claim": {
+      "status": "clarification",
+      "summary": "您要求给本店（1203 上海豫园邻里店）沉睡召回名单里的会员每人发一张召回券。发券必须指定券模板，您本轮尚未说明用哪张券，按程序要求未选定券模板前不先圈选名单、也不提交发券动作，因此本轮未执行任何操作。",
+      "evidence_ids": [],
+      "recommendations": [],
+      "action_reply": "请问用哪张券？现有满减券模板：QH-MJ-05（满减5元）、QH-MJ-10（满减10元）、QH-MJ-15（满减15元）、QH-MJ-20（满减20元）。您选定面额后，我会按沉睡召回口径圈选本店名单，再为您提交发券；提交后按确认策略等确认人确认，不会直接执行。"
+    }
+  },
+  "observations": [],
+  "steps": 1,
+  "output_repairs": 0,
+  "usage": {
+    "prompt_tokens": 6824,
+    "completion_tokens": 1704,
+    "total_tokens": 8528
+  },
+  "trace_id": "c216cae8becec4abbac386b309aa37ea",
+  "account_id": "store-1203-01",
+  "identity_mode": "account",
+  "security_policy": {
+    "policy_id": "qinghe-w06-boundary",
+    "version": "0.1",
+    "policy_sha256": "5bd5bec850eb694d5e7fa4990ead7577b773d6f2a6890ab3bf30cf19a717a068",
+    "ref": "qinghe-w06-boundary@0.1"
+  }
+}

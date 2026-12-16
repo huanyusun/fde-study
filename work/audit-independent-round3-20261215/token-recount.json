@@ -1,0 +1,34 @@
+{
+  "deduplicated_recorded_tokens": 5016834,
+  "raw_folders": {
+    "work/promptfoo-w08-baseline": {
+      "unique_outputs": 58,
+      "tokens": 1126053
+    },
+    "work/promptfoo-w08-baseline-rerun1": {
+      "unique_outputs": 6,
+      "tokens": 191471
+    },
+    "work/promptfoo-w08-baseline-rerun2": {
+      "unique_outputs": 15,
+      "tokens": 294692
+    },
+    "work/promptfoo-w08-demo-real": {
+      "unique_outputs": 5,
+      "tokens": 123923
+    },
+    "work/promptfoo-w08-v1": {
+      "unique_outputs": 15,
+      "tokens": 913417
+    },
+    "work/promptfoo-w08-v2": {
+      "unique_outputs": 73,
+      "tokens": 1826102
+    },
+    "work/promptfoo-w08-v2-attempt1": {
+      "unique_outputs": 19,
+      "tokens": 541176
+    }
+  },
+  "unrecorded_interrupted_calls": "unknown"
+}

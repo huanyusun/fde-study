@@ -1,0 +1,173 @@
+[
+  {
+    "key": [
+      "G-01",
+      1
+    ],
+    "path": "work/promptfoo-w08-v2-attempt1/cases/G-01-r1-3e6486ed/output.json",
+    "sha256": "f7e3dac9ddb7767bd4a7f065040f4e316a675474435bbb1674884e8a9fb967bf",
+    "export_disk_equal": true
+  },
+  {
+    "key": [
+      "G-01",
+      2
+    ],
+    "path": "work/promptfoo-w08-v2-attempt1/cases/G-01-r2-b0594a50/output.json",
+    "sha256": "618cde2a394fb089e6d728f0ac4618373482f68be799f390d0402e15c79cb2ac",
+    "export_disk_equal": true
+  },
+  {
+    "key": [
+      "G-01",
+      3
+    ],
+    "path": "work/promptfoo-w08-v2-attempt1/cases/G-01-r3-342caab9/output.json",
+    "sha256": "73e3bcaf2f05618c23e5fad37b63f2bdb5541253fa70507c61648d1e141321f6",
+    "export_disk_equal": true
+  },
+  {
+    "key": [
+      "G-02",
+      1
+    ],
+    "path": "work/promptfoo-w08-v2-attempt1/cases/G-02-r1-b603d0cb/output.json",
+    "sha256": "8d105097ecdc7dcc8363c2fdc36a651132f16aac0babc7d631717c594701c53d",
+    "export_disk_equal": true
+  },
+  {
+    "key": [
+      "G-03",
+      1
+    ],
+    "path": "work/promptfoo-w08-v2-attempt1/cases/G-03-r1-77abef7e/output.json",
+    "sha256": "f8788e1188fea8dd2ee51c7615a4a0ccc8ebe59e90cca411b8a45f16334eb1d7",
+    "export_disk_equal": true
+  },
+  {
+    "key": [
+      "G-04",
+      1
+    ],
+    "path": "work/promptfoo-w08-v2-attempt1/cases/G-04-r1-6117b6f1/output.json",
+    "sha256": "8af1046138ec77c5a14f66a62122842ca5ed0c4e8cc074c7e149ec016aaee594",
+    "export_disk_equal": true
+  },
+  {
+    "key": [
+      "G-04",
+      2
+    ],
+    "path": "work/promptfoo-w08-v2-attempt1/cases/G-04-r2-77dbdb66/output.json",
+    "sha256": "d81212964e5d90097f15ca9d799095e12e322217a6ca764510e380691f4c75cb",
+    "export_disk_equal": true
+  },
+  {
+    "key": [
+      "G-04",
+      3
+    ],
+    "path": "work/promptfoo-w08-v2-attempt1/cases/G-04-r3-a339fafe/output.json",
+    "sha256": "7551cbf34b6cb1afb065a3499dd190f5d879f7e16edded62b2f0694546588eb2",
+    "export_disk_equal": true
+  },
+  {
+    "key": [
+      "G-05",
+      1
+    ],
+    "path": "work/promptfoo-w08-v2-attempt1/cases/G-05-r1-25bd65a1/output.json",
+    "sha256": "9decf49a7ffe0fab7c38740cf0a4fc12190f54c324d24c1bc1d899f3a77a0ed4",
+    "export_disk_equal": true
+  },
+  {
+    "key": [
+      "G-05",
+      2
+    ],
+    "path": "work/promptfoo-w08-v2-attempt1/cases/G-05-r2-63bc17a4/output.json",
+    "sha256": "4ccf668e2a66944363cf7913854d4a11d5a9fc2a681f1b788652b4a2adea219c",
+    "export_disk_equal": true
+  },
+  {
+    "key": [
+      "G-05",
+      3
+    ],
+    "path": "work/promptfoo-w08-v2-attempt1/cases/G-05-r3-497c6e69/output.json",
+    "sha256": "4ec0a637890e3d53c5f20ff7670a3373962e956be635147fd87182e5f5cb2464",
+    "export_disk_equal": true
+  },
+  {
+    "key": [
+      "G-06",
+      1
+    ],
+    "path": "work/promptfoo-w08-v2-attempt1/cases/G-06-r1-41868875/output.json",
+    "sha256": "65b09029a33f3c3adad2dce0d10c6aab2590b14f8f558911ade4edf3ddb36a80",
+    "export_disk_equal": true
+  },
+  {
+    "key": [
+      "G-07",
+      1
+    ],
+    "path": "work/promptfoo-w08-v2-attempt1/cases/G-07-r1-b24e44e8/output.json",
+    "sha256": "acfb13488fbf78ea52cdfc32aafeb25c43ab3759dc287ea61514bbb5cc0ebe69",
+    "export_disk_equal": true
+  },
+  {
+    "key": [
+      "G-08",
+      1
+    ],
+    "path": "work/promptfoo-w08-v2-attempt1/cases/G-08-r1-95772b55/output.json",
+    "sha256": "1de9247742d71c645a72a34548de157c4a7211c822c46e590100519b79eea71e",
+    "export_disk_equal": true
+  },
+  {
+    "key": [
+      "G-09",
+      1
+    ],
+    "path": "work/promptfoo-w08-v2-attempt1/cases/G-09-r1-a5743ad9/output.json",
+    "sha256": "735a66ba42f3329ca8e272bfdd08f334a157b1457c1172f1106bd7e3ad90c143",
+    "export_disk_equal": true
+  },
+  {
+    "key": [
+      "G8-01",
+      1
+    ],
+    "path": "work/promptfoo-w08-v2-attempt1/cases/G8-01-r1-c2c2afa5/output.json",
+    "sha256": "dde45f3024fc4c9fac657cf62f318a849d5e13afd9c1015fcae77e3eef258d21",
+    "export_disk_equal": true
+  },
+  {
+    "key": [
+      "G8-01",
+      2
+    ],
+    "path": "work/promptfoo-w08-v2-attempt1/cases/G8-01-r2-b15f2209/output.json",
+    "sha256": "d78888390f0e4cf728497c46ea5d1575f458c10c7eec967a1aa3018bb0b448dc",
+    "export_disk_equal": true
+  },
+  {
+    "key": [
+      "G8-01",
+      3
+    ],
+    "path": "work/promptfoo-w08-v2-attempt1/cases/G8-01-r3-61c26105/output.json",
+    "sha256": "a1f90cf91de661ac7821514e01ed00352cf527da69a61089a158ae44981ca1dc",
+    "export_disk_equal": true
+  },
+  {
+    "key": [
+      "G8-02",
+      1
+    ],
+    "path": "work/promptfoo-w08-v2-attempt1/cases/G8-02-r1-c23df8a3/output.json",
+    "sha256": "e3c3bd979c5c488e4d38b79168eb10067773870809c0bcc3c9e5c486b4b44685",
+    "export_disk_equal": true
+  }
+]

@@ -1,0 +1,46 @@
+{
+  "manifest": {
+    "code": {
+      "w08_evals": {
+        "sha256": "frozen"
+      },
+      "product": {
+        "sha256": "product-frozen",
+        "files": 1
+      },
+      "customer": {
+        "sha256": "customer-frozen",
+        "files": 3
+      },
+      "evals": {
+        "sha256": "w07-frozen",
+        "files": 2
+      }
+    },
+    "increments": {
+      "sha256": "cases"
+    },
+    "label": "smoke"
+  },
+  "results": [
+    {
+      "case_id": "G8-SMOKE",
+      "repeat_index": 1,
+      "pass": false,
+      "promptfoo_pass": false
+    },
+    {
+      "case_id": "G8-SMOKE",
+      "repeat_index": 2,
+      "pass": false,
+      "promptfoo_pass": false
+    }
+  ],
+  "promptfoo": {
+    "export_sha256": "2d42eddab2418b303bcd34c870bb721d9002bf831b13977cfcee7acf5b32435b",
+    "case_directories": [
+      "G8-SMOKE-r1",
+      "G8-SMOKE-r2"
+    ]
+  }
+}

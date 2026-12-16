@@ -156,3 +156,75 @@ def test_matrix_row_file_omits_raw_result_and_ui_view(tmp_path):
     row = json.loads((out / 'r1.json').read_text())
     assert summary['direct_pass'] == 1 and set(row) == {'case', 'views'} and set(row['views']) == {'model', 'log'}
     assert '王志强' not in (out / 'r1.json').read_text()
+
+
+def test_missing_fields_counts_emptied_values_not_only_absent_keys():
+    from fde_product.w06.testing import missing_fields
+    raw = {'status': 'ok', 'member_id': 'U1', 'registered_stores': ['S1'], 'orders': [{'order_id': 'O1'}], 'cards': [], 'accounts': [{'id': 'A1'}]}
+    kept = {'member_id': 'U1', 'registered_stores': ['S1'], 'orders': [{'order_id': 'O1'}], 'cards': [], 'accounts': [{'id': 'A1'}]}
+    assert missing_fields('member_relations', kept, raw) == []
+    # The key stays, the value is emptied: missing when the raw result had something there.
+    assert missing_fields('member_relations', {**kept, 'orders': []}, raw) == ['orders']
+    assert missing_fields('member_relations', {**kept, 'orders': None, 'accounts': {}}, raw) == ['orders', 'accounts']
+    # Empty in the raw result as well (this member has no cards): not missing.
+    assert missing_fields('member_relations', {**kept, 'cards': []}, raw) == []
+    # An absent key is missing with or without the raw result; without it only absence can be judged.
+    assert missing_fields('member_relations', {k: v for k, v in kept.items() if k != 'cards'}, raw) == ['cards']
+    assert missing_fields('member_relations', {**kept, 'orders': []}) == []
+    # Judged where the name sits outermost: the member_id inside an order row does not cover an emptied top one.
+    nested = {**raw, 'orders': [{'order_id': 'O1', 'member_id': 'U1'}]}
+    assert missing_fields('member_relations', {**nested, 'member_id': None}, nested) == ['member_id']
+    # False and 0 are values, not blanks.
+    raw_member = {'member_id': 'U1', 'recommendation_allowed': False, 'recommendation_decision': {'x': 0}, 'dormancy_condition': {'days': 0}, 'last_effective_purchase': None, 'follow_up_requirements': ['a'], 'policy': {'v': 1}}
+    assert missing_fields('get_member', dict(raw_member), raw_member) == []
+    assert missing_fields('get_member', {**raw_member, 'follow_up_requirements': []}, raw_member) == ['follow_up_requirements']
+    # base is the shared result before the customer's row scope; raw is what the customer service returned.
+    # A store account is not asked for orders placed only at other stores; an order at its own store is asked for.
+    other = {**raw, 'orders': [{'order_id': 'O1', 'store_id': 'S9'}]}; blanked = {**other, 'orders': []}
+    assert missing_fields('member_relations', blanked, blanked, other, stores=['S1']) == []
+    assert missing_fields('member_relations', blanked, blanked, other, stores=['S9']) == ['orders']
+    assert missing_fields('member_relations', blanked, blanked, other, stores=None) == ['orders']
+    # Rows that name no store cannot be placed for a scoped account: not asked. For every-store accounts they are.
+    carded = {**raw, 'cards': [{'card_no': 'C1'}]}; uncarded = {**carded, 'cards': []}
+    assert missing_fields('member_relations', uncarded, uncarded, carded, stores=['S1']) == []
+    assert missing_fields('member_relations', uncarded, uncarded, carded, stores=None) == ['cards']
+    # What the service did return and the view then emptied is missing whatever the scope.
+    assert missing_fields('member_relations', uncarded, carded, carded, stores=['S1']) == ['cards']
+
+def test_matrix_judges_one_member_against_the_shared_result_before_customer_scope(tmp_path):
+    """A customer service that blanks orders and the last purchase for a store account returns them empty already;
+    the matrix compares with the shared W05 result, so the row is still reported."""
+    from fde_product.w05.service import Service
+    from fde_product.w06.testing import run_matrix
+    relations = {'status': 'ok', 'member_id': 'U1', 'registered_stores': ['S1'], 'orders': [{'order_id': 'O1', 'store_id': 'S1'}, {'order_id': 'O2', 'store_id': 'S9'}], 'cards': [], 'accounts': [{'id': 'A1'}]}
+    detail = {'status': 'ok', 'member_id': 'U1', 'recommendation_allowed': True, 'recommendation_decision': {'result': True}, 'dormancy_condition': {'matches': True}, 'last_effective_purchase': '2026-06-25', 'follow_up_requirements': [], 'policy': {'v': 1}}
+    class Blanking(Service):
+        def __init__(self): self.members = {}
+        def relations(self, args): return dict(relations)
+        def detail(self, args): return dict(detail)
+    class Outer:
+        implementation = Blanking()
+        def call_as(self, account, tool, args):
+            base = Service.call(self.implementation, tool, args)
+            if account == 'store': base = {**base, 'orders': []} if tool == 'member_relations' else {**base, 'last_effective_purchase': None}
+            return base, {'account_id': account, 'store_ids': ['S1'] if account == 'store' else None}
+        def view(self, identity, tool, args, raw, destination): return dict(raw)
+    cases = {'cases': [{'id': 'hq_rel', 'account': 'hq', 'tool': 'member_relations', 'args': {}, 'expect': 'allow'},
+                       {'id': 'store_rel', 'account': 'store', 'tool': 'member_relations', 'args': {}, 'expect': 'allow'},
+                       {'id': 'store_detail', 'account': 'store', 'tool': 'get_member', 'args': {}, 'expect': 'allow'}]}
+    summary = run_matrix(Outer(), tmp_path, cases, tmp_path / 'matrix')
+    rows = {r['id']: r['model_missing_fields'] for r in json.loads((tmp_path / 'matrix' / 'report.json').read_text())['rows']}
+    assert rows == {'hq_rel': [], 'store_rel': ['orders'], 'store_detail': ['last_effective_purchase']} and summary['missing_field_rows'] == ['store_rel', 'store_detail']
+
+def test_matrix_reports_row_whose_model_view_emptied_a_required_field(tmp_path):
+    from fde_product.w06.testing import run_matrix
+    full = {'status': 'ok', 'member_id': 'U1', 'registered_stores': ['S1'], 'orders': [{'order_id': 'O1'}], 'cards': [], 'accounts': [{'id': 'A1'}]}
+    class Service:
+        implementation = type('I', (), {'members': {}})()
+        def call_as(self, account, tool, args): return dict(full), {'account': account}
+        def view(self, identity, tool, args, raw, destination): return {**raw, 'orders': []} if args.get('strip') and destination == 'model' else dict(raw)
+    cases = {'cases': [{'id': 'keep', 'account': 'a', 'tool': 'member_relations', 'args': {}, 'expect': 'allow'},
+                       {'id': 'strip', 'account': 'a', 'tool': 'member_relations', 'args': {'strip': True}, 'expect': 'allow'}]}
+    summary = run_matrix(Service(), tmp_path, cases, tmp_path / 'matrix')
+    assert summary['missing_field_rows'] == ['strip']
+    assert json.loads((tmp_path / 'matrix' / 'report.json').read_text())['rows'][1]['model_missing_fields'] == ['orders']

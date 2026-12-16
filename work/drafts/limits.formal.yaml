@@ -1,0 +1,17 @@
+# 青禾动作的白名单与上限（正式配置）。
+# 数值来源：单批 60 人、单券 20 元、不新增面额——沈总确认（MSG-08228、MSG-08230）；月度预算 6,000 元、两类名单共用——王经理确认（MSG-08271、MSG-08285）。
+# 待批项留空：模板白名单、发起/确认角色、标签目录与单次人数都是项目组提案（见 docs/w08/acceptance_alignment.md 第四节），客户没批之前留空。
+# 没填（null）的上限，confirmation.py 一律不执行，而不是当成没有上限。
+# 改了这里要重新绑定：python tools/w08.py bind --home NEW_HOME
+coupon:
+  templates: {}           # 允许助手用的券模板：模板编号: 面额（元）。待沈总批（项目组提案：现有四种全开，见方案第四节）
+  max_face_value_yuan: 20   # 单券面额上限（元）——沈总确认
+  batch_max_members: 60     # 单批最多多少人——沈总确认
+  monthly_budget_yuan: 6000 # 每月发券预算（元），两类名单共用——王经理确认；占用/核销/月度起止的财务口径待核
+  proposer_roles: []        # 哪些角色可以发起发券（W06 账号的 role）——项目组提案 hq_member_ops，待沈总批
+  confirmer_role:           # 执行前确认由哪个角色确认——独立确认账号及角色待沈总/老周审
+tag:
+  operational_tags: []      # 助手可以打、可以撤的运营标签目录——项目组提案两个（沉睡召回待跟进、高价值关怀），待批
+  batch_max_members:        # 一次最多给多少人打标签——项目组提案 60，待批
+  proposer_roles: []        # 同发券，待批
+reference_date: '2026-09-01'

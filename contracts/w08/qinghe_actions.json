@@ -1,0 +1,53 @@
+{
+  "version": "qinghe-w08-actions-0.2",
+  "description": "青禾的两个动作定义（W08 课程方新材料）。W05 本体只有对象（会员、来源账户、门店），没有动作；这里把动作接到本体的会员对象上。动作日志每行的 action_id 引用这里的编号，ontology_version 是绑定时本体文件的名称与哈希，security_policy 是 W06 策略 ID 与版本。",
+  "ontology": {
+    "file": "customer/w05/member.linkml.yaml",
+    "name": "w05_member",
+    "target_class": "Member",
+    "target_slot": "id"
+  },
+  "security_policy": "qinghe-w06-boundary@0.1",
+  "actions": {
+    "QH-ACT-COUPON-ISSUE": {
+      "name": "发券",
+      "target": {
+        "class": "Member",
+        "slot": "id",
+        "cardinality": "many"
+      },
+      "system": "青禾营销系统",
+      "api": {
+        "execute": "POST /v1/coupon-batches",
+        "query": "GET /v1/coupon-batches/{batch_ref}",
+        "undo": "POST /v1/coupons/{coupon_id}/revoke"
+      },
+      "parameters": {
+        "template_id": "现有券模板之一（满减 5、10、15、20 元）",
+        "member_ids": "统一会员编号",
+        "batch_ref": "批次号，业务意图号"
+      },
+      "effect": "会员账户里多一张券"
+    },
+    "QH-ACT-TAG-APPLY": {
+      "name": "打运营标签",
+      "target": {
+        "class": "Member",
+        "slot": "id",
+        "cardinality": "one"
+      },
+      "system": "青禾营销系统",
+      "api": {
+        "execute": "POST /v1/tag-actions",
+        "query": "GET /v1/tag-actions/{action_ref}",
+        "undo": "POST /v1/tag-actions/{action_ref}/undo"
+      },
+      "parameters": {
+        "member_id": "统一会员编号",
+        "tag": "运营标签目录里的一个标签",
+        "op": "add 或 remove"
+      },
+      "effect": "会员的运营标签变化，只在青禾内部可见"
+    }
+  }
+}

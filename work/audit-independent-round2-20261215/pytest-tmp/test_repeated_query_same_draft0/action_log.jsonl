@@ -1,0 +1,3 @@
+{"log_version": "w08-action-log-1", "seq": 0, "event": "result", "draft_id": "d1", "action": "issue_coupons", "result": {"outcome": "unknown", "template_id": "QH-MJ-10", "requested": 3, "issued": 0}}
+{"log_version": "w08-action-log-1", "seq": 0, "event": "queried", "draft_id": "d1", "action": "issue_coupons"}
+{"log_version": "w08-action-log-1", "seq": 0, "event": "result", "draft_id": "d1", "action": "issue_coupons", "result": {"outcome": "applied", "template_id": "QH-MJ-10", "issued": 3}}

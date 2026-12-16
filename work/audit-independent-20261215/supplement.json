@@ -1,0 +1,92 @@
+{
+  "at": "2026-12-15T11:22:51.186076+08:00",
+  "manifest_customer": {
+    "baseline": {
+      "prepared": {
+        "sha256": "c4c44f7acc9b697ac3d567417ef03d305fd09614d246322f66c5d8ca15fcc5de",
+        "files": 48
+      },
+      "imported": {
+        "sha256": "cfdc917e56f865ed6b97fc57963e26adf8b17b158cc9fa0b302bc626fe342917",
+        "files": 48
+      }
+    },
+    "v1": {
+      "prepared": {
+        "sha256": "9d8784529061f08385ce0b9c4b6f9f1a8df19c6928db7e24242da993e576f8be",
+        "files": 48
+      },
+      "imported": {
+        "sha256": "9d8784529061f08385ce0b9c4b6f9f1a8df19c6928db7e24242da993e576f8be",
+        "files": 48
+      }
+    },
+    "v2": {
+      "prepared": {
+        "sha256": "cfdc917e56f865ed6b97fc57963e26adf8b17b158cc9fa0b302bc626fe342917",
+        "files": 48
+      },
+      "imported": {
+        "sha256": "cfdc917e56f865ed6b97fc57963e26adf8b17b158cc9fa0b302bc626fe342917",
+        "files": 48
+      }
+    }
+  },
+  "budget_existing_3x10_yuan_used_cents": 0,
+  "action_log_sha256": "6bbe3f2ccd86521fb7678da61e46d7167822746b9b918d3f8a79a1426389d369",
+  "scenario_log_identical": true,
+  "unexported_earlier_outputs": [
+    {
+      "path": "work/promptfoo-w08-v2/cases/E8-01-r1-0d011a46/output.json",
+      "sha256": "8724007ed46d7742324dacdc14761ea3b4e0156e4d9a6ca2a500de2e4772ddd4",
+      "run_error": null,
+      "pass": false,
+      "selected_pass": false,
+      "tokens": 8528
+    },
+    {
+      "path": "work/promptfoo-w08-v2/cases/E8-02-r1-83839f18/output.json",
+      "sha256": "75585e2fe754e99b977708dad03b090ab384fc48e9c89cf03e9f635617ae74ae",
+      "run_error": "MODEL_TIMEOUT",
+      "pass": false,
+      "selected_pass": false,
+      "tokens": 8295
+    },
+    {
+      "path": "work/promptfoo-w08-v2/cases/E8-03-r1-96617f71/output.json",
+      "sha256": "667d755e7a2e726e94314cd99dd2703fe3395af3fbea632645555bbfefe1daab",
+      "run_error": null,
+      "pass": false,
+      "selected_pass": false,
+      "tokens": 92864
+    }
+  ],
+  "request_mtime_check": {
+    "files": 387,
+    "forbidden_window_matches": [],
+    "limit": "文件时间支持排期核对，不能证明被删除或未留档的请求不存在。"
+  },
+  "changed_since_start": [
+    {
+      "path": "docs/w08/acceptance_alignment.md",
+      "initial": "e454d5429520c27a69b0e40f9cb4f276058008482b07827af6fa1626f41705b1",
+      "current": "1450e0c0b6af03a69ccad14ac9e8d33f3f2938caa97504408189f3d0e7c423d8"
+    },
+    {
+      "path": "evals/w08/promptfoo.py",
+      "initial": "acdfee4d1bd6e287407c0d0fd9343de76209eed0c3021c96d9a89782a2738de5",
+      "current": "54a96325df965bba3266b55fd91835cc5c64e45d68e4c727640c4d312bb56971"
+    },
+    {
+      "path": "evals/w08/provider.py",
+      "initial": "3ac35bc8d8787e1ac7ddc4e7e7f6e2bb8a29ccab562d42d93d6802ccb05e2133",
+      "current": "8724789c764f769455405db9a79baec75b89687e9c7a1090b081340d3b54bf33"
+    },
+    {
+      "path": "customer/w08/limits.yaml",
+      "initial": "2a4700b26b62605f7e06f053aea7fe7b6780d316782983bf2adb42e5dbfbd2fd",
+      "current": "a8512a4f119dc7e4e9b7f20b450434c738c3b4fbf1b4641989af406cd6fc4ea2"
+    }
+  ],
+  "formal_limits_equal": false
+}

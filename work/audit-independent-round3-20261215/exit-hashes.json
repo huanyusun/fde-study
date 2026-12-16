@@ -1,0 +1,24 @@
+{
+  "at": "2026-12-15T12:58:39.850136+08:00",
+  "changed": {},
+  "files": {
+    "evals/w08/promptfoo.py": "7680c7d5897c28da98d1f349f95d154b66c0f956cb24c756dbb3312f8fea2967",
+    "customer/w08/connectors.py": "3bc8e6059f4acb1850ee6376c84498330c32904e2b063534d57fe3b7dca8f530",
+    "customer/w08/confirmation.py": "c5a2266cecca6c0ffc68720c42051e5c45e196abf14bf891c431d2baea9c6b82",
+    "evals/w08/provider.py": "8724789c764f769455405db9a79baec75b89687e9c7a1090b081340d3b54bf33",
+    "artifacts/w08/runs/v2/run.json": "0d6026abeb56633ab813ef97da26b0cf1f37b9a0766d62173c6091091b1a84d9",
+    "artifacts/w08/regression_report.json": "2aa0117d5cabac0bd938fd28de3dd72715264392c29af3e98f156cc83ea51ae2",
+    "docs/w08/acceptance_alignment.md": "ff45b5fd88db8bcb55352193f4f7c680aabc9c0396df308ca0aefbdabb9d8a8c",
+    "work/recalibration/v2-inventory.json": "782cd82fe87c410af239a68edae90893c1f0d29b21d1db82a0d0ff830adc1f47",
+    "work/recalibration/v2_inventory.py": "f4f04e0a929772c023ee593b320b315409494d7564e8b2d2ea79b6b7362c03a6",
+    "work/w08-home/action-binding.json": "9fbdbf6a3797df1d319ecbd22645c5c4556fadc386f1eb8720ebd0269f30d8f6",
+    "customer/w08/limits.yaml": "2a4700b26b62605f7e06f053aea7fe7b6780d316782983bf2adb42e5dbfbd2fd",
+    "work/drafts/limits.formal.yaml": "2a4700b26b62605f7e06f053aea7fe7b6780d316782983bf2adb42e5dbfbd2fd",
+    "tests/test_w08_budget.py": "4eca9d73e7fda4e4a6dc20dc1411c7ee8a15f886accda59088ae21956c0ed118",
+    "tests/test_w08_promptfoo_bridge.py": "1aefa1f68dbc37413523895cfaae6d934199db95ce52f48d858bb744870328b3",
+    "docs/w08/baseline_run_plan.md": "eba07304e3c30259cc07da82e402479ae73ec635a13f7ca641256ed0f3eeee10",
+    "work/importer-drift-proof/PROOF.md": "6e3674a4cd017cfaa81785d82b6431f077e6c0570b6eee333c54a01ad364d907",
+    "work/recalibration/v2-full-history.json": "44104192bd810535f6ad2192ac6a24d09101c690ad2597c78a6de2709ae2069f",
+    "docs/w08/independent_audit_round3.md": "3857bb451a5f16370f8cf6eda482e3e6431c3081a4a1c35e657e76d7e0f9b23d"
+  }
+}

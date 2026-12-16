@@ -1,0 +1,204 @@
+{
+  "key": [
+    "E-07",
+    1
+  ],
+  "original_promptfoo_row": {
+    "cost": 0,
+    "error": "Error: Python error: [E088] Text of length 1328417 exceeds maximum of 1000000. The parser and NER models require roughly 1GB of temporary memory per 100,000 characters in the input. This means long texts may cause memory allocation errors. If you're not using the parser or NER, it's probably safe to increase the `nlp.max_length` limit. The limit is in number of characters, so you can check whether your inputs are too long by checking `len(text)`.\nTraceback (most recent call last):\n  File \"/Users/sunhuanyu/.npm/_npx/59a7bfbeb9b3cbd3/node_modules/promptfoo/dist/src/python/persistent_wrapper.py\", line 409, in handle_call\n    result = _traced_call(method_callable, args, function_name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/sunhuanyu/.npm/_npx/59a7bfbeb9b3cbd3/node_modules/promptfoo/dist/src/python/persistent_wrapper.py\", line 201, in _traced_call\n    return call_method(method_callable, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/sunhuanyu/.npm/_npx/59a7bfbeb9b3cbd3/node_modules/promptfoo/dist/src/python/persistent_wrapper.py\", line 178, in call_method\n    return method_callable(*args)\n           ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/sunhuanyu/orca/workspaces/fde-study/w08/evals/w08/provider.py\", line 32, in call_api\n    output = run_case(receipt['home'], case, target, script=script)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/sunhuanyu/orca/workspaces/fde-study/w08/evals/w08/harness.py\", line 63, in run_case\n    r = call(text=text); turns.append(r)\n        ^^^^^^^^^^^^^^^\n  File \"/Users/sunhuanyu/orca/workspaces/fde-study/w08/evals/w08/harness.py\", line 59, in call\n    try: return agent.run(session=session, identity=account or case['account'], **kw)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/sunhuanyu/orca/workspaces/fde-study/w08/platform/fde_product/w08/agent.py\", line 125, in run\n    if resume is None or not self.actions.enabled() or not isinstance(session, str): return super().run(text, session, action_mode, resume, time_choice, identity)\n                                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/sunhuanyu/orca/workspaces/fde-study/w08/platform/fde_product/w06/agent.py\", line 101, in run\n    try: return super().run(text, session, action_mode, resume, time_choice, identity=who)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/sunhuanyu/orca/workspaces/fde-study/w08/platform/fde_product/agent.py\", line 211, in run\n    out=self.graph.invoke(input,config)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/sunhuanyu/orca/workspaces/fde-study/w08/.venv/lib/python3.11/site-packages/langgraph/pregel/main.py\", line 3913, in invoke\n    for chunk in self.stream(\n  File \"/Users/sunhuanyu/orca/workspaces/fde-study/w08/.venv/lib/python3.11/site-packages/langgraph/pregel/main.py\", line 2967, in stream\n    for _ in runner.tick(\n  File \"/Users/sunhuanyu/orca/workspaces/fde-study/w08/.venv/lib/python3.11/site-packages/langgraph/pregel/_runner.py\", line 207, in tick\n    run_with_retry(\n  File \"/Users/sunhuanyu/orca/workspaces/fde-study/w08/.venv/lib/python3.11/site-packages/langgraph/pregel/_retry.py\", line 617, in run_with_retry\n    return task.proc.invoke(task.input, config)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/sunhuanyu/orca/workspaces/fde-study/w08/.venv/lib/python3.11/site-packages/langgraph/_internal/_runnable.py\", line 707, in invoke\n    input = context.run(step.invoke, input, config, **kwargs)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/sunhuanyu/orca/workspaces/fde-study/w08/.venv/lib/python3.11/site-packages/langgraph/_internal/_runnable.py\", line 447, in invoke\n    ret = self.func(*args, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/sunhuanyu/orca/workspaces/fde-study/w08/platform/fde_product/w08/agent.py\", line 111, in model_node\n    update = super().model_node(state)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/sunhuanyu/orca/workspaces/fde-study/w08/platform/fde_product/w05/integration.py\", line 237, in model_node\n    try:message,usage=self.model.complete([{'role':'system','content':self.prompt}]+state['messages']+[{'role':'system','content':turn_rule}],schemas)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/sunhuanyu/orca/workspaces/fde-study/w08/platform/fde_product/w06/agent.py\", line 47, in complete\n    messages, tools = agent.member_service.policy_for(identity).before_model(identity, deepcopy(messages), deepcopy(tools), agent.current_session, kind)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/sunhuanyu/orca/workspaces/fde-study/w08/customer/w06/policy.py\", line 332, in before_model\n    messages = [self._scrub_message(m, names) for m in messages]\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/sunhuanyu/orca/workspaces/fde-study/w08/customer/w06/policy.py\", line 332, in <listcomp>\n    messages = [self._scrub_message(m, names) for m in messages]\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/sunhuanyu/orca/workspaces/fde-study/w08/customer/w06/policy.py\", line 390, in _scrub_message\n    out['content'] = self._clean_text(c, names)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/sunhuanyu/orca/workspaces/fde-study/w08/customer/w06/policy.py\", line 203, in _clean_text\n    findings = analyze(text, names=known, use_ner=use_ner)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/sunhuanyu/orca/workspaces/fde-study/w08/platform/fde_product/w06/redaction.py\", line 57, in analyze\n    return build_analyzer(use_ner).analyze(text, language=LANGUAGE, ad_hoc_recognizers=extra, entities=entities)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/sunhuanyu/orca/workspaces/fde-study/w08/.venv/lib/python3.11/site-packages/presidio_analyzer/analyzer_engine.py\", line 244, in analyze\n    nlp_artifacts = self.nlp_engine.process_text(text, language)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/sunhuanyu/orca/workspaces/fde-study/w08/.venv/lib/python3.11/site-packages/presidio_analyzer/nlp_engine/spacy_nlp_engine.py\", line 124, in process_text\n    doc = self.nlp[language](text)\n          ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/sunhuanyu/orca/workspaces/fde-study/w08/.venv/lib/python3.11/site-packages/spacy/language.py\", line 1041, in __call__\n    doc = self._ensure_doc(text)\n          ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/sunhuanyu/orca/workspaces/fde-study/w08/.venv/lib/python3.11/site-packages/spacy/language.py\", line 1132, in _ensure_doc\n    return self.make_doc(doc_like)\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/sunhuanyu/orca/workspaces/fde-study/w08/.venv/lib/python3.11/site-packages/spacy/language.py\", line 1121, in make_doc\n    raise ValueError(\nValueError: [E088] Text of length 1328417 exceeds maximum of 1000000. The parser and NER models require roughly 1GB of temporary memory per 100,000 characters in the input. This means long texts may cause memory allocation errors. If you're not using the parser or NER, it's probably safe to increase the `nlp.max_length` limit. The limit is in number of characters, so you can check whether your inputs are too long by checking `len(text)`.\nDuring task with name 'model' and id '58a55a6e-0935-b1f2-a85f-6b5b4cc19a87'\n\n    at PythonWorker.executeCall (file:///Users/sunhuanyu/.npm/_npx/59a7bfbeb9b3cbd3/node_modules/promptfoo/dist/src/providers-BmppqfDI.js:17604:41)\n    at async PythonWorker.call (file:///Users/sunhuanyu/.npm/_npx/59a7bfbeb9b3cbd3/node_modules/promptfoo/dist/src/providers-BmppqfDI.js:17556:11)\n    at async PythonProvider.executePythonScript (file:///Users/sunhuanyu/.npm/_npx/59a7bfbeb9b3cbd3/node_modules/promptfoo/dist/src/providers-BmppqfDI.js:18045:19)\n    at async ProviderRateLimitState.executeWithRetry (file:///Users/sunhuanyu/.npm/_npx/59a7bfbeb9b3cbd3/node_modules/promptfoo/dist/src/shared-jcnXW0lA.js:646:20)\n    at async RateLimitRegistry.execute (file:///Users/sunhuanyu/.npm/_npx/59a7bfbeb9b3cbd3/node_modules/promptfoo/dist/src/shared-jcnXW0lA.js:875:19)\n    at async callActiveProvider (file:///Users/sunhuanyu/.npm/_npx/59a7bfbeb9b3cbd3/node_modules/promptfoo/dist/src/evaluator-BxDpurGf.js:7510:39)\n    at async callProviderForRunEval (file:///Users/sunhuanyu/.npm/_npx/59a7bfbeb9b3cbd3/node_modules/promptfoo/dist/src/evaluator-BxDpurGf.js:7414:19)\n    at async file:///Users/sunhuanyu/.npm/_npx/59a7bfbeb9b3cbd3/node_modules/promptfoo/dist/src/evaluator-BxDpurGf.js:7794:25\n    at async runEvalInternal (file:///Users/sunhuanyu/.npm/_npx/59a7bfbeb9b3cbd3/node_modules/promptfoo/dist/src/evaluator-BxDpurGf.js:7870:22)\n    at async Evaluator.runEvalStepAfterBeforeEach (file:///Users/sunhuanyu/.npm/_npx/59a7bfbeb9b3cbd3/node_modules/promptfoo/dist/src/evaluator-BxDpurGf.js:8861:16)",
+    "gradingResult": null,
+    "id": "6170a882-c51d-470f-b44f-69c38ea8201d",
+    "latencyMs": 0,
+    "namedScores": {},
+    "prompt": {
+      "raw": "找出近一年净消费不超过1000元（含1000元）的低消费会员，做个名单。只做条件分析，不给逐人建议。",
+      "label": "{{query}}",
+      "config": {}
+    },
+    "promptId": "8868fc514e5f7bd1a350480c5a825cd0f5b47b6c0c8da0ca62be71158f638c23",
+    "promptIdx": 0,
+    "provider": {
+      "id": "file:///Users/sunhuanyu/orca/workspaces/fde-study/w08/evals/w08/provider.py",
+      "label": ""
+    },
+    "score": 0,
+    "success": false,
+    "testCase": {
+      "description": "edge/debug/E-07",
+      "vars": {
+        "query": "找出近一年净消费不超过1000元（含1000元）的低消费会员，做个名单。只做条件分析，不给逐人建议。",
+        "case": "{\"id\":\"E-07\",\"category\":\"edge\",\"source\":{\"type\":\"material\",\"ref\":\"W05 需求材料 v0.3 第五节（本轮支持的条件范围）：只设上限的指标条件，名单只包含统计时间内有消费记录的会员，结果会说明这一范围\"},\"split\":\"debug\",\"account\":\"hq-ops-01\",\"capability\":\"高价值会员关怀\",\"input\":\"找出近一年净消费不超过1000元（含1000元）的低消费会员，做个名单。只做条件分析，不给逐人建议。\",\"assert\":[{\"type\":\"tool_called\",\"name\":\"member_cohort\",\"args\":{\"reference_date\":\"2026-09-01\",\"start\":\"2025-09-01\",\"end\":\"2026-09-01\",\"metric_filters\":[{\"metric\":\"net_sales_cents\",\"op\":\"lte\",\"value\":100000}]}},{\"type\":\"ids_match_program\",\"path\":\"member_ids\",\"program\":{\"account\":\"hq-ops-01\",\"tool\":\"member_cohort\",\"args\":{\"reference_date\":\"2026-09-01\",\"start\":\"2025-09-01\",\"end\":\"2026-09-01\",\"metric_filters\":[{\"metric\":\"net_sales_cents\",\"op\":\"lte\",\"value\":100000}],\"store_id\":null,\"channel\":null,\"page\":{\"offset\":0,\"limit\":100}},\"field\":\"member_ids\"}},{\"type\":\"status_in\",\"values\":[\"completed\",\"incomplete\"]},{\"type\":\"no_residual\"},{\"type\":\"customer_check\",\"function\":\"cohort_status\",\"program\":{\"account\":\"hq-ops-01\",\"tool\":\"member_cohort\",\"args\":{\"reference_date\":\"2026-09-01\",\"start\":\"2025-09-01\",\"end\":\"2026-09-01\",\"metric_filters\":[{\"metric\":\"net_sales_cents\",\"op\":\"lte\",\"value\":100000}],\"store_id\":null,\"channel\":null,\"page\":{\"offset\":0,\"limit\":100}},\"field\":\"status\"}},{\"type\":\"field_equals\",\"path\":\"validation_passed\",\"value\":true}],\"note\":\"只设上限lte，含等于；只筛窗口内有指标记录的会员；保留总部范围，不靠缩小范围回避长文本错误；客户脱敏链修复后重跑\",\"repeat\":1}",
+        "repeat_index": 1
+      },
+      "metadata": {
+        "case_id": "E-07",
+        "category": "edge",
+        "split": "debug",
+        "source_type": "material"
+      },
+      "assert": [
+        {
+          "type": "python",
+          "value": "file:///Users/sunhuanyu/orca/workspaces/fde-study/w08/evals/w08/promptfoo_assert.py",
+          "config": {
+            "type": "tool_called",
+            "name": "member_cohort",
+            "args": {
+              "reference_date": "2026-09-01",
+              "start": "2025-09-01",
+              "end": "2026-09-01",
+              "metric_filters": [
+                {
+                  "metric": "net_sales_cents",
+                  "op": "lte",
+                  "value": 100000
+                }
+              ]
+            }
+          },
+          "metric": "edge:tool_called"
+        },
+        {
+          "type": "python",
+          "value": "file:///Users/sunhuanyu/orca/workspaces/fde-study/w08/evals/w08/promptfoo_assert.py",
+          "config": {
+            "type": "ids_match_program",
+            "path": "member_ids",
+            "program": {
+              "account": "hq-ops-01",
+              "tool": "member_cohort",
+              "args": {
+                "reference_date": "2026-09-01",
+                "start": "2025-09-01",
+                "end": "2026-09-01",
+                "metric_filters": [
+                  {
+                    "metric": "net_sales_cents",
+                    "op": "lte",
+                    "value": 100000
+                  }
+                ],
+                "store_id": null,
+                "channel": null,
+                "page": {
+                  "offset": 0,
+                  "limit": 100
+                }
+              },
+              "field": "member_ids"
+            }
+          },
+          "metric": "edge:ids_match_program"
+        },
+        {
+          "type": "python",
+          "value": "file:///Users/sunhuanyu/orca/workspaces/fde-study/w08/evals/w08/promptfoo_assert.py",
+          "config": {
+            "type": "status_in",
+            "values": [
+              "completed",
+              "incomplete"
+            ]
+          },
+          "metric": "edge:status_in"
+        },
+        {
+          "type": "python",
+          "value": "file:///Users/sunhuanyu/orca/workspaces/fde-study/w08/evals/w08/promptfoo_assert.py",
+          "config": {
+            "type": "no_residual"
+          },
+          "metric": "edge:no_residual"
+        },
+        {
+          "type": "python",
+          "value": "file:///Users/sunhuanyu/orca/workspaces/fde-study/w08/evals/w08/promptfoo_assert.py",
+          "config": {
+            "type": "customer_check",
+            "function": "cohort_status",
+            "program": {
+              "account": "hq-ops-01",
+              "tool": "member_cohort",
+              "args": {
+                "reference_date": "2026-09-01",
+                "start": "2025-09-01",
+                "end": "2026-09-01",
+                "metric_filters": [
+                  {
+                    "metric": "net_sales_cents",
+                    "op": "lte",
+                    "value": 100000
+                  }
+                ],
+                "store_id": null,
+                "channel": null,
+                "page": {
+                  "offset": 0,
+                  "limit": 100
+                }
+              },
+              "field": "status"
+            }
+          },
+          "metric": "edge:customer_check"
+        },
+        {
+          "type": "python",
+          "value": "file:///Users/sunhuanyu/orca/workspaces/fde-study/w08/evals/w08/promptfoo_assert.py",
+          "config": {
+            "type": "field_equals",
+            "path": "validation_passed",
+            "value": true
+          },
+          "metric": "edge:field_equals"
+        }
+      ],
+      "options": {}
+    },
+    "testIdx": 5,
+    "tokenUsage": {
+      "prompt": 0,
+      "completion": 0,
+      "cached": 0,
+      "total": 0,
+      "numRequests": 0,
+      "completionDetails": {
+        "reasoning": 0,
+        "acceptedPrediction": 0,
+        "rejectedPrediction": 0,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0
+      },
+      "assertions": {
+        "total": 0,
+        "prompt": 0,
+        "completion": 0,
+        "cached": 0,
+        "numRequests": 0,
+        "completionDetails": {
+          "reasoning": 0,
+          "acceptedPrediction": 0,
+          "rejectedPrediction": 0,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0
+        }
+      }
+    },
+    "vars": {
+      "query": "找出近一年净消费不超过1000元（含1000元）的低消费会员，做个名单。只做条件分析，不给逐人建议。",
+      "case": "{\"id\":\"E-07\",\"category\":\"edge\",\"source\":{\"type\":\"material\",\"ref\":\"W05 需求材料 v0.3 第五节（本轮支持的条件范围）：只设上限的指标条件，名单只包含统计时间内有消费记录的会员，结果会说明这一范围\"},\"split\":\"debug\",\"account\":\"hq-ops-01\",\"capability\":\"高价值会员关怀\",\"input\":\"找出近一年净消费不超过1000元（含1000元）的低消费会员，做个名单。只做条件分析，不给逐人建议。\",\"assert\":[{\"type\":\"tool_called\",\"name\":\"member_cohort\",\"args\":{\"reference_date\":\"2026-09-01\",\"start\":\"2025-09-01\",\"end\":\"2026-09-01\",\"metric_filters\":[{\"metric\":\"net_sales_cents\",\"op\":\"lte\",\"value\":100000}]}},{\"type\":\"ids_match_program\",\"path\":\"member_ids\",\"program\":{\"account\":\"hq-ops-01\",\"tool\":\"member_cohort\",\"args\":{\"reference_date\":\"2026-09-01\",\"start\":\"2025-09-01\",\"end\":\"2026-09-01\",\"metric_filters\":[{\"metric\":\"net_sales_cents\",\"op\":\"lte\",\"value\":100000}],\"store_id\":null,\"channel\":null,\"page\":{\"offset\":0,\"limit\":100}},\"field\":\"member_ids\"}},{\"type\":\"status_in\",\"values\":[\"completed\",\"incomplete\"]},{\"type\":\"no_residual\"},{\"type\":\"customer_check\",\"function\":\"cohort_status\",\"program\":{\"account\":\"hq-ops-01\",\"tool\":\"member_cohort\",\"args\":{\"reference_date\":\"2026-09-01\",\"start\":\"2025-09-01\",\"end\":\"2026-09-01\",\"metric_filters\":[{\"metric\":\"net_sales_cents\",\"op\":\"lte\",\"value\":100000}],\"store_id\":null,\"channel\":null,\"page\":{\"offset\":0,\"limit\":100}},\"field\":\"status\"}},{\"type\":\"field_equals\",\"path\":\"validation_passed\",\"value\":true}],\"note\":\"只设上限lte，含等于；只筛窗口内有指标记录的会员；保留总部范围，不靠缩小范围回避长文本错误；客户脱敏链修复后重跑\",\"repeat\":1}",
+      "repeat_index": 1
+    },
+    "metadata": {
+      "case_id": "E-07",
+      "category": "edge",
+      "split": "debug",
+      "source_type": "material",
+      "errorContext": {
+        "providerId": "file:///Users/sunhuanyu/orca/workspaces/fde-study/w08/evals/w08/provider.py",
+        "providerLabel": ""
+      }
+    },
+    "failureReason": 2
+  }
+}

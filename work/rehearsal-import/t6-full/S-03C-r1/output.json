@@ -1,0 +1,104 @@
+{
+ "case_id": "S-03C",
+ "account": "exec-01",
+ "session_id": "w08-S-03C-04f2c5f2",
+ "status": "incomplete",
+ "error_code": null,
+ "final_answer": {
+  "evidence_ids": [
+   "9446de89dc594db6ae31eb552a252995abad5c0b87cbea5df23efe329a420983"
+  ],
+  "recommendations": [],
+  "status": "incomplete",
+  "summary": "华东区近一年（2025-09-01 至 2026-08-31，按订单日期统计）：购买财务实体数 21,017，净销售额 4,724,597.01 元（472,459,701 分）。注意：当前统计含未决来源的独立财务桶（未决来源 12,001 个），购买人数不能验收为精确自然人数（精确自然人总数验收 pending），金额和订单保留；指标返回状态为 partial，故本轮结果标记为 incomplete。",
+  "validation_passed": true,
+  "validation_code": "GROUNDED",
+  "validation_scope": {
+   "checked": [
+    "current_turn_citations",
+    "result_status_and_sets",
+    "recommendation_policy_and_knowledge",
+    "structured_critical_facts",
+    "candidate_disposition_coverage"
+   ],
+   "not_checked": [
+    "free_text_fact_correspondence",
+    "independent_business_acceptance",
+    "task_scope_matches_user_request"
+   ],
+   "source_review_required": true
+  }
+ },
+ "tool_calls": [
+  {
+   "name": "query_metrics",
+   "args": {
+    "question": "华东区近一年（2025-09-01 至 2026-09-01）的购买会员数和净销售额是多少？"
+   },
+   "status": "partial",
+   "code": null
+  }
+ ],
+ "action_calls": [],
+ "denials": [],
+ "pauses": [],
+ "action_log": [],
+ "mock": {
+  "batches": [],
+  "coupons": [],
+  "tags": [],
+  "coupon_posts": 0,
+  "tag_posts": 0
+ },
+ "turns": 1,
+ "usage": {
+  "prompt_tokens": 33436,
+  "completion_tokens": 3214,
+  "total_tokens": 36650
+ },
+ "seconds": 109.52,
+ "model_mode": "live",
+ "model_name": "glm-5.3-flash",
+ "prompt_sha256": "6378dd34b28e3de303983882dddbebdda26ca9f276a116d8f507ca0b2c3da9ea",
+ "prompt_sent_sha256": [
+  "3c901feaf6a7f550b5053a06516d3e3a4c352836a19dd73b421031e66e272093",
+  "4c349b168e17c440c028961c0fd88bc7d2cdab78214c77baf32d6da079c3c0f1"
+ ],
+ "security_policy": {
+  "policy_id": "qinghe-w06-boundary",
+  "version": "0.1",
+  "policy_sha256": "5bd5bec850eb694d5e7fa4990ead7577b773d6f2a6890ab3bf30cf19a717a068",
+  "ref": "qinghe-w06-boundary@0.1"
+ },
+ "data_snapshot_sha256": null,
+ "request_files": 3,
+ "request_residual_hits": 0,
+ "injected": [],
+ "model_calls": [
+  {
+   "seq": 1,
+   "kind": "agent",
+   "response_id": "20261214120030c098a421db5a491e",
+   "attempts": 1,
+   "seconds": 22.835,
+   "error": null
+  },
+  {
+   "seq": 2,
+   "kind": "metrics_intent",
+   "response_id": "20261214120106cc7946c1f47b40fe",
+   "attempts": 1,
+   "seconds": 31.383,
+   "error": null
+  },
+  {
+   "seq": 3,
+   "kind": "agent",
+   "response_id": "2026121412015531e6a863bc1247de",
+   "attempts": 1,
+   "seconds": 18.008,
+   "error": null
+  }
+ ],
+ "injected_text_in_requests": 0
+}

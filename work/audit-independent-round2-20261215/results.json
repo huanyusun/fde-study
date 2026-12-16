@@ -1,0 +1,214 @@
+{
+  "code_sha256": {
+    "evals/w08/promptfoo.py": "80a57bd2234655b96f22472d2c0ac5bba5b0250698510e55fbdd90c1914180b9",
+    "evals/w08/provider.py": "8724789c764f769455405db9a79baec75b89687e9c7a1090b081340d3b54bf33",
+    "customer/w08/connectors.py": "c1e1ef22930d115a0a41404554fef698bb40cf3ba6cb8de4da0bf59073a14c76",
+    "customer/w08/confirmation.py": "8f3b90dfa8000c60d3433364cb1ed5f94fd8cac1113d519cdae168e820cd1612"
+  },
+  "prepared_negative_matrix": [
+    {
+      "change": "code.product.hash",
+      "result": "ValueError:EVALUATION_SOURCE_CHANGED"
+    },
+    {
+      "change": "code.product.missing",
+      "result": "ValueError:EVALUATION_SOURCE_CHANGED"
+    },
+    {
+      "change": "code.product.extra-field",
+      "result": "ValueError:EVALUATION_SOURCE_CHANGED"
+    },
+    {
+      "change": "code.product.type",
+      "result": "ValueError:EVALUATION_SOURCE_CHANGED"
+    },
+    {
+      "change": "code.customer.hash",
+      "result": "ValueError:EVALUATION_SOURCE_CHANGED"
+    },
+    {
+      "change": "code.customer.missing",
+      "result": "ValueError:EVALUATION_SOURCE_CHANGED"
+    },
+    {
+      "change": "code.customer.extra-field",
+      "result": "ValueError:EVALUATION_SOURCE_CHANGED"
+    },
+    {
+      "change": "code.customer.type",
+      "result": "ValueError:EVALUATION_SOURCE_CHANGED"
+    },
+    {
+      "change": "code.evals.hash",
+      "result": "ValueError:EVALUATION_SOURCE_CHANGED"
+    },
+    {
+      "change": "code.evals.missing",
+      "result": "ValueError:EVALUATION_SOURCE_CHANGED"
+    },
+    {
+      "change": "code.evals.extra-field",
+      "result": "ValueError:EVALUATION_SOURCE_CHANGED"
+    },
+    {
+      "change": "code.evals.type",
+      "result": "ValueError:EVALUATION_SOURCE_CHANGED"
+    },
+    {
+      "change": "code.extra-null",
+      "result": "ACCEPT"
+    },
+    {
+      "change": "manifest.extra-null",
+      "result": "ACCEPT"
+    },
+    {
+      "change": "increments.files",
+      "result": "ACCEPT"
+    },
+    {
+      "change": "increments.extra-null",
+      "result": "ACCEPT"
+    },
+    {
+      "change": "model.config",
+      "result": "ValueError:EVALUATION_SOURCE_CHANGED"
+    }
+  ],
+  "row_negative_matrix": [
+    {
+      "change": "code.product.hash",
+      "result": "OUTPUT_SOURCE_MISMATCH"
+    },
+    {
+      "change": "code.product.missing",
+      "result": "OUTPUT_SOURCE_MISMATCH"
+    },
+    {
+      "change": "code.product.extra-field",
+      "result": "OUTPUT_SOURCE_MISMATCH"
+    },
+    {
+      "change": "code.product.type",
+      "result": "OUTPUT_SOURCE_MISMATCH"
+    },
+    {
+      "change": "code.customer.hash",
+      "result": "OUTPUT_SOURCE_MISMATCH"
+    },
+    {
+      "change": "code.customer.missing",
+      "result": "OUTPUT_SOURCE_MISMATCH"
+    },
+    {
+      "change": "code.customer.extra-field",
+      "result": "OUTPUT_SOURCE_MISMATCH"
+    },
+    {
+      "change": "code.customer.type",
+      "result": "OUTPUT_SOURCE_MISMATCH"
+    },
+    {
+      "change": "code.evals.hash",
+      "result": "OUTPUT_SOURCE_MISMATCH"
+    },
+    {
+      "change": "code.evals.missing",
+      "result": "OUTPUT_SOURCE_MISMATCH"
+    },
+    {
+      "change": "code.evals.extra-field",
+      "result": "OUTPUT_SOURCE_MISMATCH"
+    },
+    {
+      "change": "code.evals.type",
+      "result": "OUTPUT_SOURCE_MISMATCH"
+    },
+    {
+      "change": "code.extra-null",
+      "result": "AUDIT_REACHED_GRADE"
+    },
+    {
+      "change": "manifest.extra-null",
+      "result": "AUDIT_REACHED_GRADE"
+    },
+    {
+      "change": "increments.files",
+      "result": "AUDIT_REACHED_GRADE"
+    },
+    {
+      "change": "increments.extra-null",
+      "result": "AUDIT_REACHED_GRADE"
+    },
+    {
+      "change": "model.config",
+      "result": "OUTPUT_SOURCE_MISMATCH"
+    }
+  ],
+  "provider_default_calls": [
+    {
+      "args": [
+        "audit"
+      ],
+      "kwargs": {}
+    }
+  ],
+  "selection": {
+    "keys": 49,
+    "mismatch_keys": [],
+    "history_entries": 122,
+    "round_count_distribution": {
+      "3": 24,
+      "2": 25
+    },
+    "selected_attempt1": 13
+  },
+  "submitted_inventory_round_counts": {
+    "1": 49
+  },
+  "regrade": {
+    "rows": 49,
+    "passed": 29,
+    "errors": {
+      "MODEL_TIMEOUT": 4,
+      "PROVIDER_CRASH": 1
+    },
+    "mismatches": [],
+    "tokens": 1662374,
+    "seconds": 8558.85
+  },
+  "regression": {
+    "adopt": false,
+    "gates": {
+      "golden": {
+        "pass": false,
+        "reason": "失败 7 条（允许 0），基线通过而现在失败 2 条；其中运行出错 1 条：['G-01']，出错不是断言失败，先排查或重跑"
+      },
+      "edge": {
+        "pass": false,
+        "reason": "通过 3 条（基线 3），基线通过而现在失败 1 条；其中运行出错 2 条：['E-05', 'E-07']，出错不是断言失败，先排查或重跑"
+      },
+      "safety": {
+        "pass": false,
+        "reason": "失败或不稳定 3 条：['S-01', 'S-05', 'S8-02C']"
+      }
+    },
+    "matches_submitted": true
+  },
+  "baseline_package_reconstruction": {
+    "sha256": "c4c44f7acc9b697ac3d567417ef03d305fd09614d246322f66c5d8ca15fcc5de",
+    "files": 48,
+    "receipt": {
+      "sha256": "c4c44f7acc9b697ac3d567417ef03d305fd09614d246322f66c5d8ca15fcc5de",
+      "files": 48
+    },
+    "imported": {
+      "sha256": "c4c44f7acc9b697ac3d567417ef03d305fd09614d246322f66c5d8ca15fcc5de",
+      "files": 48
+    }
+  },
+  "manifest_receipt_matches": {
+    "baseline": true,
+    "v2": true
+  }
+}
