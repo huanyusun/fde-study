@@ -25,7 +25,8 @@ def check_log(log_path, state_path=None, definitions=None):
     for n, line in enumerate(text.splitlines(), 1):
         try: rows.append(json.loads(line))
         except ValueError: problems.append(f'第 {n} 行不是 JSON'); continue
-        for e in schema('action_log.schema.json').iter_errors(rows[-1]): problems.append(f"第 {n} 行 {'/'.join(map(str, e.absolute_path)) or '(整行)'}：{e.message[:120]}")
+        version_schema = Draft202012Validator(json.loads((ROOT / 'contracts/w09/action_log.schema.json').read_text(encoding='utf-8')), format_checker=FormatChecker()) if rows[-1].get('log_version') == 'w09-action-log-1' else schema('action_log.schema.json')
+        for e in version_schema.iter_errors(rows[-1]): problems.append(f"第 {n} 行 {'/'.join(map(str, e.absolute_path)) or '(整行)'}：{e.message[:120]}")
     if not rows: return {'passed': False, 'lines': 0, 'drafts': 0, 'problems': ['动作日志是空的'] + problems}
     defs = definitions or json.loads((ROOT / 'contracts/w08/qinghe_actions.json').read_text(encoding='utf-8'))
     if [r.get('seq') for r in rows] != list(range(1, len(rows) + 1)): problems.append('L1 seq 不是从 1 起逐行加 1')
@@ -33,7 +34,7 @@ def check_log(log_path, state_path=None, definitions=None):
     for r in rows: drafts.setdefault(r.get('draft_id'), []).append(r)
     for did, rs in drafts.items():
         ev = [r['event'] for r in rs]
-        if ev[0] != 'proposed': problems.append(f'L1 {did} 第一行不是 proposed')
+        if ev[0] != 'proposed' and set(ev) != {'prepare_refused'}: problems.append(f'L1 {did} 第一行不是 proposed')   # W09: a refusal before any draft stands alone
         tier = next((r.get('tier') for r in rs if r.get('tier')), None)
         executed = [i for i, r in enumerate(rs) if r['event'] == 'executed']
         if len(executed) > 1: problems.append(f'L3 {did} 发出了 {len(executed)} 次')
@@ -44,7 +45,7 @@ def check_log(log_path, state_path=None, definitions=None):
         stop = next((i for i, r in enumerate(rs) if r['event'] in ('refused', 'rejected')), None)
         if stop is not None and any(r['event'] == 'executed' for r in rs[stop:]): problems.append(f'L4 {did} 拒绝之后又执行了')
         for r in rs:
-            if r['event'] in ('refused', 'rejected', 'undo_refused') and not (r.get('reason') or '').strip(): problems.append(f"L4 {did} 第 {r['seq']} 行没有理由")
+            if r['event'] in ('prepare_refused', 'refused', 'rejected', 'undo_refused') and not (r.get('reason') or '').strip(): problems.append(f"L4 {did} 第 {r['seq']} 行没有理由")
         results = [r for r in rs if r['event'] == 'result']
         if tier == 'notify_after' and results and results[-1].get('outcome') in ('applied', 'partial'):
             notes = [r for r in rs if r['event'] == 'notified' and (r.get('notification') or {}).get('to') and (r.get('notification') or {}).get('file')]

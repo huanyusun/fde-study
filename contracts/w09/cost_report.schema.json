@@ -1,0 +1,157 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:fde:w09:cost-report:0.2-draft",
+ "title": "artifacts/w09/cost_report.json：按合格完成一件业务任务算的总成本",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "report_version",
+  "scope",
+  "price_assumptions",
+  "model_usage",
+  "retries",
+  "human_effort",
+  "totals",
+  "monthly_estimate",
+  "evidence",
+  "quality",
+  "per_passed_task",
+  "per_run",
+  "per_turn"
+ ],
+ "properties": {
+  "report_version": {
+   "const": "w09-cost-report-2"
+  },
+  "scope": {
+   "type": "object",
+   "required": [
+    "turns",
+    "runs",
+    "source"
+   ],
+   "description": "一次运行是一件业务任务（例如一批发券）；一次运行含若干回合（agent.run）。turns、runs 不含内容护栏的探针运行（probe_runs_excluded）"
+  },
+  "price_assumptions": {
+   "type": "object",
+   "required": [
+    "currency",
+    "input_per_million",
+    "output_per_million",
+    "cache_read_per_million",
+    "basis"
+   ],
+   "properties": {
+    "basis": {
+     "enum": [
+      "measured",
+      "estimated",
+      "unknown"
+     ]
+    },
+    "note": {
+     "type": "string"
+    }
+   }
+  },
+  "model_usage": {
+   "type": "object",
+   "required": [
+    "logical_calls",
+    "attempts",
+    "tokens_input",
+    "tokens_output",
+    "tokens_cache_read",
+    "tokens_cache_write",
+    "basis"
+   ],
+   "description": "attempts 含重试；tokens_* 是全部尝试的合计；缓存没有记录的写 null 并在 basis 里说明"
+  },
+  "retries": {
+   "type": "object",
+   "required": [
+    "attempts_beyond_first",
+    "tokens_in_retries"
+   ],
+   "description": "重试单独列出，不能只算成功那一次"
+  },
+  "human_effort": {
+   "type": "object",
+   "required": [
+    "review_minutes_per_task",
+    "rework_rate",
+    "basis"
+   ],
+   "description": "人工复核时长、返工率、人力成本（可选：每件任务的等待时长）；青禾给不出这些数，由项目组按场景事实估，basis 写 estimated"
+  },
+  "totals": {
+   "type": "object",
+   "required": [
+    "model_cost",
+    "rework_model_cost",
+    "human_cost",
+    "total"
+   ]
+  },
+  "monthly_estimate": {
+   "type": "object",
+   "required": [
+    "tasks_per_month",
+    "total",
+    "basis"
+   ],
+   "description": "每月合计 = 每月要合格完成的任务数 × per_passed_task + maintenance；maintenance 是「维护与固定运行费」= 维护工时 × 时薪（maintenance_hours_cost）+ 固定运行费（fixed_running_cost，服务器、部署环境、可观测平台）"
+  },
+  "evidence": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "quality": {
+   "type": "object",
+   "required": [
+    "runs",
+    "passed",
+    "source"
+   ],
+   "description": "同一次评测的 run.json：运行数和通过的运行数（results[].pass），C3 查运行数和 trace 一致、通过数不超过运行数"
+  },
+  "per_passed_task": {
+   "type": "object",
+   "required": [
+    "model_cost",
+    "total"
+   ],
+   "description": "按合格完成一件任务算：全部运行（含失败的）的总成本 ÷ 通过的运行数；没有通过的运行时写 null"
+  },
+  "per_run": {
+   "type": "object",
+   "required": [
+    "model_cost",
+    "total"
+   ],
+   "description": "对照：总成本 ÷ 运行数"
+  },
+  "per_turn": {
+   "type": "object",
+   "required": [
+    "model_cost",
+    "total"
+   ],
+   "description": "对照：总成本 ÷ 回合数"
+  },
+  "not_included": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "item",
+     "reason"
+    ]
+   },
+   "description": "没有算进合计的项（例如等待、维护没有估），写明原因"
+  }
+ },
+ "description": "总成本的范围：用一套上线配置，每合格完成一件业务任务，持续要花的钱和人的时间，含维护与固定运行费；不含开发与交付投入（W11），不含业务收益（W10）"
+}

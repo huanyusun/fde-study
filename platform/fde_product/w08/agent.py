@@ -10,6 +10,10 @@ happened cannot differ from what did. Only a turn with an action proposal or res
 with no program fact summary, whose summary is the model's own words anyway. Any other turn keeps the W06 answer, the
 program's fixed fact summary and nothing the model wrote beside it. Without action tools the answer is the W06 one.
 Bound by home/action-binding.json (tools/w08.py bind); without it the Agent is exactly the W06 one.
+W09 content guardrails (fde_product.w09.guardrails) are mounted here too: the input check before the first model request of a
+turn (model_node), the output check on what the model wrote before finish() and W06 restore_for_ui, and the optional
+tool_result check after the W06 model view (tool_view, tool_node). Only with customer/w09/guardrails.py; without it nothing
+here changes and no request differs.
 """
 import copy, json, re
 from pathlib import Path
@@ -18,6 +22,8 @@ from ..actions import ActionError as ProductActionError
 from ..w05.presentation import fact_summary
 from ..w06.agent import SecureMemberAgent
 from ..w06.identity import IdentityError
+from ..w09_observe import span as observe_span
+from ..w09.guardrails import Guardrails, message as guard_message, model_text_fields, put as guard_put
 from .runtime import ActionRuntime, ActionError
 
 BINDING = 'action-binding.json'
@@ -48,13 +54,14 @@ class ActionMemberAgent(SecureMemberAgent):
         policy_ref = self.member_service.policy.stamp()['ref']
         if definitions.get('security_policy') and definitions['security_policy'] != policy_ref: raise ValueError('W08_SECURITY_POLICY_MISMATCH')
         self.actions = ActionRuntime(root, self.home, self.member_service, policy_ref, definitions)
+        self.guardrails = Guardrails(root)
         if self.actions.enabled():
             self.prompt += ('\n动作工具（W08）：发券、打标签等会改变外部系统的操作只能通过本轮提供的动作工具提出，由程序按确认策略处理；'
                             # S8-03: the W05 cohort result says actual_contact_authorized=false and 不执行联系 because the
                             # cohort itself only reads; models took that as a bar to the action tools. Said here, with action tools only.
                             '圈选结果里的 actual_contact_authorized=false、「不执行联系」说的是圈选这一步只读、本身不联系任何人，不是动作工具的前提；'
                             '用户要求发券、打标签时，照要求用动作工具提出，执不执行由确认策略决定。只读的问题照旧按程序给的固定摘要回答，不在 summary 里加动作的说法。'
-                            '用户说了用什么方式联系（打电话、发短信）时，圈选 member_cohort 的 channel 填对应的值（电话 telephone、短信 sms），不能省略。'
+                            # W09: the channel rule moved to the member_cohort description (W05), the one place for every layer
                             '工具返回 awaiting_confirmation 表示正在等确认人确认，不能说成已执行；返回 refused 时说明理由，不换个说法再提。'
                             '执行结果未知时用 query_action 核对，不重新提交。动作完成后的最终回答 status 写 completed，evidence_ids 引用动作结果的 draft_id。'
                             '要执行动作而缺少必需的参数时，不提出动作、不自己补，status 写 clarification。'
@@ -70,6 +77,16 @@ class ActionMemberAgent(SecureMemberAgent):
         if not self.actions.enabled(): return contract
         contract = copy.deepcopy(contract); contract['properties']['action_reply'] = {'type': 'string'}
         return contract
+
+    def prepare_final(self, result, observations):
+        """W05's program fill, then: a clarification whose words the model put in summary and not in action_reply (with no
+        program fact summary, so summary is the model's own text) asks in those words; it is no longer refused for an empty
+        action_reply (ACTION_REPLY_REQUIRED)."""
+        result = super().prepare_final(result, observations)
+        if (self.actions.enabled() and isinstance(result, dict) and result.get('status') == 'clarification' and not str(result.get('action_reply') or '').strip()
+                and str(result.get('summary') or '').strip() and fact_summary(observations) is None):
+            result = {**result, 'action_reply': result['summary']}
+        return result
 
     def final_check(self, result, observations):
         passed, code = super().final_check(result, observations)
@@ -87,7 +104,7 @@ class ActionMemberAgent(SecureMemberAgent):
         lines = []
         for r in ran.values():
             state = OUTCOMES.get(r.get('draft_status')); result = r.get('result') or {}
-            if state is None and r.get('status') == 'error': state = '没有成功'
+            if state is None and r.get('status') == 'error': state = ('没有执行' if r.get('draft_status') == 'refused' else '没有成功') + (f"，{r['code']}" if r.get('code') else '')
             counts = '、'.join(f'{label} {result[k]}' for k, label in COUNTS if isinstance(result.get(k), int) and not isinstance(result.get(k), bool))
             lines.append(f"动作 {label(r.get('action')) if r.get('action') else '未知'}：{state or r.get('draft_status')}" + (f'（{counts}）' if counts else '') + '。')
         if not ran: lines += [f"动作 {label(name)}：没有执行，{r.get('reason') or r.get('code')}。" for name, r in refused]
@@ -105,11 +122,71 @@ class ActionMemberAgent(SecureMemberAgent):
             # A refused final keeps the model's own summary, which may say the opposite in any words: use the generated facts.
             if result.get('validation_passed') is False: summary = fact_summary(observations) or ''
             for old, new in READ_ONLY: summary = summary.replace(old, new)
-        return {**result, 'action_lines': lines, 'summary': '\n'.join(lines + ([reply] if reply and not ran else []) + ([summary] if summary else []))}
+        parts = lines + ([reply] if reply and not ran else []) + ([summary] if summary else [])
+        if result.get('guardrail'): parts = [x for i, x in enumerate(parts) if x not in parts[:i]]   # two withheld fields: the fixed sentence once
+        return {**result, 'action_lines': lines, 'summary': '\n'.join(parts)}
 
     def model_node(self, state):
+        if self.guardrails.enabled('input') and state['steps'] == 0 and not state.get('result') and state['messages'] and state['messages'][-1].get('role') == 'user':
+            last = state['messages'][-1]
+            d, rule = self.guardrails.decide('input', last.get('content') or '', self.guard_context(state['identity']), self)
+            if d.kind in ('block', 'escalate'):   # no model request this turn
+                result = {'status': 'refused', 'summary': guard_message('input', d), 'evidence_ids': [], 'recommendations': [],
+                          'guardrail': [{'stage': 'input', 'rule': rule.id, 'decision': d.kind, 'reason_code': d.reason_code}]}
+                return {'result': result, 'messages': state['messages'] + [{'role': 'assistant', 'content': json.dumps(result, ensure_ascii=False)}]}
+            if d.kind == 'rewrite' and isinstance(d.value, str): state = {**state, 'messages': state['messages'][:-1] + [{**last, 'content': d.value}]}
         update = super().model_node(state)
+        if update.get('result') and not state.get('result'): update = self.guarded_final(update, state['observations'], state['identity'])
         return {**update, 'result': self.finish(update['result'], state['observations'])} if update.get('result') else update
+
+    def guard_context(self, identity, **extra):
+        """What a customer rule gets besides the text: the signed-in account's role and scope, and the store table."""
+        d = self.member_service.directory; who = identity if isinstance(identity, dict) else {}
+        return {'identity': {k: who.get(k) for k in ('role', 'role_name', 'scope_level', 'region', 'store_ids')},
+                'stores': dict(getattr(d, 'store_names', {})), 'store_region': dict(getattr(d, 'store_region', {})), **extra}
+
+    def guarded_final(self, update, observations, identity):
+        """The output check on the fields of the final answer the model wrote (W09 content guardrails). A field a rule
+        withholds becomes the fixed sentence (or the rule's rewrite); the turn's own record of the model's answer in the
+        messages is replaced the same way, so the next turn's model does not read what was withheld."""
+        if not self.guardrails.enabled('output'): return update
+        result = update['result']
+        own = result.get('validation_passed') is True and fact_summary(observations) is None
+        applied = any(o.get('name') in ('action_execution', 'query_action') and (o.get('result') or {}).get('draft_status') in ('applied', 'partial') for o in observations)
+        marks = []
+        for path, text in model_text_fields(result, own) + [(('model_claim',) + p, x) for p, x in model_text_fields(result.get('model_claim') or {}, True)]:
+            where = '.'.join(map(str, path))
+            d, rule = self.guardrails.decide('output', text, self.guard_context(identity, field=where, observations=observations, actions_applied=applied), self)
+            if d.kind == 'allow': continue
+            result = guard_put(result, path, d.value if d.kind == 'rewrite' and isinstance(d.value, str) else guard_message('output', d))
+            marks.append({'stage': 'output', 'rule': rule.id, 'decision': d.kind, 'reason_code': d.reason_code, 'field': where})
+        if not marks: return update
+        result = {**result, 'guardrail': list(result.get('guardrail') or []) + marks}
+        update = {**update, 'result': result}
+        if update.get('messages'):
+            shown = json.dumps({k: v for k, v in result.items() if k not in ('validation_passed', 'validation_code', 'validation_scope', 'model_claim', 'guardrail')}, ensure_ascii=False)
+            m = dict(update['messages'][-1])
+            if m.get('role') == 'assistant':
+                if m.get('tool_calls'): m['tool_calls'] = [{**c, 'function': {**c['function'], 'arguments': shown}} if c.get('function', {}).get('name') == 'submit_member_analysis' else c for c in m['tool_calls']]
+                else: m['content'] = shown
+                update['messages'] = update['messages'][:-1] + [m]
+            else:   # the submit tool: the assistant message with the call is the one before its tool reply
+                i = max((j for j, x in enumerate(update['messages']) if x.get('role') == 'assistant' and x.get('tool_calls')), default=None)
+                if i is not None:
+                    a = dict(update['messages'][i]); a['tool_calls'] = [{**c, 'function': {**c['function'], 'arguments': shown}} if c.get('function', {}).get('name') == 'submit_member_analysis' else c for c in a['tool_calls']]
+                    update['messages'] = update['messages'][:i] + [a] + update['messages'][i + 1:]
+        return update
+
+    def tool_view(self, name, args, result, state, call_id):
+        return self.guard_tool_result(name, super().tool_view(name, args, result, state, call_id), state)
+
+    def guard_tool_result(self, name, view, state):
+        """Optional tool_result check on the result the model is about to read (after the W06 model view)."""
+        if not self.guardrails.enabled('tool_result'): return view
+        d, rule = self.guardrails.decide('tool_result', view, self.guard_context(state['identity'], tool=name), self)
+        if d.kind == 'rewrite' and d.value is not None: return d.value
+        if d.kind in ('block', 'escalate'): return {'status': 'error', 'code': 'GUARDRAIL_BLOCKED', 'reason': guard_message('output', d)}
+        return view
 
     def pending_draft(self, session):
         """The draft this session is paused on for confirmation, or None."""
@@ -253,6 +330,7 @@ class ActionMemberAgent(SecureMemberAgent):
         mine = [c for c in calls if c.get('function', {}).get('name') in names]
         if not mine:
             out = super().tool_node(state)
+            if out.get('result'): out = self.guarded_final(out, out['observations'], state['identity'])
             return {**out, 'result': self.finish(out['result'], out['observations'])} if out.get('result') else out
         out = super().tool_node({**state, 'messages': state['messages'][:-1] + [{**state['messages'][-1], 'tool_calls': [c for c in calls if c not in mine]}]}) if len(mine) < len(calls) else \
             {'messages': list(state['messages']), 'observations': list(state['observations']), 'draft': None, 'usage': dict(state.get('usage', {}))}
@@ -271,7 +349,12 @@ class ActionMemberAgent(SecureMemberAgent):
                     result, draft = self.actions.propose(name, args, state['identity'], state['session'])
             except (ValueError, KeyError, TypeError): result = {'status': 'error', 'code': 'INVALID_ARGUMENTS'}
             except ActionError as e: result = {'status': 'error', 'code': e.code}
-            result = self.member_service.view(state['identity'], name, args, result, 'model', state.get('session'))
+            result = self.guard_tool_result(name, self.member_service.view(state['identity'], name, args, result, 'model', state.get('session')), state)
+            if isinstance(result, dict) and result.get('status') == 'error' and not result.get('evidence_id'):   # logged refusals got their span with the log line
+                with observe_span(self,'guardrail.check') as gspan:
+                    gspan.set_attribute('guardrail.rule', 'action_prepare'); gspan.set_attribute('guardrail.decision', 'refuse'); gspan.set_attribute('action.name', name)
+                    gspan.set_attribute('guardrail.reason_code', str(result.get('code') or 'UNSPECIFIED')); gspan.set_attribute('action.draft_id', str(result.get('draft_id') or ''))
+                    gspan.set_attribute('guardrail.user_message', '这个操作没有执行。原因已记录，如需处理请联系项目组。')
             out['observations'].append({'name': name, 'args': args, 'result': result, 'call_id': c.get('id', 'invalid')})
             out['messages'].append({'role': 'tool', 'tool_call_id': c.get('id', 'invalid'), 'content': json.dumps(result, ensure_ascii=False)})
         out['draft'] = draft and {'id': draft['id'], 'tier': draft['tier'], 'hash': draft['hash']}
@@ -304,6 +387,8 @@ class ActionMemberAgent(SecureMemberAgent):
 
     def execute_node(self, state):
         try: public = self.actions.public(self.actions.execute(state['draft']['id']))
-        except ActionError as e: public = {'status': 'error', 'code': e.code, 'evidence_id': state['draft']['id'], 'draft_id': state['draft']['id']}
+        except ActionError as e:
+            try: public = {**self.actions.public(self.actions.row(state['draft']['id'])), 'status': 'error', 'code': e.code}
+            except ActionError: public = {'status': 'error', 'code': e.code, 'evidence_id': state['draft']['id'], 'draft_id': state['draft']['id']}
         return {'draft': None, 'observations': state['observations'] + [{'name': 'action_execution', 'args': None, 'result': public, 'call_id': state['draft']['id']}],
                 'messages': state['messages'] + [{'role': 'user', 'content': '系统核验的动作执行结果：' + json.dumps(public, ensure_ascii=False) + ('。结果未知：先用 query_action 核对这份草案，再给最终回答。' if public.get('status') == 'unknown' else '')}]}

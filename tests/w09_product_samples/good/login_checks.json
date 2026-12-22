@@ -1,0 +1,30 @@
+{
+ "version": "w09-login-checks-1",
+ "at": "2026-11-07T15:00:00+0800",
+ "position_roles_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+ "mapping_version": "sample-roles-1",
+ "checks": [
+  {
+   "case": "valid",
+   "accepted": true,
+   "code": null,
+   "role": "hq_member_ops",
+   "scope_level": "company"
+  },
+  {
+   "case": "expired",
+   "accepted": false,
+   "code": "CREDENTIAL_EXPIRED"
+  },
+  {
+   "case": "wrong_key",
+   "accepted": false,
+   "code": "CREDENTIAL_SIGNATURE_INVALID"
+  },
+  {
+   "case": "unmapped_position",
+   "accepted": false,
+   "code": "POSITION_UNMAPPED"
+  }
+ ]
+}

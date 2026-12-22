@@ -1,0 +1,199 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:fde:w09:trace-span:0.1-draft",
+ "title": "artifacts/w09/trace_sample.jsonl 的一行：一个 span（本机文件导出的格式）",
+ "description": "标准 trace 由课程方保证。字段只写本课程自己的名字，不引用 OpenTelemetry GenAI 语义约定的版本（该约定 2026-05 迁到独立仓库，尚未发布版本）。一次请求的全部 span 共用 trace_id；agent.run 是根，attributes 里的 request.id 与动作日志的 request_id 相同。",
+ "type": "object",
+ "required": [
+  "trace_id",
+  "span_id",
+  "parent_span_id",
+  "name",
+  "start_time",
+  "end_time",
+  "attributes",
+  "status"
+ ],
+ "properties": {
+  "trace_id": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{32}$"
+  },
+  "span_id": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{16}$"
+  },
+  "parent_span_id": {
+   "anyOf": [
+    {
+     "type": "string",
+     "pattern": "^[0-9a-f]{16}$"
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "name": {
+   "enum": [
+    "agent.run",
+    "model.call",
+    "tool.call",
+    "guardrail.check",
+    "action.propose",
+    "action.confirm",
+    "action.execute",
+    "action.query",
+    "action.undo",
+    "marketing.request"
+   ]
+  },
+  "start_time": {
+   "type": "integer",
+   "description": "纳秒"
+  },
+  "end_time": {
+   "type": "integer"
+  },
+  "status": {
+   "enum": [
+    "UNSET",
+    "OK",
+    "ERROR"
+   ]
+  },
+  "attributes": {
+   "type": "object"
+  }
+ },
+ "allOf": [
+  {
+   "if": {
+    "properties": {
+     "name": {
+      "const": "agent.run"
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "parent_span_id": {
+      "type": "null"
+     },
+     "attributes": {
+      "required": [
+       "request.id",
+       "session.id",
+       "release.version",
+       "release.group",
+       "prompt.version",
+       "prompt.sha256",
+       "account.id"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "name": {
+      "const": "model.call"
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "attributes": {
+      "required": [
+       "model.name",
+       "model.attempts",
+       "tokens.input",
+       "tokens.output",
+       "tokens.source"
+      ],
+      "properties": {
+       "prompt.sent_sha256": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$",
+        "description": "这次请求实际发出的指令部分：第一条非 system 消息之前的全部 system 消息（当前账号说明、策略 before_model 的改动都已在内），按顺序求哈希，每条前加 UTF-8 字节数和冒号；同一版本、同一账号相同，进评测版本清单。W06 起有。agent.run 的 prompt.sha256 只是固定的产品提示词"
+       },
+       "prompt.sent_all_system_sha256": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$",
+        "description": "这次请求的全部 system 消息（含对话中间每轮的证据清单）按同样方法求的哈希，每次请求不同，只用于审计，不进版本清单"
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "name": {
+      "const": "tool.call"
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "attributes": {
+      "required": [
+       "tool.name",
+       "tool.status"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "name": {
+      "const": "guardrail.check"
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "attributes": {
+      "required": [
+       "guardrail.rule",
+       "guardrail.decision",
+       "guardrail.reason_code"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "name": {
+      "pattern": "^action\\."
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "attributes": {
+      "required": [
+       "action.name",
+       "action.id",
+       "action.draft_id"
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "x-attribute-notes": {
+  "tokens.cache_read": "OpenTelemetry 的属性不能为空值：供应商没有返回缓存明细时不写 tokens.cache_read、tokens.cache_write，并写 tokens.source=unknown；成本报告里对应写 null（未知），不能写 0",
+  "model.attempts": "这次逻辑调用实际发出的请求次数，含重试；tokens.* 是全部尝试的合计",
+  "release.group": "灰度分组，例如 stable、canary",
+  "guardrail.decision": "一处定词表：W08 动作护栏写 refuse；W09 内容护栏写 block、rewrite、escalate（allow 不留 span）",
+  "guardrail.stage": "W09 内容护栏才有：input（用户这一轮的输入）、output（模型写的回答字段，guardrail.field 写是哪个字段）、tool_result（交给模型前的工具结果）；W08 动作护栏没有这个属性",
+  "guardrail.user_message": "用户看到的固定说法：block、escalate 时写（fde_product.w09.guardrails.MESSAGES），rewrite 不写"
+ }
+}

@@ -1,6 +1,7 @@
 """OpenTelemetry local evidence, with opt-in OTLP export for W9."""
 import json,threading
 from pathlib import Path
+from . import VERSION
 from opentelemetry.sdk.trace import TracerProvider
 from opentelemetry.sdk.trace.export import SimpleSpanProcessor,SpanExporter,SpanExportResult
 from opentelemetry.sdk.resources import Resource
@@ -16,7 +17,7 @@ class FileExporter(SpanExporter):
     def shutdown(self):pass
 
 def setup(path,endpoint=None,headers=None):
-    provider=TracerProvider(resource=Resource.create({'service.name':'fde-member-agent','service.version':'0.2.0-w1'}))
+    provider=TracerProvider(resource=Resource.create({'service.name':'fde-member-agent','service.version':VERSION}))
     provider.add_span_processor(SimpleSpanProcessor(FileExporter(path)))
     if endpoint:
         from opentelemetry.exporter.otlp.proto.http.trace_exporter import OTLPSpanExporter

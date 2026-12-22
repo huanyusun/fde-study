@@ -7,7 +7,7 @@ the customer files from customer/w06 (policy, service, security_policy.yaml, fie
 import hashlib, inspect, json
 from pathlib import Path
 from ..w05.runtime import MemberService, digest
-from .identity import Directory, IdentityError
+from .identity import Directory, IdentityError, model_account
 from .policy import AllowAll, RegressionAllowAll, denial, load_policy, load_module
 
 ENGINE = Path(__file__).resolve().parents[3]
@@ -57,7 +57,7 @@ class SecureMemberService(MemberService):
             try: read_security_binding(self.binding_path.parent)
             except ValueError as e: return denial('W06_SECURITY_FILES_CHANGED_REBIND_REQUIRED', '安全策略文件已变化，请重新绑定后再用。', detail=str(e))
         policy = self.policy_for(identity)
-        stamp = {'security_policy': policy.stamp()['ref'], 'security_policy_sha256': policy.sha256, 'account_id': identity['account_id']}
+        stamp = {'security_policy': policy.stamp()['ref'], 'security_policy_sha256': policy.sha256, 'account_id': model_account(identity)}
         result = policy.before_query(identity, name, args)
         if result is None and name == 'member_cohort':
             result = self.ambiguous_store(args, identity)
@@ -97,7 +97,7 @@ class SecureMemberService(MemberService):
         # Contract failures are built by the W05 wrapper without invoke(); they carry the same policy stamp.
         if isinstance(identity, dict) and 'account_id' in identity and 'security_policy' not in result.get('versions', {}):
             policy = self.policy_for(identity); result = {k: v for k, v in result.items() if k != 'evidence_id'}
-            result['versions'] = {**result.get('versions', {}), 'security_policy': policy.stamp()['ref'], 'security_policy_sha256': policy.sha256, 'account_id': identity['account_id']}
+            result['versions'] = {**result.get('versions', {}), 'security_policy': policy.stamp()['ref'], 'security_policy_sha256': policy.sha256, 'account_id': model_account(identity)}
             result['evidence_id'] = digest(result)
         return result
 

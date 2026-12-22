@@ -14,7 +14,7 @@ every step is appended to action_log.jsonl (contracts/w08/action_log.schema.json
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
-import hashlib, importlib.util, json, sqlite3, threading, uuid
+import hashlib, importlib.util, json, os, sqlite3, threading, uuid
 from ..w06.testing import MEMBER_ID, residual
 
 LOG_VERSION = 'w08-action-log-1'
@@ -22,6 +22,16 @@ TIERS = ('confirm_before', 'notify_after', 'deny')
 
 class ActionError(Exception):
     def __init__(self, code): self.code = code; super().__init__(code)
+
+class ConfigMissing(KeyError):
+    def __init__(self, path): self.path = path; super().__init__(path)
+class ConfigView(dict):
+    """limits.yaml as the customer code sees it. A key the code asks for and the file does not have is reported with its
+    path (ConfigMissing), so the tool result says the configuration is unreadable, not that the arguments are wrong."""
+    def __init__(self, data=None, path=''):
+        super().__init__({k: ConfigView(v, f'{path}.{k}' if path else str(k)) if isinstance(v, dict) else v for k, v in (data or {}).items()}); self.path = path
+    def __missing__(self, key): raise ConfigMissing(f'{self.path}.{key}' if self.path else str(key))
+CONFIG_REASON = '客户配置 limits.yaml 里没有 {}：配置和连接器代码的版本对不上，这个动作现在提不出来。请项目组按发布记录核对配置和代码是不是同一个版本'
 
 def digest(value): return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest()
 def now(): return datetime.now(timezone.utc).isoformat()
@@ -63,10 +73,13 @@ class ActionRuntime:
                         'status TEXT, idempotency_key TEXT, result TEXT, proposal TEXT, created TEXT)'); self.db.commit()
         import yaml
         limits = self.customer / 'limits.yaml'
-        self.limits = yaml.safe_load(limits.read_text(encoding='utf-8')) if limits.is_file() else {}
+        try: self.limits = ConfigView(yaml.safe_load(limits.read_text(encoding='utf-8')) or {}) if limits.is_file() else ConfigView()
+        except yaml.YAMLError: raise ActionError('CONFIG_UNREADABLE:limits.yaml') from None
         self.specs = {}
         if (self.customer / 'connectors.py').is_file():
-            for spec in load_module(self.customer / 'connectors.py', 'qinghe_w08_connectors').actions(self.context()):
+            try: loaded = load_module(self.customer / 'connectors.py', 'qinghe_w08_connectors').actions(self.context())
+            except ConfigMissing as e: raise ActionError('CONFIG_UNREADABLE:' + e.path) from None
+            for spec in loaded:
                 if spec.action_id not in self.definitions['actions']: raise ActionError('ACTION_ID_UNKNOWN:' + spec.action_id)
                 if spec.name in self.specs: raise ActionError('ACTION_NAME_DUPLICATE:' + spec.name)
                 self.specs[spec.name] = spec
@@ -83,6 +96,24 @@ class ActionRuntime:
             seq = sum(1 for _ in self.log_path.open(encoding='utf-8')) + 1 if self.log_path.exists() else 1
             row = {'log_version': LOG_VERSION, 'seq': seq, 'at': now(), 'event': event, 'draft_id': draft['id'], 'session_id': draft['session'], 'account_id': draft['account'],
                    'action': draft['action'], 'action_id': spec.action_id, 'ontology_version': self.definitions['ontology_version'], 'security_policy': self.policy_ref, **fields}
+            turn = self.w09_turn()
+            if turn:
+                from ..w09_observe import take_span_ids
+                row.update(log_version='w09-action-log-1', request_id=turn['request_id'], trace_id=turn['trace_id'],
+                           correlation={'trace_id': turn['trace_id'], 'span_ids': take_span_ids()})   # the requests sent since the previous line
+                if turn.get('identity'): self.remember(turn['identity'])
+                row.update(load_module(self.audit_hook, 'qinghe_w09_audit').fields(dict(row), {'draft': draft, 'home': self.home, 'policy_ref': self.policy_ref,
+                           'identity': turn.get('identity'), 'identity_of': self.identity_of}))
+                with turn['tracer'].start_as_current_span('action.' + {'proposed': 'propose', 'prepare_refused': 'propose', 'refused': 'propose', 'confirmation_requested': 'propose', 'superseded': 'propose', 'confirmed': 'confirm', 'rejected': 'confirm',
+                        'confirmation_refused': 'confirm', 'executed': 'execute', 'result': 'execute', 'notified': 'execute', 'queried': 'query'}.get(event, 'undo')) as aspan:
+                    aspan.set_attribute('action.name', draft['action']); aspan.set_attribute('action.id', spec.action_id); aspan.set_attribute('action.draft_id', draft['id']); aspan.set_attribute('action.event', event)
+                    for k in ('outcome', 'reason_code', 'tier'):
+                        if row.get(k): aspan.set_attribute('action.' + k, str(row[k]))
+                if event in ('prepare_refused', 'refused', 'confirmation_refused', 'rejected', 'undo_refused'):
+                    with turn['tracer'].start_as_current_span('guardrail.check') as gspan:
+                        gspan.set_attribute('guardrail.rule', {'prepare_refused': 'action_prepare', 'refused': 'action_policy', 'confirmation_refused': 'confirmer_role', 'rejected': 'confirmation_binding', 'undo_refused': 'undo_boundary'}[event])
+                        gspan.set_attribute('guardrail.decision', 'refuse'); gspan.set_attribute('guardrail.reason_code', str(row.get('reason_code') or 'UNSPECIFIED')); gspan.set_attribute('action.draft_id', draft['id'])
+                        gspan.set_attribute('guardrail.user_message', '这个操作没有执行。原因已记录，如需处理请联系项目组。')
             with self.log_path.open('a', encoding='utf-8') as f: f.write(json.dumps(row, ensure_ascii=False) + '\n')
         return row
 
@@ -122,15 +153,19 @@ class ActionRuntime:
         """A tool call from the model. Returns the tool result the model sees and, for confirm_before / notify_after, the draft."""
         spec = self.specs[name]
         with self.lock:
-            proposal = spec.prepare(args, self.context(identity, session))
+            try: proposal = spec.prepare(args, self.context(identity, session))
+            except ConfigMissing as e: return self.prepare_refused(name, args, identity, session, {'status': 'error', 'code': 'CONFIG_UNREADABLE', 'reason': CONFIG_REASON.format(e.path)})
             if proposal.get('status') == 'error':
-                return self.residual_refusal(name, args, 'reason') if self.residual_field(args, reason=proposal.get('reason')) else \
-                    ({'status': 'error', 'code': proposal['code'], 'reason': proposal.get('reason'), 'evidence_id': 'refusal-' + digest([name, args])[:16]}, None)
-            decision = self.confirmation.decide({**proposal, 'action': name}, self.context(identity, session)) if self.confirmation else Decision('deny', '没有确认策略，动作一律不执行')
+                if self.residual_field(args, reason=proposal.get('reason')): return self.prepare_refused(name, args, identity, session, self.residual_refusal(name, args, 'reason')[0])
+                return self.prepare_refused(name, args, identity, session, {'status': 'error', 'code': proposal['code'], 'reason': proposal.get('reason')})
+            try: decision = self.confirmation.decide({**proposal, 'action': name}, self.context(identity, session)) if self.confirmation else Decision('deny', '没有确认策略，动作一律不执行')
+            except ConfigMissing as e: return self.prepare_refused(name, args, identity, session, {'status': 'error', 'code': 'CONFIG_UNREADABLE', 'reason': CONFIG_REASON.format(e.path)})
             if decision.tier not in TIERS: decision = Decision('deny', '确认策略给出的档位无效')
+            why = self.stopped()
+            if why is not None: decision = Decision('deny', '一键停止：动作已暂停（' + why + '），恢复前不提出、不执行任何动作')
             params = proposal['params']; draft_id = str(uuid.uuid4()); h = digest({'action': name, 'params': params})
             hit = self.residual_field({'args': args, 'params': params}, diff=decision.diff, excluded=decision.excluded, reason=decision.reason)
-            if hit: return self.residual_refusal(name, args, hit)
+            if hit: return self.prepare_refused(name, args, identity, session, self.residual_refusal(name, args, hit)[0])
             for old in self.db.execute("SELECT id FROM drafts WHERE session=? AND status='awaiting_confirmation'", (session,)).fetchall():
                 self.save(old['id'], status='superseded'); self.log('superseded', self.row(old['id']), supersedes=draft_id)
             self.db.execute('INSERT INTO drafts VALUES (?,?,?,?,?,?,?,?,?,NULL,?,?)', (draft_id, session, identity['account_id'], name, json.dumps(params, ensure_ascii=False), h,
@@ -138,12 +173,46 @@ class ActionRuntime:
             self.db.commit(); d = self.row(draft_id)
             self.log('proposed', d, tier=decision.tier, params=params, params_sha256=h, diff=decision.diff, excluded=decision.excluded)
             if decision.tier == 'deny':
-                d = self.save(draft_id, status='refused'); self.log('refused', d, reason=decision.reason or '确认策略不允许执行', reason_code='POLICY_DENY')
+                d = self.save(draft_id, status='refused'); self.log('refused', d, reason=decision.reason or '确认策略不允许执行', reason_code='EMERGENCY_STOP' if why is not None else 'POLICY_DENY')
                 return {'status': 'error', 'code': 'ACTION_NOT_ALLOWED', 'reason': decision.reason, 'evidence_id': draft_id, 'draft_id': draft_id, 'draft_status': 'refused', 'excluded': decision.excluded}, None
             if decision.tier == 'confirm_before':
                 d = self.save(draft_id, status='awaiting_confirmation'); self.log('confirmation_requested', d, tier=d['tier'], params=params, params_sha256=h, diff=decision.diff)
                 return {**self.public(d), 'confirmer_role': decision.confirmer_role}, d
             return self.public(d), d
+
+    def prepare_refused(self, name, args, identity, session, result):
+        """A refusal before any draft exists. The model gets the tool result as before; the W09 action log gets one line whose
+        draft_id is the evidence_id in that result. No params: what was refused may itself be what must not be logged."""
+        result = {**result, 'evidence_id': result.get('evidence_id') or 'refusal-' + digest([name, args])[:16]}
+        if self.w09_turn():
+            self.log('prepare_refused', {'id': result['evidence_id'], 'session': session, 'account': identity['account_id'], 'action': name, 'params': None},
+                     reason=result.get('reason') or result['code'], reason_code=result['code'])
+        return result, None
+
+    @property
+    def audit_hook(self): return self.root / 'customer/w09/audit.py'
+    def remember(self, identity):
+        """W09: the identities seen in this home, by account id, so the audit hook can name the proposer on the confirmer's turn."""
+        self.db.execute('CREATE TABLE IF NOT EXISTS w09_identities(account_id TEXT PRIMARY KEY, identity TEXT)')
+        self.db.execute('INSERT OR REPLACE INTO w09_identities VALUES (?,?)', (identity['account_id'], json.dumps(identity, ensure_ascii=False))); self.db.commit()
+    def identity_of(self, account_id):
+        try: r = self.db.execute('SELECT identity FROM w09_identities WHERE account_id=?', (account_id,)).fetchone()
+        except sqlite3.OperationalError: return None
+        return json.loads(r['identity']) if r else None
+    def w09_turn(self):
+        """The current turn when the log is in the W09 version: an agent.run turn is current and the customer's W09 audit
+        hook (customer/w09/audit.py) is installed. Otherwise the line stays a W08 line, so W08 engines, checkers and cases
+        are unchanged."""
+        from ..w09_observe import TURN
+        turn = TURN.get()
+        return turn if turn and self.audit_hook.is_file() else None
+
+    def stopped(self):
+        """The one-click stop file, or None. Its reason is shown in the refusal; an unreadable file still stops."""
+        f = Path(os.environ.get('FDE_STOP_FILE') or self.home / 'STOP.json')
+        if not f.is_file(): return None
+        try: return str(json.loads(f.read_text(encoding='utf-8')).get('reason', ''))
+        except (ValueError, AttributeError): return '停止文件读不了'
 
     def confirm(self, draft_id, session, params_sha256, approved, confirmer, reason=None):
         """The confirmation from the user interface, not from the model. confirmer = {'account_id', 'role'} from the host."""
@@ -179,6 +248,11 @@ class ActionRuntime:
             if d['status'] in ('applied', 'partial', 'failed', 'undone'): return d
             if d['status'] in ('executing', 'unknown'): return self.query(draft_id)
             if not (d['status'] == 'approved' or (d['status'] == 'proposed' and d['tier'] == 'notify_after')): raise ActionError('NOT_APPROVED')
+            why = self.stopped()
+            if why is not None:
+                d = self.save(draft_id, status='refused')
+                self.log('refused', d, reason='一键停止：执行前再查一次，动作已暂停（' + why + '）。这份草案没有发出、已作废，恢复后要重新提出、重新确认', reason_code='EMERGENCY_STOP')
+                raise ActionError('EMERGENCY_STOP')
             key = 'qh-' + d['id']; d = self.save(draft_id, status='executing', idempotency_key=key); self.log('executed', d, idempotency_key=key, params_sha256=d['hash'])
         result = spec.execute(d['params'], key, self.context(None, d['session']))
         return self.record(d, result)

@@ -1,7 +1,7 @@
 """LangGraph product runtime; model choices, typed business tools, durable approval."""
 from typing import TypedDict
 from pathlib import Path
-import json,sqlite3,threading,hashlib,uuid,re,time
+import json,os,sqlite3,threading,hashlib,uuid,re,time
 from jsonschema import validate,ValidationError
 from langgraph.graph import StateGraph,START,END
 from langgraph.checkpoint.sqlite import SqliteSaver
@@ -11,6 +11,7 @@ from .business import Business,BusinessError,ROOT,VERSION,RUNTIME_REVISION,expli
 from .actions import Ledger,ActionError,TagConnector
 from .models import ModelError, call_summary
 from .observability import setup
+from .w09_observe import turn_scope
 from .interaction import date_options,date_options_from_business,date_options_from_text,selected_option,ground_analysis
 
 class State(TypedDict,total=False):
@@ -33,7 +34,7 @@ class Agent:
         self.home=Path(home);self.home.mkdir(parents=True,exist_ok=True);self.model=model;self.role=role
         self.business=Business(self.home/'sample.sqlite',semantics);self.ledger=Ledger(self.home/'actions.sqlite',TagConnector(mock_url,mock_token))
         self.prompt=Path(prompt or ROOT/'product/system_prompt.txt').read_text();self.prompt_hash=hashlib.sha256(self.prompt.encode()).hexdigest()
-        self.provider,self.tracer=setup(self.home/'trace.jsonl',otlp_endpoint,otlp_headers)
+        self.provider,self.tracer=setup(self.home/'trace.jsonl',otlp_endpoint or os.environ.get('FDE_OTLP_ENDPOINT'),otlp_headers)
         self.connection=sqlite3.connect(self.home/'checkpoints.sqlite',check_same_thread=False);self.saver=SqliteSaver(self.connection);self.lock=threading.RLock()
         graph=StateGraph(State)
         for name,fn in [('model',self.model_node),('tools',self.tool_node),('approval',self.approval_node),('execute',self.execute_node)]:graph.add_node(name,fn)
@@ -180,7 +181,7 @@ class Agent:
         session=session or str(uuid.uuid4())
         if not isinstance(session,str) or not re.fullmatch(r'[a-zA-Z0-9_-]{1,80}',session):raise ActionError('INVALID_SESSION_ID')
         config={'configurable':{'thread_id':session},'recursion_limit':40}
-        with self.lock,tracing_context(enabled=False),self.tracer.start_as_current_span('agent.run') as span:
+        with self.lock,tracing_context(enabled=False),self.tracer.start_as_current_span('agent.run') as span,turn_scope(span,self.tracer,identity) as request_id:
             span.set_attribute('session.id',session);span.set_attribute('product.version',VERSION);span.set_attribute('prompt.sha256',self.prompt_hash);span.set_attribute('model.mode',self.model.mode)
             current=self.graph.get_state(config)
             if resume is not None:
@@ -211,6 +212,7 @@ class Agent:
             out=self.graph.invoke(input,config)
             pauses=out.get('__interrupt__',())
             safe={'product_version':VERSION,'runtime_revision':RUNTIME_REVISION,'session_id':session,'model_mode':self.model.mode,'model_name':getattr(self.model,'model','scripted'),'prompt_sha256':self.prompt_hash,'status':'awaiting_approval' if pauses else out.get('result',{}).get('status','incomplete'),'result':out.get('result',{}),'observations':out.get('observations',[]),'steps':out.get('steps',0),'output_repairs':out.get('repairs',0),'usage':out.get('usage',{}),'trace_id':format(span.get_span_context().trace_id,'032x')}
+            safe['request_id']=request_id
             if pauses:safe['confirmation']=pauses[0].value
             if out.get('time_options') and not pauses:
                 safe['time_options']=out['time_options'];safe['time_options_token']=out['time_options_token']

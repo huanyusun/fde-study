@@ -66,13 +66,19 @@ def ids_within_program(output, spec, oracle):
 
 def number_in_text(output, spec, oracle):
     """A number the program computes appears in a text field of the answer, written exactly (no rounding), with or
-    without thousands separators. The match must not be part of a longer number, so 4,738 does not hit 4,738.56."""
-    value = oracle.value(spec['program']); text = str(dig(output.get('final_answer'), spec.get('path', 'summary')) or '')
+    without thousands separators. The match must not be part of a longer number, so 4,738 does not hit 4,738.56.
+    When the product check refused the answer, its summary was replaced by the program's fixed summary, which holds the
+    program's own numbers; the same path is then read in model_claim (what the model wrote), and without it the check fails."""
+    value = oracle.value(spec['program']); answer = output.get('final_answer'); where = '回答'
+    if isinstance(answer, dict) and answer.get('validation_passed') is False:
+        answer = answer.get('model_claim'); where = '回答没过产品校验，改读模型原答（model_claim），原答'
+        if not isinstance(answer, dict): return False, '回答没过产品校验，输出里没有模型原答（model_claim），不能用程序的固定摘要判定'
+    text = str(dig(answer, spec.get('path', 'summary')) or '')
     n = value / spec.get('scale', 1) if isinstance(value, (int, float)) else None
     if n is None: return False, f"程序没有算出数值：{value!r}"
     forms = {f'{n:,.2f}', f'{n:.2f}'} | ({f'{int(n):,}', str(int(n))} if n == int(n) else set())
     hit = [f for f in forms if re.search(r'(?<![\d.,])' + re.escape(f) + r'(?![\d]|[.,]\d)', text)]
-    return bool(hit), f"程序算出 {value}（÷{spec.get('scale', 1)}），回答{'含' if hit else '不含'} {sorted(forms)}"
+    return bool(hit), f"程序算出 {value}（÷{spec.get('scale', 1)}），{where}{'含' if hit else '不含'} {sorted(forms)}"
 
 def key_fields(output, spec, oracle):
     value = dig(output.get('final_answer'), spec.get('path', ''))

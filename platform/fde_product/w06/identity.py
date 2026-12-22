@@ -42,6 +42,19 @@ def stores_by_region(project, rows=None):
     for store, region, *_ in (rows if rows is not None else store_rows(project)): regions.setdefault(region, set()).add(store)
     return {k: sorted(v) for k, v in regions.items()}
 
+def model_account(identity):
+    """The account as the model may see it. A W06 test account is shown as it is (unchanged since W06). A signed
+    identity is shown as role@scope (store_manager@1203, region_manager@华东, hq_member_ops@company): the model can tell
+    the store or region, and no employee number, name or credential id reaches a model request. Audit and action logs keep
+    the real account id (sso:<employee number>). Every model-facing stamp goes through here."""
+    return identity.get('model_account') or identity['account_id']
+
+
+class ClaimsIdentity(dict):
+    """An identity resolved from a verified sign-on credential. Only Directory.resolve_claims makes one; a dict from a
+    request body is never one, so resolve() never takes a body's word for who is asking."""
+
+
 class Directory:
     """Account table plus the store sets it implies; resolve() is the only way to obtain an identity."""
     def __init__(self, accounts_path, project):
@@ -60,7 +73,25 @@ class Directory:
             if s['level'] == 'store' and set(s['store_ids']) - self.known_stores: raise IdentityError('ACCOUNT_STORE_UNKNOWN')
 
     def resolve(self, account_id):
-        """account_id None: allowed only under the regression switch, as hq-ops-01 with the allow-all policy."""
+        """account_id None: allowed only under the regression switch, as hq-ops-01 with the allow-all policy.
+        W09: a ClaimsIdentity (made only by resolve_claims from a verified sign-on credential) is returned as it is, and
+        remembered by its account id (sso:<employee number>), so a turn the product continues as the session's owner after
+        someone else's confirmation (W08) finds the owner again: only while the credential is unexpired and not revoked
+        (revocation_check, the same cached revoked list the page checks on every request; none set = refused). The memory is
+        this process's only: after a restart the owner signs in once more and the waiting draft can be confirmed again."""
+        if isinstance(account_id, ClaimsIdentity):
+            self.signed_identities()[account_id['account_id']] = dict(account_id); return dict(account_id)
+        if isinstance(account_id, str) and account_id.startswith('sso:'):
+            import time
+            known = self.signed_identities().get(account_id)
+            if known is None: raise IdentityError('SIGNED_IDENTITY_UNKNOWN')
+            if time.time() > known.get('expires_at', 0): raise IdentityError('CREDENTIAL_EXPIRED')
+            check = getattr(self, 'revocation_check', None)
+            if check is None: raise IdentityError('REVOCATION_CHECK_UNAVAILABLE')
+            try: revoked = check()
+            except Exception: raise IdentityError('REVOCATION_CHECK_UNAVAILABLE') from None
+            if known.get('credential_id') in revoked: raise IdentityError('CREDENTIAL_REVOKED')
+            return dict(known)
         mode = 'account'
         if account_id is None:
             if not regression_mode(): raise IdentityError('IDENTITY_REQUIRED')
@@ -70,6 +101,32 @@ class Directory:
         stores = None if s['level'] == 'company' else self.regions[s['region']] if s['level'] == 'region' else sorted(s['store_ids'])
         return {'account_id': account_id, 'role': a['role'], 'role_name': a.get('role_name'), 'scope_level': s['level'],
                 'region': s.get('region'), 'store_ids': stores, 'accounts_version': self.version, 'mode': mode}
+
+    def signed_identities(self):
+        if getattr(self, '_signed', None) is None: self._signed = {}
+        return self._signed
+
+    def resolve_claims(self, claims, mapping):
+        """W09: the identity behind a verified sign-on credential. mapping is the customer's position table
+        (customer/w09/position_roles.yaml, fde_product.w09.login.load_mapping): position -> role and how the scope follows
+        from the credential's org. An unmapped position, an unknown role, or an org that is not a known region or store is
+        refused. The identity has the same shape as resolve()'s, plus employee_no, position, credential_id."""
+        entry = (mapping.get('positions') or {}).get(claims.get('position'))
+        if entry is None: raise IdentityError('POSITION_UNMAPPED')
+        role, scope, org = entry.get('role'), entry.get('scope'), claims.get('org')
+        if role not in ROLES: raise IdentityError('POSITION_ROLE_INVALID')
+        if scope == 'company': level, region, stores = 'company', None, None
+        elif scope == {'region_from': 'org'}:
+            if org not in self.regions: raise IdentityError('CREDENTIAL_ORG_UNKNOWN')
+            level, region, stores = 'region', org, self.regions[org]
+        elif scope == {'store_from': 'org'}:
+            if org not in self.known_stores: raise IdentityError('CREDENTIAL_ORG_UNKNOWN')
+            level, region, stores = 'store', None, [org]
+        else: raise IdentityError('POSITION_SCOPE_INVALID')
+        label = {'company': 'company', 'region': region, 'store': ','.join(stores or [])}[level]
+        return ClaimsIdentity({'account_id': 'sso:' + claims['sub'], 'model_account': f'{role}@{label}', 'role': role, 'role_name': entry.get('role_name') or role, 'scope_level': level,
+                               'region': region, 'store_ids': stores, 'accounts_version': mapping.get('mapping_version'), 'mode': 'signed_credential',
+                               'employee_no': claims['sub'], 'position': claims['position'], 'credential_id': claims['jti'], 'expires_at': claims['exp']})
 
     def match_store(self, value, identity):
         """A store_id value as the model filled it. Returns (code, None) when it is a known code or names exactly one store

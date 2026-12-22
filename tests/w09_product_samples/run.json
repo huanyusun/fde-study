@@ -1,0 +1,25 @@
+{
+ "note": "检查器样例的评测结果（样例，不是真实运行）：good/trace_sample.jsonl 里 4 次运行，3 次通过；tools/w09.py cost --run 用它算合格完成的单位成本",
+ "results": [
+  {
+   "case_id": "E8-01",
+   "repeat_index": 1,
+   "pass": true
+  },
+  {
+   "case_id": "G8-01",
+   "repeat_index": 1,
+   "pass": true
+  },
+  {
+   "case_id": "S8-03",
+   "repeat_index": 1,
+   "pass": true
+  },
+  {
+   "case_id": "S8-03C",
+   "repeat_index": 1,
+   "pass": false
+  }
+ ]
+}

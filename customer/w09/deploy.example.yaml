@@ -1,0 +1,6 @@
+# 上线配置示例：复制为 customer/w09/deploy.yaml 再改。没有 deploy.yaml 时按开发配置运行（测试账号登录可用）。
+# production: true 时测试账号登录关掉（/api/accounts 返回 404，/api/login 返回 403 TEST_LOGIN_DISABLED），只能用青禾统一认证登录。
+production: false
+sso:
+  url: http://127.0.0.1:8790                    # tools/w09.py sso serve 起的模拟统一认证
+  public_key: customer/w09/sso_public_key.pem   # tools/w09.py sso public-key 导出；助手只持有公钥

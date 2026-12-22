@@ -1,0 +1,103 @@
+{
+ "report_version": "w09-cost-report-2",
+ "scope": {
+  "turns": 8,
+  "runs": 4,
+  "probe_runs_excluded": 2,
+  "unit": "一次运行是一件业务任务（例如一批发券：W08 结局里小林一批一确认、单批不超过 60 人）；一次运行含若干回合（agent.run：提出、确认、执行、查询）",
+  "source": "trace_sample.jsonl",
+  "generated_by": "tools/w09.py cost，由 trace_sample.jsonl 算出"
+ },
+ "quality": {
+  "runs": 4,
+  "passed": 3,
+  "source": "run.json",
+  "source_sha256": "c0f438a5edd7d639d03d78905798eb7da9ffe46ea3a49dea1f3901882bb2e436",
+  "generated_by": "tools/w09.py cost，由同一次评测的 run.json（results[].pass）算出"
+ },
+ "price_assumptions": {
+  "currency": "CNY",
+  "input_per_million": 1.0,
+  "output_per_million": 4.0,
+  "cache_read_per_million": 0.25,
+  "basis": "estimated",
+  "note": "input_per_million：教学假设，换成自己选的服务商价目表（写明哪家、哪天）（estimated）；output_per_million：教学假设，换成自己选的服务商价目表（写明哪家、哪天）（estimated）；cache_read_per_million：教学假设，服务商没有缓存价时写 0 并说明（estimated）"
+ },
+ "model_usage": {
+  "logical_calls": 14,
+  "attempts": 14,
+  "tokens_input": 0,
+  "tokens_output": 0,
+  "tokens_cache_read": null,
+  "tokens_cache_write": null,
+  "basis": "unknown（trace 里没有 token：替身运行或供应商没有返回）；缓存 token 有 14/14 次调用没有记录，写 null",
+  "generated_by": "tools/w09.py cost，由 trace_sample.jsonl 算出"
+ },
+ "retries": {
+  "attempts_beyond_first": 0,
+  "tokens_in_retries": 0,
+  "generated_by": "tools/w09.py cost，由 trace_sample.jsonl 算出"
+ },
+ "human_effort": {
+  "review_minutes_per_task": 3,
+  "rework_rate": 0.1,
+  "hourly_cost": 80,
+  "waiting_minutes_per_task": null,
+  "basis": "estimated",
+  "note": "review_minutes_per_task：项目组估计：一件任务是一批（W08 结局小林一批一确认、单批不超过 60 人），按确认页看名单与差异约 3 分钟估（estimated）；rework_rate：项目组估计：按评测里没通过、要人工改的比例估，灰度后按实际返工次数改（estimated）；hourly_cost：项目组估计：按门店运营岗位的一般人力成本估，教学假设（estimated）；waiting_minutes_per_task：可选：确认人等待、排队的时长；估不了就保持 unknown，报告里列进 not_included（unknown）"
+ },
+ "totals": {
+  "model_cost": 0.0,
+  "rework_model_cost": 0.0,
+  "human_cost": 17.6,
+  "waiting_cost": null,
+  "total": 17.6,
+  "note": "返工的重复调用按「返工一次就重跑一遍」估：rework_model_cost = 返工率 × 模型成本（estimated）",
+  "generated_by": "tools/w09.py cost，由 cost_inputs.yaml 的数、trace 的合计和 run.json 的通过数算出"
+ },
+ "per_passed_task": {
+  "model_cost": 0.0,
+  "total": 5.87,
+  "passed_runs": 3,
+  "generated_by": "tools/w09.py cost，由 cost_inputs.yaml 的数、trace 的合计和 run.json 的通过数算出"
+ },
+ "per_run": {
+  "model_cost": 0.0,
+  "total": 4.4,
+  "generated_by": "tools/w09.py cost，由 cost_inputs.yaml 的数、trace 的合计和 run.json 的通过数算出"
+ },
+ "per_turn": {
+  "model_cost": 0.0,
+  "total": 2.2,
+  "generated_by": "tools/w09.py cost，由 cost_inputs.yaml 的数、trace 的合计和 run.json 的通过数算出"
+ },
+ "monthly_estimate": {
+  "tasks_per_month": 40,
+  "maintenance": null,
+  "maintenance_hours_cost": null,
+  "fixed_running_cost": null,
+  "total": 234.8,
+  "basis": "estimated",
+  "note": "tasks_per_month：项目组估计：按方案里每周召回、关怀批次的频率估每月批数（estimated）；maintenance_hours_per_month：可选：每月维护工时（改规则、换模型、处理报错），按人工时薪折成钱；固定运行费填在下一项；估不了就保持 unknown，报告里列进 not_included（unknown）；fixed_running_cost_per_month：可选：每月固定运行费（服务器、部署环境、可观测平台），是金额不是工时，币种同 currency；估不了就保持 unknown，报告里列进 not_included（unknown）",
+  "generated_by": "tools/w09.py cost，由 cost_inputs.yaml 的数、trace 的合计和 run.json 的通过数算出"
+ },
+ "not_included": [
+  {
+   "item": "waiting",
+   "reason": "等待时长没有估（cost_inputs.yaml 里没写或 basis 是 unknown）"
+  },
+  {
+   "item": "maintenance",
+   "reason": "每月维护工时没有估（cost_inputs.yaml 里没写或 basis 是 unknown）"
+  },
+  {
+   "item": "fixed_running_cost",
+   "reason": "每月固定运行费（服务器、部署环境、可观测平台）没有估（没写或 basis 是 unknown）"
+  }
+ ],
+ "evidence": [
+  "trace_sample.jsonl",
+  "run.json",
+  "customer/w09/cost_inputs.yaml"
+ ]
+}

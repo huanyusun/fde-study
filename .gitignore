@@ -102,3 +102,10 @@ downloads/w08/
 course-materials/w08/**/*.zip
 lectures/w08/
 work/w08-home/
+
+# W09 本周下载与课件(不入库)
+downloads/w09/
+course-materials/w09/**/*.zip
+lectures/w09/
+work/w05-prepared/
+work/w09-home/

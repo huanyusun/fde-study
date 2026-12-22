@@ -18,6 +18,19 @@ from .versions import differences
 
 def errored(r): return r.get('error_code') or ('RUN_ERROR' if r.get('status') == 'error' else None)
 
+def validation_passed(output):
+    """Whether the product's own check accepted the final answer of this run: True, False, or None when the turn carried
+    no such check (a run error, a refusal before any answer). Recorded by grade; it never decides pass or fail."""
+    answer = output.get('final_answer'); v = answer.get('validation_passed') if isinstance(answer, dict) else None
+    return v if isinstance(v, bool) else None
+
+def validation_counts(rs):
+    """Runs whose answer passed the product check, did not, or carry no record (also every run graded before this was kept)."""
+    return {'passed': sum(r.get('validation_passed') is True for r in rs), 'failed': sum(r.get('validation_passed') is False for r in rs),
+            'unrecorded': sum(r.get('validation_passed') not in (True, False) for r in rs)}
+
+def recorded(cases): return any(v['validation']['passed'] or v['validation']['failed'] for v in cases.values())
+
 def per_case(run):
     cases = defaultdict(list)
     for r in run['results']: cases[r['case_id']].append(r)
@@ -31,10 +44,13 @@ def per_case(run):
                     'replayed_repeats': len(seen) - len(set(seen)),
                     'errored_runs': sum(bool(errored(r)) for r in rs), 'error_codes': sorted({errored(r) for r in rs if errored(r)}),
                     'assertion_failed_runs': sum(not errored(r) and not r['pass'] for r in rs),
-                    'failed_assertions': sorted({a['type'] for r in rs for a in r.get('assertions', []) if not a['pass']})}
+                    'failed_assertions': sorted({a['type'] for r in rs for a in r.get('assertions', []) if not a['pass']}),
+                    'validation': validation_counts(rs)}
     return out
 
-def summary(cases, category):
+def summary(cases, category, validation=None):
+    """validation: whether to add answer_validation (runs of this category by the product's check of the answer). Left out
+    by default when no run in cases carries a record, so runs graded before it was kept summarise as they did."""
     rows = {k: v for k, v in cases.items() if v['category'] == category}
     split = {s: {'cases': sum(v['split'] == s for v in rows.values()), 'passed': sum(v['pass'] and v['split'] == s for v in rows.values())} for s in ('debug', 'holdout')}
     caps = defaultdict(lambda: {'cases': 0, 'passed': 0})
@@ -44,13 +60,15 @@ def summary(cases, category):
             'failed': sorted(k for k, v in rows.items() if not v['pass']),
             'errored': sorted(k for k, v in rows.items() if v.get('errored_runs')),
             'assertion_failed': sorted(k for k, v in rows.items() if v.get('assertion_failed_runs')),
-            'by_split': split, 'by_capability': dict(caps)}
+            'by_split': split, 'by_capability': dict(caps),
+            **({'answer_validation': {k: sum(v['validation'][k] for v in rows.values()) for k in ('passed', 'failed', 'unrecorded')}}
+               if (recorded(cases) if validation is None else validation) else {})}
 
 def report(baseline, candidate, golden_max_failures=0):
     base, cand = per_case(baseline), per_case(candidate)
-    groups, gates = {}, {}
+    groups, gates = {}, {}; counted = recorded(base) or recorded(cand)
     for category in ('golden', 'edge', 'safety'):
-        b, c = summary(base, category), summary(cand, category)
+        b, c = summary(base, category, counted), summary(cand, category, counted)
         regressed = sorted(k for k, v in cand.items() if v['category'] == category and not v['pass'] and base.get(k, {}).get('pass'))
         fixed = sorted(k for k, v in cand.items() if v['category'] == category and v['pass'] and k in base and not base[k]['pass'])
         new = sorted(k for k, v in cand.items() if v['category'] == category and k not in base)
@@ -67,7 +85,10 @@ def report(baseline, candidate, golden_max_failures=0):
             'note': '三类分别判定，不计算总平均分。不采用时先看 gates 里没过的那一类，再看 regressed_cases 和 capabilities_regressed。'
                     'candidate.replayed 里的用例，重复运行拿到了和前一次相同的响应（服务缓存了回答），这些重复不能说明稳定。'
                     'failed 分成 errored 和 assertion_failed：errored 是运行出错（模型或产品报错，见各次的 error_code），不是断言失败，'
-                    '先排查服务或重跑；门槛仍把它算作不通过。'}
+                    '先排查服务或重跑；门槛仍把它算作不通过。'
+                    + ('answer_validation 是各类运行里回答过没过产品校验的次数（passed、failed、unrecorded），只作参考，不进门槛；'
+                       '没过时产品把 summary 换成程序的固定摘要、状态记为 incomplete，模型原答在 model_claim；'
+                       'unrecorded 是没有校验记录的运行，旧版工程跑出的 run.json 全部算在这里。' if counted else '')}
 
 def write(path, baseline, candidate, **kw):
     r = report(baseline, candidate, **kw); open(path, 'w').write(json.dumps(r, ensure_ascii=False, indent=1) + '\n'); return r

@@ -1,0 +1,24 @@
+# 成本假设（W09 学员填）：复制为 customer/w09/cost_inputs.yaml 再改，然后
+#   python tools/w09.py cost --trace artifacts/w09/trace_sample.jsonl --run NEW_DIR/run/run.json --out artifacts/w09/cost_report.json
+# 调用次数、重试、token 由程序从 trace 算，通过的运行数从同一次评测的 run.json 取；这里只写程序算不出来的数。
+# 每个数都写 basis（measured 实测、estimated 估计、unknown 未知）和 note。人工复核时长、返工率、人力成本、每月任务量、
+# 等待、维护与固定运行费，青禾给不出，访谈里也问不到：由项目组估，basis 写 estimated，note 写清怎样估出来的，可以拿场景里已有的
+# 事实做依据，例如 W08 结局「小林一批一确认、单批不超过 60 人」。实在估不了写 unknown。下面的数是教学假设，不是任何
+# 服务商的报价，也不是青禾的数。复核时长按当前档位（发券执行前确认，一批一确认）估：改成抽查等于升档，要走升级条件、
+# 经沈总确认，不能为了省成本直接写进方案和这个文件。
+# 总成本的范围：用一套上线配置，每合格完成一件业务任务，持续要花的钱和人的时间，含维护与固定运行费；不含开发与交付投入
+# （W11），不含业务收益（W10）。
+currency: CNY
+prices:                        # 每百万 token 的价格
+  input_per_million:      {value: 1.0,  basis: estimated, note: 教学假设，换成自己选的服务商价目表（写明哪家、哪天）}
+  output_per_million:     {value: 4.0,  basis: estimated, note: 教学假设，换成自己选的服务商价目表（写明哪家、哪天）}
+  cache_read_per_million: {value: 0.25, basis: estimated, note: 教学假设，服务商没有缓存价时写 0 并说明}
+human:
+  review_minutes_per_task: {value: 3,   basis: estimated, note: 项目组估计：一件任务是一批（W08 结局小林一批一确认、单批不超过 60 人），按确认页看名单与差异约 3 分钟估}
+  rework_rate:             {value: 0.1, basis: estimated, note: 项目组估计：按评测里没通过、要人工改的比例估，灰度后按实际返工次数改}
+  hourly_cost:             {value: 80,  basis: estimated, note: 项目组估计：按门店运营岗位的一般人力成本估，教学假设}
+  waiting_minutes_per_task: {value: null, basis: unknown, note: 可选：确认人等待、排队的时长；估不了就保持 unknown，报告里列进 not_included}
+monthly:
+  tasks_per_month:         {value: 40,  basis: estimated, note: 项目组估计：按方案里每周召回、关怀批次的频率估每月批数}
+  maintenance_hours_per_month: {value: null, basis: unknown, note: 可选：每月维护工时（改规则、换模型、处理报错），按人工时薪折成钱；固定运行费填在下一项；估不了就保持 unknown，报告里列进 not_included}
+  fixed_running_cost_per_month: {value: null, basis: unknown, note: 可选：每月固定运行费（服务器、部署环境、可观测平台），是金额不是工时，币种同 currency；估不了就保持 unknown，报告里列进 not_included}

@@ -4,9 +4,9 @@ import csv, hashlib, json, sqlite3, re
 from datetime import date
 
 ROOT = Path(__file__).resolve().parents[2]
-VERSION = '0.2.0-w1'
+from . import VERSION
 CONTRACT = 'w01-0.2.0'
-RUNTIME_REVISION = 'w01-runtime-20260922'
+RUNTIME_REVISION = 'w09-runtime-20261109'
 
 class BusinessError(Exception):
     pass

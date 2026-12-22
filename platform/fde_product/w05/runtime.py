@@ -3,6 +3,30 @@ import hashlib,importlib.util,json
 from pathlib import Path
 from jsonschema import validate,ValidationError
 from duckdb import Error as DuckDBError
+JSON_TYPES=((bool,'boolean'),(int,'integer'),(float,'number'),(str,'string'),(list,'array'),(dict,'object'),(type(None),'null'))
+def json_type(value):return next((name for kind,name in JSON_TYPES if isinstance(value,kind)),'unknown')
+def contract_detail(error,schema):
+    # Where the arguments broke the tool's schema, for the model to correct itself: the argument path, the rule, the JSON type
+    # received and what the schema wants there. Never an argument value (error.message would carry it).
+    while error.context:
+        # anyOf/oneOf: report the branch that got furthest; a branch refusing the value's type outright says the least.
+        error=max(error.context,key=lambda e:(len(e.absolute_path),e.validator!='type'))
+    detail={'path':'.'.join(str(part) for part in error.absolute_path) or '(arguments)','rule':str(error.validator),'actual_type':json_type(error.instance)}
+    def types(node,depth=0):
+        if not isinstance(node,dict) or depth>4:return []
+        if '$ref' in node:
+            target=schema
+            for part in str(node['$ref']).lstrip('#/').split('/'):target=target.get(part,{}) if isinstance(target,dict) else {}
+            return types(target,depth+1)
+        found=[node['type']] if isinstance(node.get('type'),str) else list(node.get('type') or [])
+        for key in ('anyOf','oneOf'):
+            for branch in node.get(key,[]):found+=types(branch,depth+1)
+        return found
+    wanted=list(dict.fromkeys(types(error.schema)))
+    if wanted:detail['expected_type']=wanted[0] if len(wanted)==1 else wanted
+    if error.validator=='required' and isinstance(error.instance,dict):detail['missing']=[key for key in error.validator_value if key not in error.instance]
+    if error.validator=='additionalProperties' and isinstance(error.instance,dict):detail['unexpected']=sorted(key for key in error.instance if key not in error.schema.get('properties',{}))
+    return detail
 
 NAMES={'member_cohort','get_member','member_relations','retrieve_knowledge'}
 def digest(value):return hashlib.sha256(json.dumps(value,sort_keys=True,ensure_ascii=False,allow_nan=False).encode()).hexdigest()
@@ -38,7 +62,10 @@ class MemberService:
                 if not dependency.is_file() or hashlib.sha256(dependency.read_bytes()).hexdigest()!=expected:
                     return {'status':'error','code':'MEMBER_DEPENDENCY_VERSION_CHANGED_REBIND_REQUIRED','versions':self.version}
             if name not in NAMES:raise ValueError('UNSUPPORTED_MEMBER_TOOL')
-            validate(args,self.parameters[name]);result=self.invoke(name,args,identity)
+            refused=None
+            try:validate(args,self.parameters[name])
+            except ValidationError as e:refused={'status':'error','code':'MEMBER_TOOL_CONTRACT_FAILED','detail':contract_detail(e,self.parameters[name])}
+            result=refused or self.invoke(name,args,identity)
             if not isinstance(result,dict) or result.get('status') not in ['ok','partial','conflict','unknown','not_found','unsupported','error']:raise ValueError('MEMBER_RESULT_CONTRACT_INVALID')
             if result.get('versions',{}).get('data_version',self.dataset['id'])!=self.dataset['id']:raise ValueError('MEMBER_RESULT_DATA_VERSION_MISMATCH')
         except (ValueError,KeyError,TypeError,ValidationError,NotImplementedError) as e:

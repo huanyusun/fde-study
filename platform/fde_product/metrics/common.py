@@ -17,19 +17,40 @@ def new_output(path):
  if path.exists():raise ValueError('OUTPUT_ALREADY_EXISTS: '+str(path)+'; use a new version path')
  return path
 def configured_model(budget=8192):return CompatibleModel(max_tokens=budget,retry_max_tokens=budget*2,timeout=180,retry_timeout=240)
-def call_json(system,payload,trace,*,model=None,budget=8192):
+def _call_span(purpose):
+ """W09: inside an agent.run turn, a model.call span on the turn's tracer, so a metric agent request is counted in the
+ trace like an Agent request (cost tool, checker C1). Outside a turn (W03 builder, metric CLI, tests) nothing is opened."""
+ import contextlib
+ try:from ..w09_observe import TURN
+ except ImportError:return contextlib.nullcontext(None)
+ turn=TURN.get()
+ if not turn or turn.get('tracer') is None:return contextlib.nullcontext(None)
+ return turn['tracer'].start_as_current_span('model.call')
+def _record_call(span,model,usage,error=None):
+ if span is None:return
+ from ..w09_observe import usage_attributes,set_all
+ span.set_attribute('model.name',getattr(model,'model','scripted') if model is not None else 'unconfigured')
+ attempts=len((getattr(model,'last_call',None) or {}).get('attempts',[])) or 1
+ set_all(span,usage_attributes(usage or {},attempts))
+ if error:span.set_attribute('error.code',str(error))
+ for k in ('tokens.cache_read','tokens.cache_write'):
+  if (getattr(span,'attributes',None) or {}).get(k) is None:span.set_attribute(k+'.known',False)
+def call_json(system,payload,trace,*,model=None,budget=8192,purpose='metrics'):
  messages=[{'role':'system','content':system},{'role':'user','content':json.dumps(payload,ensure_ascii=False)}]
  start=time.monotonic();record={'messages':messages,'model':getattr(model,'model','test-double') if model is not None else None}
- try:
-  # Constructed inside try: a configuration failure is still written to the trace.
-  if model is None:model=configured_model(budget);record['model']=getattr(model,'model','test-double')
-  reply,usage=model.complete(messages,[]);content=reply.get('content','').strip()
-  record.update(reply={k:reply[k] for k in ('role','content') if k in reply},usage=usage)
-  if content.startswith('```'):content=re.sub(r'^```(?:json)?\s*|\s*```$','',content)
-  result=json.loads(content)
-  if not isinstance(result,dict):raise ValueError('MODEL_JSON_OBJECT_REQUIRED')
-  return result
- except Exception as exc:
-  record['error']=getattr(exc,'code',type(exc).__name__);raise
- finally:
-  record.update(seconds=round(time.monotonic()-start,3),call=getattr(model,'last_call',{}));dump(trace,record)
+ with _call_span(purpose) as span:
+  if span is not None:span.set_attribute('model.purpose',purpose)
+  try:
+   # Constructed inside try: a configuration failure is still written to the trace.
+   if model is None:model=configured_model(budget);record['model']=getattr(model,'model','test-double')
+   reply,usage=model.complete(messages,[]);content=reply.get('content','').strip()
+   record.update(reply={k:reply[k] for k in ('role','content') if k in reply},usage=usage)
+   if content.startswith('```'):content=re.sub(r'^```(?:json)?\s*|\s*```$','',content)
+   result=json.loads(content)
+   if not isinstance(result,dict):raise ValueError('MODEL_JSON_OBJECT_REQUIRED')
+   return result
+  except Exception as exc:
+   record['error']=getattr(exc,'code',type(exc).__name__);raise
+  finally:
+   record.update(seconds=round(time.monotonic()-start,3),call=getattr(model,'last_call',{}));dump(trace,record)
+   _record_call(span,model,record.get('usage'),record.get('error'))
