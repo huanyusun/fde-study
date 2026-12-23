@@ -1,0 +1,127 @@
+{
+ "report_version": "w09-release-readiness-1",
+ "release": {
+  "version": "（你的发布版本号，例如 tools/w09.py release snapshot 用的那个）",
+  "previous_version": "（可以切回的上一版本）",
+  "scope": "（起步灰度范围：哪些人、哪些动作，写成能核对的范围）",
+  "change_ref": "CR-W07-04",
+  "change_ref_missing_reason": "示例编号，不是沙盘里的事实：CR-W07-04 只演示写法。写你的项目实际的变更单或需求单编号；材料和访谈里没有编号的，删掉 change_ref，在这里写原因"
+ },
+ "items": [
+  {
+   "item": "evaluation",
+   "title": "评估",
+   "verdict": "block",
+   "owner": "（负责人：客户方或项目组的人）",
+   "evidence": [
+    {
+     "path": "artifacts/w09/regression_report.json",
+     "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+     "note": "示例占位：换成你的文件的 SHA-256；写清三类各过了多少、有没有退步"
+    }
+   ],
+   "reason": "示例占位：按你的证据和约谈结论改成 pass、block 或 observe_after_canary"
+  },
+  {
+   "item": "performance_and_cost",
+   "title": "性能与成本",
+   "verdict": "observe_after_canary",
+   "owner": "（负责人）",
+   "evidence": [
+    {
+     "path": "artifacts/w09/cost_report.json",
+     "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+     "note": "示例占位：per_passed_task 和每月估算；估计的数写清依据"
+    }
+   ],
+   "observe": {
+    "metric": "（看什么指标）",
+    "threshold": "（阈值）",
+    "window": "（时间窗，写成数据条件，不写天数）",
+    "confirm_by": "（谁确认）"
+   }
+  },
+  {
+   "item": "security_and_permission",
+   "title": "安全与权限",
+   "verdict": "pass",
+   "owner": "（负责人）",
+   "evidence": [
+    {
+     "path": "docs/w06/security_plan.md",
+     "note": "示例占位：《数据安全方案》的恢复条件逐条落在哪里"
+    },
+    {
+     "path": "artifacts/w09/login_checks.json",
+     "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+     "note": "过期、签名错、岗位没有映射的凭证各被拒一次"
+    },
+    {
+     "path": "artifacts/w09/trace_sample.jsonl",
+     "span_id": "0123456789abcdef",
+     "note": "示例占位：输入护栏触发，span_id 抄自 guardrail_probe.json"
+    },
+    {
+     "path": "artifacts/w09/trace_sample.jsonl",
+     "span_id": "fedcba9876543210",
+     "note": "示例占位：输出护栏触发"
+    }
+   ],
+   "open_items": [
+    {
+     "topic": "guardrail_misfire_test",
+     "gap": "（POC 阶段没做什么：误拦率，以及中文真实样本的误拦、漏拦测试）",
+     "owner": "（由谁来做：客户方或项目组）",
+     "plan": "（什么时候、用什么数据做，例如灰度期用真实顾客留言抽样）",
+     "unacceptable_rate": "（可选：上线后多大误拦率算不可接受、到了怎么办）"
+    }
+   ]
+  },
+  {
+   "item": "audit_trail",
+   "title": "留痕",
+   "verdict": "block",
+   "owner": "（负责人）",
+   "evidence": [
+    {
+     "path": "artifacts/w09/action_log.jsonl",
+     "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+     "note": "示例占位：审计字段逐行对照"
+    },
+    {
+     "path": "artifacts/w09/trace_sample.jsonl",
+     "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+     "note": "示例占位：同一次 run 的 trace"
+    }
+   ],
+   "reason": "示例占位：按你的证据和约谈结论改成 pass、block 或 observe_after_canary"
+  },
+  {
+   "item": "emergency_and_rollback",
+   "title": "应急与回滚",
+   "verdict": "block",
+   "owner": "（负责人）",
+   "evidence": [
+    {
+     "path": "artifacts/w09/recovery/",
+     "note": "示例占位：换成你的证据"
+    }
+   ],
+   "reason": "示例占位：按你的证据和约谈结论改成 pass、block 或 observe_after_canary"
+  },
+  {
+   "item": "operations_and_handover",
+   "title": "运营与交接",
+   "verdict": "block",
+   "owner": "（负责人）",
+   "evidence": [
+    {
+     "path": "docs/w09/launch_checklist.md",
+     "note": "示例占位：换成你的证据"
+    }
+   ],
+   "reason": "示例占位：按你的证据和约谈结论改成 pass、block 或 observe_after_canary"
+  }
+ ],
+ "decision": "blocked"
+}

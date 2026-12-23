@@ -57,6 +57,8 @@ def aggregate_usage(attempts):
         if values and all(type(v) is int and v>=0 for v in values):result[field]=sum(values)
     values=[a.get("usage",{}).get("completion_tokens_details",{}).get("reasoning_tokens") for a in attempts]
     if values and all(type(v) is int and v>=0 for v in values):result["completion_tokens_details"]={"reasoning_tokens":sum(values)}
+    values=[a.get("usage",{}).get("prompt_tokens_details",{}).get("cached_tokens") for a in attempts]
+    if values and all(type(v) is int and v>=0 for v in values):result["prompt_tokens_details"]={"cached_tokens":sum(values)}
     return result
 
 class CompatibleModel:

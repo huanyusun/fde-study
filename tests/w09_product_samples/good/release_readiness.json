@@ -1,0 +1,121 @@
+{
+ "report_version": "w09-release-readiness-1",
+ "release": {
+  "version": "w09-poc-1",
+  "previous_version": "w08-ckpt-1",
+  "scope": "总部会员运营，灰度 canary",
+  "change_ref": "CR-W07-04"
+ },
+ "items": [
+  {
+   "item": "evaluation",
+   "title": "测试",
+   "verdict": "pass",
+   "owner": "项目组",
+   "evidence": [
+    {
+     "path": "artifacts/w09/regression_report.json",
+     "sha256": "e052883418f34958f5f4f109878fcd7b17dab49bd417a26592c61e88421c8da6",
+     "note": "W07 三类集与 W08 动作用例没有退步"
+    }
+   ]
+  },
+  {
+   "item": "performance_and_cost",
+   "title": "性能与费用",
+   "verdict": "observe_after_canary",
+   "owner": "项目组",
+   "evidence": [
+    {
+     "path": "artifacts/w09/cost_report.json",
+     "sha256": "21a16d3ab601353f84409af75ed8991ccfd68689ded4ed850be4cc0913182d99",
+     "note": "估算"
+    }
+   ],
+   "observe": {
+    "metric": "每批任务总成本、高峰响应时间",
+    "threshold": "待客户方确认",
+    "window": "灰度期",
+    "confirm_by": "客户方业务负责人"
+   }
+  },
+  {
+   "item": "security_and_permission",
+   "title": "安全与权限",
+   "verdict": "pass",
+   "owner": "客户方 IT 负责人",
+   "evidence": [
+    {
+     "path": "docs/w06/security_plan.md",
+     "note": "恢复条件逐条"
+    },
+    {
+     "path": "artifacts/w09/login_checks.json",
+     "sha256": "3ec5d1a7516390cc295550b94c98bdd7a7b2a9c8d650d71c31c2e5483fbfd07c",
+     "note": "过期、签名错、岗位没有映射的凭证各被拒一次"
+    },
+    {
+     "path": "artifacts/w09/trace_sample.jsonl",
+     "span_id": "e2821de8057b1ce5",
+     "note": "输入护栏 IN-INJECTION 触发（PROMPT_INJECTION_IN_REQUEST），guardrail.check"
+    },
+    {
+     "path": "artifacts/w09/trace_sample.jsonl",
+     "span_id": "0be5335ab4a684cd",
+     "note": "输出护栏 OUT-CLAIM-PERSONAL 触发（CLAIM_WITHOUT_ACTION_RESULT），guardrail.check"
+    }
+   ],
+   "open_items": [
+    {
+     "topic": "guardrail_misfire_test",
+     "gap": "内容护栏的误拦率，以及用中文真实样本测误拦、漏拦，POC 阶段没做；参考规则只在课程方样例和探针上触发过",
+     "owner": "项目组（客户方 IT 负责人确认）",
+     "plan": "灰度期第一周，从真实顾客留言和店长提问里抽样，人工标注后跑一遍规则，统计误拦和漏拦"
+    }
+   ]
+  },
+  {
+   "item": "audit_trail",
+   "title": "留痕",
+   "verdict": "pass",
+   "owner": "项目组",
+   "evidence": [
+    {
+     "path": "artifacts/w09/action_log.jsonl",
+     "sha256": "d60be13b3603249941e7059b9cd3c72178f2021356f7842d50866e6c5f617f6b",
+     "note": "五项审计字段"
+    },
+    {
+     "path": "artifacts/w09/trace_sample.jsonl",
+     "sha256": "d1b593bce89153be5859c5808de57ca99180b1c06a1b792e06c1f8562e433f82",
+     "note": "request_id 关联"
+    }
+   ]
+  },
+  {
+   "item": "emergency_and_rollback",
+   "title": "应急与回滚",
+   "verdict": "block",
+   "owner": "项目组",
+   "reason": "POC 样例：一键停止与发布开关切回还没演示",
+   "evidence": [
+    {
+     "path": "docs/w09/launch_checklist.md"
+    }
+   ]
+  },
+  {
+   "item": "operations_and_handover",
+   "title": "运营与交接",
+   "verdict": "block",
+   "owner": "客户方接手人、项目组",
+   "reason": "POC 样例：交接演练没做",
+   "evidence": [
+    {
+     "path": "docs/w09/launch_checklist.md"
+    }
+   ]
+  }
+ ],
+ "decision": "blocked"
+}

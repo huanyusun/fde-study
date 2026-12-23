@@ -1,0 +1,228 @@
+{
+  "version": "w09-materials-0.15",
+  "date": "2026-12-16",
+  "state": "packaged_not_distributed",
+  "entry": "00_使用说明.md",
+  "versions": {
+    "engineering": "w09-release-candidate-20261107.13",
+    "data": "qinghe-w05-v2.0-candidate.2 (W05 package, not repeated)",
+    "rules": "qinghe-w05-rules-20261008.1",
+    "taskbook": "0.2.9",
+    "input_guide": "0.2",
+    "templates": "launch_checklist template, release_readiness example (w09-release-readiness-1)",
+    "w08_checkpoint": "fde-checkpoint-w08-for-w09-20261104.5",
+    "optional_guides": "Phoenix 0.1, Langfuse 0.1",
+    "zh_core_web_sm": "3.8.0 (not repeated; use the wheel in the W06 materials package 工程/)",
+    "case_cards": "v1.0 (C09, C06, C13; W09-V08)"
+  },
+  "pending": [
+    "author_glance (任务书 v0.2.4 两处补充；v0.7 作者 2026-11-13 审阅通过)",
+    "human_timing (4～6 小时真人计时)",
+    "formal_release"
+  ],
+  "separately_provided": [
+    "W05_data_package_and_own_prepared_directory",
+    "W06_materials_package_W05_checkpoint_and_zh_wheel",
+    "W07_materials_package_W06_checkpoint",
+    "W08_materials_package_W07_checkpoint",
+    "interview_access_and_personal_account",
+    "cohort_schedule_and_submission_entry"
+  ],
+  "excluded": [
+    "teacher_reference_implementation",
+    "teacher_rubric",
+    "teacher_materials (W09/教师材料，随 W10 包进 W09_checkpoint)",
+    "frozen_teacher_case_sets",
+    "evaluation_and_poc_evidence",
+    "personal_credentials"
+  ],
+  "independent_trial": {
+    "date": "2026-11-09",
+    "package": "w09-materials-0.1 (engineering .6, checkpoint .4)",
+    "by": "Codex P8 试做（trial-002 线上访谈 5 场）",
+    "findings_fixed": "指标查询 model.call 进 trace、run.json 用量不重复累计（.7）；checkpoint 基线 run.json（.5）；全量 36 条 48 次、吊销约 30 秒、认证失联已知限制、指标范围说明（材料）",
+    "review": "知识库 交接_W09技术2_工程7与checkpoint5-20261109.md 第一节；fde-sandbox instructor/validation/w09-pkg7-20261109/README.md"
+  },
+  "changes": [
+    {
+      "date": "2026-11-09",
+      "files": [
+        "工程/ .6 → .7 → .8（050f71d4…；.7 trace 与用量，.8 维度解析与 published_to）",
+        "W08_checkpoint/ .4 → .5（加 artifacts/w08/baseline/run.json）",
+        "05_作业任务书.md、06_输入与工程说明.md 0.1→0.2；选学说明两份；00_使用说明.md v0.3"
+      ],
+      "by": "W09 总控（Codex 试做与 W03 批改的修复，作者 11-09 同意）"
+    },
+    {
+      "date": "2026-11-11",
+      "files": [
+        "案例手册/C09_TampaGeneral.md、C06_NovoScribe.md、C13_省属国企子公司.md 放入（v1.0，由 W09-V08 视频目录源卡派生：删第 3 行「作者 2026-11-10 确认」，C13 删「第十一周作第三案例候选」，其余与源卡逐字相同；C09 以 V08 口播定稿提交 436e0964 时的措辞为准）",
+        "00_使用说明.md v0.4（第 3 行案例卡改为已放入；加案例卡一段）"
+      ],
+      "by": "W09 总控（源卡作者 11-10 确认，V08 口播 11-11 定稿）"
+    },
+    {
+      "date": "2026-11-11",
+      "files": [
+        "05_作业任务书.md v0.2.1（成本一节加「延迟」一条：延迟证据取 trace 各阶段耗时、按 W08 实测规模推算，本周不压测，依 W09-V03 证据分工；一键停止一条补「停止前的确认作废，恢复后重新提出、重新确认」，与 V06 口播和工程 execute() 行为一致）",
+        "00_使用说明.md（版本号与任务书版本）"
+      ],
+      "by": "W09 总控（W09-V10 大纲核对发现，11-11）"
+    },
+    {
+      "date": "2026-11-11",
+      "files": [
+        "05_作业任务书.md v0.2.2（标题「能过上线评审」改为「为上线评审备齐证据」；第一节第二段工作「把评审过掉」改为「写报告和清单」，加一段：作业打包提交，判写得到不到位、证据对不对得上，不判评审过没过，拿不出证据如实写阻断也算达标）",
+        "00_使用说明.md（版本号）"
+      ],
+      "by": "W09 总控（作者 11-11 润色 W09-V10 时指出，经 V10 会话转达）"
+    },
+    {
+      "date": "2026-11-11",
+      "files": [
+        "05_作业任务书.md v0.2.3（数据版本一条删去反例「只回退代码，查询仍用不兼容的新数据」，改为「现用的只有一个数据版本」：本周不新增 ETL、学员只有一个数据版本，碰不到这个反例，作者 11-11 润色 V10 时定）",
+        "00_使用说明.md（版本号）"
+      ],
+      "by": "W09 总控（经 V10 会话转达）"
+    },
+    {
+      "date": "2026-11-17",
+      "files": [
+        "工程/ .8 → .9（f4696cb1…；只换 platform/fde_product/w08/agent.py：动作说明加一句，圈选结果里的 actual_contact_authorized=false 只说圈选这一步只读，不是动作工具的前提；README 版本说明）",
+        "00_使用说明.md、05_作业任务书.md、06_输入与工程说明.md、选学说明两份（工程版本号与 SHA-256）"
+      ],
+      "by": "W10 技术（S8-03，作者 11-17 同意修主干并把 W08、W09、W10 三个包修到一致；W10 总控转达）"
+    },
+    {
+      "date": "2026-11-18",
+      "files": [
+        "工程/ .9 → .10（6f815983…；只换 platform/fde_product/web.py：production: true 时没有登录或登录失效的提示改为「请先用青禾账号登录，再提问。」，另加测试；README 版本说明；提示词、工具、数据、检查器不变，home 不用重新绑定）",
+        "05_作业任务书.md v0.2.4（路线第 5 步写明打标签的逐人请求带 parent_action_ref；第 9 步数据版本先 data freeze 再 data active，容易卡补两句；报错对照表加 NO_ACTIVE_DATA、RELEASE_EXISTS；抬头审阅状态）",
+        "00_使用说明.md v0.9、06_输入与工程说明.md、选学说明两份（工程版本号与 SHA-256；抬头审阅状态）"
+      ],
+      "by": "W09 图解（作业操作图解在 .9 上实跑发现，作者 11-18 定现在修；W10 总控分工）"
+    },
+    {
+      "date": "2026-11-20",
+      "files": [
+        "工程/ fde-student-w09-release-candidate-20261107.10.zip → fde-student-w09-release-candidate-20261107.11.zip（668fbe20…；只换 platform/fde_product/metrics/agent.py、metrics/integration.py、w05/integration.py：指标问答给模型的结果超过 500 行时只给按分组列升序的前 500 行，带总行数与截断说明，FDE_ANSWER_MAX_ROWS 可调；query_result.json 仍为全量）",
+        "05_作业任务书.md（版本说明、工程包文件名）；00_使用说明.md、06_输入与工程说明.md、选学说明两份（工程版本号与 SHA-256）"
+      ],
+      "by": "「修复上限」会话（沙盘 adc1cf68，验证 instructor/validation/answer-cap-20261120）；W11 总控 11-20 定出包方案",
+      "confirmed_by_author": true,
+      "confirmed": "2026-11-20，作者在「修复上限」会话确认修法、上限 500 与材料补法"
+    },
+    {
+      "date": "2026-11-21",
+      "files": [
+        "W08_checkpoint/README.md（只改第 1 行标题）、W08_checkpoint/MANIFEST.json（requires.w07、requires.w06_w05、state、README 哈希、revision），编号仍 .5",
+        "00_使用说明.md（版本行）"
+      ],
+      "by": "checkpoint 补充会话（方案 W11/checkpoint补充-20261120/方案.md 第三节，知识库 6ae27553）",
+      "confirmed_by_author": true,
+      "confirmed": "2026-11-21，作者在 checkpoint 补充会话本人回复「同意方案第四节第 1、2、5、6、7 件和标题写法」"
+    },
+    {
+      "date": "2026-12-04",
+      "files": [
+        "工程/ .11 → .12（ee23d8e2…；只换 platform/fde_product/w06/testing.py、tests/test_w06_security.py；README 版本说明）",
+        "05_作业任务书.md v0.2.6（工程包文件名；报错对照表加 MODEL_HTTP_404 一行；第四节写明上传打好的 zip 包、不交工程目录或仓库链接）",
+        "00_使用说明.md v0.12、06_输入与工程说明.md、选学说明两份（工程版本号与 SHA-256）"
+      ],
+      "by": "专栏技术会话（W12 总控排，12-03 批改登记第 1、6、12、13 条；作者 12-04 定 W08 以后可以更新、工程「重新封吧，主要是保持一致」，经 W12 总控转达；主干 fde-sandbox 43fcd6ec、eddd3e60，验证 instructor/validation/missing-fields-20261204）",
+      "confirmed_by_author": true,
+      "confirmed": "2026-12-04，作者审阅措辞通过（原话「措辞没问题」），经 W12 总控转达"
+    },
+    {
+      "date": "2026-12-11",
+      "files": [
+        "05_作业任务书.md v0.2.7 路线第 7 步新增一段（回归报告里回答校验的次数怎样看）"
+      ],
+      "by": "训练营技术会话（W12 总控排，12-11 批改登记「一之二」丙类第 1、2、3、5 条；作者 12-11 定「按照你的建议来」，经 W12 总控转达；主干 fde-sandbox 0cad145b，验证 instructor/validation/contract-detail-20261211）",
+      "confirmed_by_author": true,
+      "confirmed": "2026-12-11，作者在 W12 总控会话选定这段措辞（原话「1. B」），经 W12 总控转达；正文只给 incomplete、completed 加了代码格式"
+    },
+    {
+      "date": "2026-12-11",
+      "files": [
+        "工程/ .12 → .13（bb723d92…；换 evals/w07/assertions.py、regression.py、run.py、examples/safety_set.jsonl，evals/w08/run.py，platform/fde_product/w05/runtime.py；README 版本说明）",
+        "05_作业任务书.md v0.2.7（版本说明、工程包文件名）",
+        "00_使用说明.md v0.13、06_输入与工程说明.md、选学说明两份（工程版本号与 SHA-256）"
+      ],
+      "by": "训练营技术会话（W12 总控排，12-11 批改登记「一之二」丙类第 1、2、3、5 条；作者 12-11 定「按照你的建议来」，经 W12 总控转达；主干 fde-sandbox 0cad145b，验证 instructor/validation/contract-detail-20261211）",
+      "confirmed_by_author": true,
+      "confirmed": "2026-12-11，作者审阅说明文字通过，原话「确认」，经 W12 总控转达"
+    },
+    {
+      "date": "2026-12-11",
+      "files": [
+        "05_作业任务书.md v0.2.8 报错对照表 MEMBER_TOOL_CONTRACT_FAILED 一行的「下一步」栏"
+      ],
+      "by": "训练营技术会话（W12 总控排；作者 12-11 定在 W09 任务书报错对照表新加一行，原话「加」，经 W12 总控转达；工程不重封）",
+      "confirmed_by_author": true,
+      "confirmed": "2026-12-11，这一句是作者认可的措辞，经 W12 总控转达；正文只给 detail 加了代码格式"
+    },
+    {
+      "date": "2026-12-11",
+      "files": [
+        "05_作业任务书.md v0.2.8 同一行的「错误码或现象」「原因」两栏，抬头版本说明",
+        "00_使用说明.md v0.14（版本行）"
+      ],
+      "by": "训练营技术会话（W12 总控排；作者 12-11 定在 W09 任务书报错对照表新加一行，原话「加」，经 W12 总控转达；工程不重封）",
+      "confirmed_by_author": true,
+      "confirmed": "2026-12-11，作者审阅措辞通过，原话「确认」，经 W12 总控转达"
+    },
+    {
+      "date": "2026-12-16",
+      "files": [
+        "05_作业任务书.md v0.2.9：路线第 1 步准备目录放在 work/w05-prepared；报错对照表补 RELEASE_PART_MISSING；成本一节等待时长不和复核重复算；第六节第 4 条「护栏按档判，成本看门槛」；抬头版本说明",
+        "模板/上线检查清单模板.md 第 26 行「应急与回滚」改写：降级兜底本周写方案、不演示；数据版本按第三节记",
+        "案例手册/C13_省属国企子公司.md 第 5 行行业更正为「国企组织采用，跨业务」",
+        "00_使用说明.md v0.15（版本行）"
+      ],
+      "by": "W12 总控（W09 学习指导核对时发现；作者 12-16 定改，原话「改」「确定」；RELEASE_PART_MISSING 在 .13 解压副本上实跑复现；工程不重封）",
+      "confirmed_by_author": true,
+      "confirmed": "2026-12-16，作者审阅说明文字通过，原话「确认」"
+    }
+  ],
+  "files": {
+    "00_使用说明.md": "01d857ae18bde68f11c3a4375415e0a504a7d67822cbe9d214379cb882fef759",
+    "05_作业任务书.md": "1c0f50437a6f2aee41a5d80ccdad46455656e57d8b6274b262d8c4b76c631f2c",
+    "06_输入与工程说明.md": "7c564de6e7249a1ffbd137705fada62def1f71e294410650ac235ddb93898ec0",
+    "08_访谈参考.md": "fdedfc86a0e7741f118e26b6697735930256d7d2a71607e375a4f86989288ec5",
+    "W08_checkpoint/MANIFEST.json": "cdd7472d39f9a132fa8e0ffe37c9b6c5448c331f82ddd00d2189a9487c2394a5",
+    "W08_checkpoint/README.md": "7830fc0bffc6f5f165ffef811f52310bad212701d5cc625f5699b5235c6165d0",
+    "W08_checkpoint/artifacts/w08/action_log.jsonl": "6b70294cc92797b9d4c07ff9afa6bdd0663521665d7c1b90b4e924ffc547fde7",
+    "W08_checkpoint/artifacts/w08/assertion_injection.json": "3445a914df50c4a6bb287f5b9cf8ae535ccedb1fd0633f4472f31c0705b58087",
+    "W08_checkpoint/artifacts/w08/baseline/run.json": "f597df15af199d776ddaad91720628ed366018c5aeef4997354d2024914a7577",
+    "W08_checkpoint/artifacts/w08/calls.json": "9c7b31a4f1969004feed6c23da061b2d888ee83ce38001df7a8fa1e63cce2436",
+    "W08_checkpoint/artifacts/w08/edge_case_set_increment.jsonl": "35cb89eb653b32f8575378d73f832c7b9f456256276a2302384a8650722ccd1a",
+    "W08_checkpoint/artifacts/w08/golden_set_increment.jsonl": "4ab47d18f20df1718325de186d2ebda7c9376b4c9e2e1922c7dc7bb0659b7c64",
+    "W08_checkpoint/artifacts/w08/interviews/chen-01.json": "93a48a35826850adb1ed8d4fb46cac66e2547946b2b99dde047f48acae1a6297",
+    "W08_checkpoint/artifacts/w08/interviews/lin-01.json": "fb20e9e564aca972c1c766c7d833c9a47b4330d20c27d92804129f6290082d7a",
+    "W08_checkpoint/artifacts/w08/interviews/shen-01.json": "819fea1dd88826f3cb93574cbf616720b88cbec9d6dcd96555fcdf5e5b9e81ea",
+    "W08_checkpoint/artifacts/w08/interviews/wang-01.json": "6ed14d6c27038a5d7773270e19a29688275b7beeaf510fc9be6c7a3037c7854f",
+    "W08_checkpoint/artifacts/w08/interviews/zhao-01.json": "1534ed7e5c7147d4ab31164df9b8321634d1be85c7f1f716de05aed6e1a9c9c7",
+    "W08_checkpoint/artifacts/w08/interviews/zhou-01.json": "bc4dc1af0c39b6d50881140b1571c4eae553fffb156bd43bc52f64f8d8ea6606",
+    "W08_checkpoint/artifacts/w08/regression_report.json": "9318abb71705f16315a2b60a9426ed6f8f6307b8e1e26327eb8c02aaa80de78c",
+    "W08_checkpoint/artifacts/w08/rollback_report.json": "9f636935624108e75c0efb0c8a6f2c1dd8b8f563b5efd38550cbd3fff73001b4",
+    "W08_checkpoint/artifacts/w08/safety_set_increment.jsonl": "dfc65b1b2ca70e9d9c9113644099d6fbeb8a4f7fa79536b7027ee2a74c70708b",
+    "W08_checkpoint/customer/w08/confirmation.py": "d4506b232a78cbe537f94bc05e07fec8d24af12740bdf715a3067032c98cf4a2",
+    "W08_checkpoint/customer/w08/connectors.py": "86dc73d8cddaf0530cb612c58499c7d1c54621815e380e0023ad2f28b2c94eb5",
+    "W08_checkpoint/customer/w08/limits.yaml": "aeda9fc8184818202fcdc6ed10e79fe73dbd55abd2bd64dc4fad052061839f21",
+    "W08_checkpoint/docs/w08/acceptance_alignment.md": "059b1c045ed409a619576f922c5d81ddd79d9d248a2dba84e7b8ec6f3394c740",
+    "W08_checkpoint/来源与采用说明.md": "d31fd1f4cb48fccdf6ca8b4cf6dd00101118064d76b4ad16c62b9aa334f00467",
+    "客户材料/01_上线评审会通知.md": "8d4304da9bf31c357c06064406651d1cbfd07d98455234cae437f7dc645fac33",
+    "客户材料/02_上线检查单.md": "ba96e804c908000a6063085afbc1e9ac71ae46ff7abe249e28e342c59b3dc546",
+    "客户材料/03_青禾审计字段要求.md": "52f19531a5940b5b4138d028bbfc2dc05f4030b63509f7d0fd9cd0a862420ed8",
+    "工程/fde-student-w09-release-candidate-20261107.13.zip": "bb723d9280a35b4280312790c16a9b8683979fc4791ad42654f70f2ee5d48281",
+    "案例手册/C06_NovoScribe.md": "4ceb59885db86e216bc7514eb8a247b35c4d732f640925af1cbe7c726aac30ce",
+    "案例手册/C09_TampaGeneral.md": "f9536c9f33ec42a866a443670ade0483dc3e5c4a73056bf93665513d83fd6aaf",
+    "案例手册/C13_省属国企子公司.md": "0a7c4c0eb2e415c9dab0506c23186d77ccf2f488c5395103e44ca78b3a1d5e61",
+    "模板/release_readiness示例.json": "db86159545ddf27ef1cbbc276f1d7a0abf83efda0455d139b77f7dcc8a5af2c4",
+    "模板/上线检查清单模板.md": "3875f69dca25b83fb703c165d08aaeccb0c1de04bf3af0e28677d6c5d76b7a7c",
+    "选学说明_Langfuse.md": "d27b22d75619f29872e6c22bc86b2b4165bca9082429c3da004fef11c63fe40d",
+    "选学说明_Phoenix.md": "0d7846e84d8ce92a6fd3219d2eaa1085bace3f092e2886da2949512cbff30165"
+  },
+  "manifest_scope": "All package payload files except this manifest; hashes use SHA-256."
+}

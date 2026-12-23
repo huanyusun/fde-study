@@ -1,0 +1,19 @@
+# 成本假设（W09 项目组填，2026-12-23）：数从真实来源取，每个数写 basis 和 note。
+#   由 tools/w09.py cost 从包内 artifacts/w09/trace_sample.jsonl 与评测 run.json（项目组内部记录）生成：
+#   python tools/w09.py cost --trace artifacts/w09/trace_sample.jsonl --run <评测run.json> --out artifacts/w09/cost_report.json
+# 调用次数、重试、token 由程序从 trace 算，通过的运行数从同一次评测的 run.json 取；这里只写程序算不出来的数。
+# 人工复核时长、返工率、人力成本、每月任务量青禾给不出（王经理第一场确认边界：数额由项目组估，见 docs/w09/proposal_draft.md 第六节）。
+currency: CNY
+prices:                        # 每百万 token 的价格
+  input_per_million:      {value: 1.08, basis: measured, note: z.ai 官方价目表（docs.z.ai/guides/overview/pricing，2026-12-23 查询）：GLM-5.3-Flash 输入 $0.15/百万 token，按 1 USD=7.2 CNY 折算（汇率 estimated）}
+  output_per_million:     {value: 3.60, basis: measured, note: 同上：GLM-5.3-Flash 输出 $0.50/百万 token，按 1 USD=7.2 CNY 折算（汇率 estimated）}
+  cache_read_per_million: {value: 0,    basis: measured, note: 价目表未列 GLM-5.3-Flash 缓存价，写 0；本次评测缓存关闭（CACHE_BYPASS=1），无缓存读取}
+human:
+  review_minutes_per_task: {value: 3,   basis: estimated, note: 项目组估计：一件任务是一批（W08 结局小林一批一确认、单批不超过 60 人），按确认页看名单与差异约 3 分钟估；复核按当前档位（发券执行前确认），不改抽查}
+  rework_rate:             {value: 0.25, basis: estimated, note: 按本次全量评测未通过运行占比估：48 次运行未通过 12 次（golden 6、edge 1、safety 5）= 25%；灰度后按实际返工次数改}
+  hourly_cost:             {value: 70,  basis: estimated, note: 项目组估计：按总部会员运营岗月薪约 1.2 万元、每月 21 个工作日×8 小时折算约 70 元/小时；青禾未提供，访谈问不到}
+  waiting_minutes_per_task: {value: null, basis: unknown, note: 确认人等待、排队的时长：青禾给不出，本周也无实测，保持 unknown，报告列进 not_included}
+monthly:
+  tasks_per_month:         {value: 12,  basis: estimated, note: 项目组估计：起步覆盖沉睡召回、高价值会员关怀两类名单（沿用 W08 签认口径），按每周各一批估 8 批/月，加打标签约 4 批/月；单批≤60 人、单券≤20 元、月度共享预算 6,000 元（见 docs/w09/proposal_draft.md 第一节）}
+  maintenance_hours_per_month: {value: 2, basis: estimated, note: 项目组估计：改规则、处理报错、版本例行维护，按上线后稳定运行估每月约 2 小时；W09 一周的开发投入属开发成本（W11），不计入运行成本}
+  fixed_running_cost_per_month: {value: null, basis: unknown, note: 服务器/部署环境/可观测平台：起步跑在青禾现有内网设施，是否另计费用待老周确认，保持 unknown，报告列进 not_included}

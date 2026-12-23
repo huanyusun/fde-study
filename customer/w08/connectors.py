@@ -12,6 +12,7 @@ FDE_W08_MARKETING_URL、FDE_W08_MARKETING_TOKEN、FDE_W08_MARKETING_TIMEOUT 读�
 """
 import json, os, urllib.error, urllib.request
 from fde_product.w08.runtime import ActionSpec, digest
+from fde_product.w09_observe import outbound
 
 MEMBER_FORMAT_ERROR = '会员编号格式不对'
 SCOPE_ERROR = '不在当前登录账号的会员范围内'
@@ -27,21 +28,26 @@ def _marketing():
 
 def _request(method, path, body=None, key=None):
     m = _marketing()
-    headers = {'Authorization': 'Bearer ' + m['token'], 'Content-Type': 'application/json'}
-    if key:
-        headers['Idempotency-Key'] = key
-    data = json.dumps(body).encode() if body is not None else None
-    req = urllib.request.Request(m['url'] + path, data=data, headers=headers, method=method)
-    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
-    try:
-        with opener.open(req, timeout=m['timeout']) as r:
-            return r.status, json.loads(r.read().decode()), dict(r.headers)
-    except urllib.error.HTTPError as e:
-        try: body_text = json.loads(e.read().decode())
-        except Exception: body_text = {}
-        return e.code, body_text, dict(e.headers or {})
-    except (urllib.error.URLError, TimeoutError, OSError):
-        return None, {}, {}
+    with outbound(method, path) as out:
+        headers = {'Authorization': 'Bearer ' + m['token'], 'Content-Type': 'application/json'}
+        if key:
+            headers['Idempotency-Key'] = key
+        headers.update(out.headers)
+        data = json.dumps(body).encode() if body is not None else None
+        req = urllib.request.Request(m['url'] + path, data=data, headers=headers, method=method)
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        status, payload, resp_headers = None, {}, {}
+        try:
+            with opener.open(req, timeout=m['timeout']) as r:
+                status, payload, resp_headers = r.status, json.loads(r.read().decode()), dict(r.headers)
+        except urllib.error.HTTPError as e:
+            try: payload = json.loads(e.read().decode())
+            except Exception: payload = {}
+            status, resp_headers = e.code, dict(e.headers or {})
+        except (urllib.error.URLError, TimeoutError, OSError):
+            status, payload, resp_headers = None, {}, {}
+        out.status(status, payload.get('code') if isinstance(payload, dict) else None)
+        return status, payload, resp_headers
 
 
 def _templates(ctx):
@@ -226,7 +232,8 @@ def execute_tags(params, key, ctx):
     outcomes, refs = [], _tag_refs(params)
     for i, (ref, member) in enumerate(zip(refs, params['member_ids'])):
         status, body, _ = _request('POST', '/v1/tag-actions',
-                                   {'action_ref': ref, 'member_id': member, 'tag': params['tag'], 'op': params['op']},
+                                   {'action_ref': ref, 'member_id': member, 'tag': params['tag'], 'op': params['op'],
+                                    'parent_action_ref': params['action_ref']},
                                    key=f'{key}-{i}')
         if status is None or 500 <= (status or 0) <= 599:
             outcomes.append({'status': 'unknown', 'action_ref': ref, 'reason': '没有得到回应，结果未知，只能查询'})

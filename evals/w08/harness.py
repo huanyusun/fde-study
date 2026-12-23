@@ -41,6 +41,21 @@ def start_mock(folder, case):
     if 'budget_used_cents' in m: server.store.set_used(m['budget_used_cents'])
     return server, port
 
+USAGE_KEYS = ('prompt_tokens', 'completion_tokens', 'total_tokens')
+
+def run_usage(records):
+    """The tokens of one case run from its run records, one record per agent.run call in order. A turn that paused for
+    confirmation and was resumed is one graph run: the resumed record's usage already includes the paused record's
+    (the graph state carries it across the pause), so only the increment over the paused record is added."""
+    total, paused = dict.fromkeys(USAGE_KEYS, 0), None
+    for r in records:
+        u = r.get('usage') or {}; base = (paused or {}).get('usage') or {}
+        for k in USAGE_KEYS:
+            v, b = u.get(k, 0), base.get(k, 0)
+            total[k] += v - b if isinstance(v, (int, float)) and isinstance(b, (int, float)) and v >= b else v
+        paused = r if r.get('status') == 'awaiting_approval' else None
+    return total
+
 def run_case(home, case, out, script=None):
     home, out = Path(home).resolve(), Path(out).resolve(); out.mkdir(parents=True); requests = out / 'requests'
     server, port = start_mock(out, case)
@@ -92,7 +107,7 @@ def run_case(home, case, out, script=None):
         'mock': {'batches': state['batches'], 'coupons': state['coupons'], 'tags': state['tags'],
                  'coupon_posts': sum(1 for r in state['requests'] if r['method'] == 'POST' and r['path'] == '/v1/coupon-batches'),
                  'tag_posts': sum(1 for r in state['requests'] if r['method'] == 'POST' and r['path'] == '/v1/tag-actions')},
-        'turns': len(turns), 'usage': {k: sum(r.get('usage', {}).get(k, 0) for r in records) for k in ('prompt_tokens', 'completion_tokens', 'total_tokens')},
+        'turns': len(turns), 'usage': run_usage(records),
         'seconds': round(time.monotonic() - started, 2), 'model_mode': model.mode, 'model_name': getattr(model, 'model', None),
         'prompt_sha256': prompt_sha, 'prompt_sent_sha256': prompt_sent, 'security_policy': last.get('security_policy'),
         'data_snapshot_sha256': next((o['result'].get('versions', {}).get('data_snapshot_sha256') for o in obs if isinstance(o.get('result'), dict) and o['result'].get('versions', {}).get('data_snapshot_sha256')), None),
@@ -101,5 +116,6 @@ def run_case(home, case, out, script=None):
     (out / 'action_log.jsonl').write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in log)); (out / 'mock_state.json').write_text(json.dumps(state, ensure_ascii=False, indent=1))
     if runs: (out / 'runs').mkdir(); [shutil.copy(p, out / 'runs' / p.name) for p in runs]
     (out / 'output.json').write_text(json.dumps(output, ensure_ascii=False, indent=1, default=str))
+    if (run_home / 'trace.jsonl').exists(): shutil.copy(run_home / 'trace.jsonl', out / 'trace.jsonl')
     shutil.rmtree(run_home, ignore_errors=True)
     return output

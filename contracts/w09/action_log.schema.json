@@ -1,0 +1,525 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:fde:w09:action-log-event:0.2-draft",
+ "title": "W09 动作日志的一行（W08 契约加客户审计字段；草案）",
+ "description": "每个动作从建议到结果写多行，同一动作的各行共用 draft_id。行只追加，不改写。会员只写统一会员编号，不写姓名和手机号。 W09 在 W08 契约上加五项客户审计字段，不另起格式：operator、data_scope、business_refs、confirmer 的员工账号与确认时间、request_id 与 trace_id。W08 的行（w08-action-log-1）照旧有效。 prepare_refused（作者 2026-11-05 定）：草案还没生成就被拒绝（连接器准备阶段：越权、超模板、会员不在范围、配置读不了，或字段里有不能落日志的会员信息），单独一行，draft_id 用已经返回给模型的证据号 refusal-…，写 reason 与 reason_code，不写 params；只在 w09 版本的日志里有。",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "log_version",
+  "seq",
+  "at",
+  "event",
+  "draft_id",
+  "session_id",
+  "account_id",
+  "action",
+  "action_id",
+  "ontology_version",
+  "security_policy"
+ ],
+ "properties": {
+  "log_version": {
+   "enum": [
+    "w08-action-log-1",
+    "w09-action-log-1"
+   ]
+  },
+  "seq": {
+   "type": "integer",
+   "minimum": 1,
+   "description": "本文件内递增"
+  },
+  "at": {
+   "type": "string",
+   "format": "date-time"
+  },
+  "event": {
+   "enum": [
+    "prepare_refused",
+    "proposed",
+    "refused",
+    "confirmation_requested",
+    "confirmed",
+    "confirmation_refused",
+    "rejected",
+    "superseded",
+    "executed",
+    "result",
+    "queried",
+    "notified",
+    "undo_requested",
+    "undone",
+    "undo_refused"
+   ]
+  },
+  "draft_id": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 80
+  },
+  "session_id": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 80
+  },
+  "account_id": {
+   "type": "string",
+   "minLength": 1,
+   "description": "发起会话的登录账号（W06 账号表）"
+  },
+  "action": {
+   "type": "string",
+   "pattern": "^[a-z][a-z0-9_]{0,63}$",
+   "description": "Agent 工具名"
+  },
+  "action_id": {
+   "type": "string",
+   "pattern": "^QH-ACT-[A-Z0-9-]+$",
+   "description": "动作定义编号（W08 动作定义文件）"
+  },
+  "ontology_version": {
+   "type": "string",
+   "minLength": 1,
+   "description": "动作定义所引用的本体版本"
+  },
+  "security_policy": {
+   "type": "string",
+   "pattern": "^[a-z0-9-]+@[0-9.]+$",
+   "description": "W06 策略 ID 与版本，例如 qinghe-member-data-boundary@0.2.1"
+  },
+  "tier": {
+   "enum": [
+    "confirm_before",
+    "notify_after",
+    "deny"
+   ],
+   "description": "确认策略给出的档位：执行前确认、执行后通知、不执行"
+  },
+  "params": {
+   "type": "object",
+   "description": "动作参数（proposed、confirmation_requested、confirmed 必填）"
+  },
+  "params_sha256": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$",
+   "description": "参数的哈希；确认绑定在这个哈希上，参数一变就要重新确认"
+  },
+  "diff": {
+   "type": "object",
+   "description": "确认时给确认人看的差异：看什么，和确认人谈"
+  },
+  "excluded": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "member_id",
+     "reason"
+    ],
+    "properties": {
+     "member_id": {
+      "type": "string"
+     },
+     "reason": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "reason": {
+   "type": "string",
+   "description": "prepare_refused、refused、rejected、undo_refused 必填：拒绝或不执行的理由"
+  },
+  "reason_code": {
+   "type": "string"
+  },
+  "confirmer": {
+   "type": "object",
+   "description": "confirmed、rejected 必填：谁、以什么角色确认；W09 ④ 加工号、岗位、凭证与确认时间",
+   "required": [
+    "account_id",
+    "role"
+   ],
+   "properties": {
+    "account_id": {
+     "type": "string"
+    },
+    "role": {
+     "type": "string"
+    },
+    "employee_no": {
+     "type": "string",
+     "minLength": 1,
+     "description": "青禾工号，来自统一认证签发的凭证"
+    },
+    "position": {
+     "type": "string",
+     "minLength": 1,
+     "description": "岗位编码，来自凭证"
+    },
+    "credential_id": {
+     "type": "string",
+     "minLength": 1,
+     "description": "凭证编号（jti），能在认证服务的签发记录里找到"
+    },
+    "scope": {
+     "type": "object",
+     "description": "映射给出的数据范围"
+    },
+    "identity_source": {
+     "enum": [
+      "signed_credential",
+      "test_login"
+     ],
+     "description": "signed_credential：统一认证登录；test_login：W06 测试账号（只用于开发和评测，生产配置下关掉）"
+    },
+    "confirmed_at": {
+     "type": "string",
+     "format": "date-time"
+    }
+   }
+  },
+  "idempotency_key": {
+   "type": "string",
+   "description": "executed、queried 必填；营销系统里同一笔业务意图的请求共用这一个键（重试之间不变），查询不带键，所以它不能当每一次请求的关联编号"
+  },
+  "outcome": {
+   "enum": [
+    "applied",
+    "partial",
+    "failed",
+    "unknown",
+    "refused_by_system"
+   ],
+   "description": "result 必填"
+  },
+  "result": {
+   "type": "object",
+   "description": "result、queried、undone 必填：外部系统返回的结果摘要（逐会员成功与失败）"
+  },
+  "notification": {
+   "type": "object",
+   "description": "notified 必填：通知给谁、清单文件"
+  },
+  "supersedes": {
+   "type": "string",
+   "description": "superseded：被哪一份新草案替代"
+  },
+  "request_id": {
+   "type": "string",
+   "pattern": "^req-[0-9a-f]{32}$",
+   "description": "这一轮请求（一次 agent.run）的标识，同一个值写进 trace 的 agent.run（属性 request.id）、每轮运行记录和这一行"
+  },
+  "trace_id": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{32}$",
+   "description": "⑤ 关联编号的一半：这一轮 agent.run 的 OpenTelemetry trace 标识，标识助手里的一整次运行"
+  },
+  "operator": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "employee_no",
+    "position",
+    "credential_id",
+    "role",
+    "identity_source"
+   ],
+   "description": "① 操作人：青禾员工账号与岗位，不是助手的会话号，也不是 W06 的测试账号",
+   "properties": {
+    "employee_no": {
+     "type": "string",
+     "minLength": 1,
+     "description": "青禾工号，来自统一认证签发的凭证"
+    },
+    "position": {
+     "type": "string",
+     "minLength": 1,
+     "description": "岗位编码，来自凭证"
+    },
+    "credential_id": {
+     "type": "string",
+     "minLength": 1,
+     "description": "凭证编号（jti），能在认证服务的签发记录里找到"
+    },
+    "role": {
+     "type": "string",
+     "minLength": 1,
+     "description": "学员的岗位映射给出的助手角色"
+    },
+    "scope": {
+     "type": "object",
+     "description": "映射给出的数据范围"
+    },
+    "identity_source": {
+     "enum": [
+      "signed_credential",
+      "test_login"
+     ],
+     "description": "signed_credential：统一认证登录；test_login：W06 测试账号（只用于开发和评测，生产配置下关掉）"
+    }
+   }
+  },
+  "data_scope": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "store_codes",
+    "policy_ref"
+   ],
+   "description": "② 数据范围：门店编码与数据范围，引用 W06 策略 ID 与字段级别",
+   "properties": {
+    "store_codes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "账号能看的门店编码；总部账号写 [\"ALL\"]"
+    },
+    "policy_ref": {
+     "type": "string",
+     "pattern": "^[a-z0-9-]+@[0-9.]+$"
+    },
+    "field_levels": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "这次动作用到的字段级别（W06 字段分级）"
+    }
+   }
+  },
+  "business_refs": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "③ 业务单号：能在营销系统里对到这笔业务。发券写批次号；打标签写动作号、标签和人数（营销系统按动作号汇总），不列逐人单号",
+   "properties": {
+    "coupon_batch_ref": {
+     "type": "string",
+     "minLength": 1
+    },
+    "tag_action": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "action_ref",
+      "tag",
+      "member_count"
+     ],
+     "properties": {
+      "action_ref": {
+       "type": "string",
+       "minLength": 1
+      },
+      "tag": {
+       "type": "string",
+       "minLength": 1
+      },
+      "member_count": {
+       "type": "integer",
+       "minimum": 0
+      }
+     }
+    }
+   },
+   "minProperties": 1
+  },
+  "correlation": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "trace_id",
+    "span_ids"
+   ],
+   "description": "⑤ 关联编号：trace_id 加这一行之前、上一行之后发给营销系统的每一次请求的 span ID（按发出顺序，重试、超时、查询各算一次）。请求头 traceparent 带的就是这个 span ID，营销系统的请求记录存着它，两边能互相查到。执行的请求记在 result 行（executed 行在发出前写），查询记在 queried 行；没有对外请求的行列表为空",
+   "properties": {
+    "trace_id": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{32}$"
+    },
+    "span_ids": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{16}$"
+     }
+    }
+   }
+  }
+ },
+ "allOf": [
+  {
+   "if": {
+    "properties": {
+     "event": {
+      "enum": [
+       "proposed",
+       "confirmation_requested",
+       "confirmed"
+      ]
+     }
+    }
+   },
+   "then": {
+    "required": [
+     "params",
+     "params_sha256",
+     "tier"
+    ]
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "event": {
+      "enum": [
+       "prepare_refused",
+       "refused",
+       "confirmation_refused",
+       "rejected",
+       "undo_refused"
+      ]
+     }
+    }
+   },
+   "then": {
+    "required": [
+     "reason"
+    ]
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "event": {
+      "enum": [
+       "confirmed",
+       "confirmation_refused",
+       "rejected"
+      ]
+     }
+    }
+   },
+   "then": {
+    "required": [
+     "confirmer",
+     "params_sha256"
+    ]
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "event": {
+      "enum": [
+       "executed",
+       "queried"
+      ]
+     }
+    }
+   },
+   "then": {
+    "required": [
+     "idempotency_key"
+    ]
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "event": {
+      "const": "result"
+     }
+    }
+   },
+   "then": {
+    "required": [
+     "outcome",
+     "result"
+    ]
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "event": {
+      "const": "notified"
+     }
+    }
+   },
+   "then": {
+    "required": [
+     "notification"
+    ]
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "log_version": {
+      "const": "w09-action-log-1"
+     }
+    }
+   },
+   "then": {
+    "required": [
+     "request_id",
+     "trace_id",
+     "correlation",
+     "operator",
+     "data_scope"
+    ],
+    "allOf": [
+     {
+      "if": {
+       "properties": {
+        "event": {
+         "enum": [
+          "confirmed",
+          "rejected"
+         ]
+        }
+       }
+      },
+      "then": {
+       "properties": {
+        "confirmer": {
+         "required": [
+          "account_id",
+          "role",
+          "employee_no",
+          "position",
+          "credential_id",
+          "identity_source",
+          "confirmed_at"
+         ]
+        }
+       }
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "event": {
+         "enum": [
+          "executed",
+          "result",
+          "queried",
+          "undone",
+          "undo_refused"
+         ]
+        }
+       }
+      },
+      "then": {
+       "required": [
+        "business_refs"
+       ]
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

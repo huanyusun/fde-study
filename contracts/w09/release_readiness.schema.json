@@ -1,0 +1,203 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:fde:w09:release-readiness:0.1-draft",
+ "title": "artifacts/w09/release_readiness.json：生产就绪六项，每项一条",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "report_version",
+  "release",
+  "items",
+  "decision"
+ ],
+ "properties": {
+  "report_version": {
+   "const": "w09-release-readiness-1"
+  },
+  "release": {
+   "type": "object",
+   "required": [
+    "version",
+    "previous_version",
+    "scope"
+   ],
+   "description": "这次发布的版本、可以切回的上一版本、起步灰度范围",
+   "properties": {
+    "version": {
+     "type": "string",
+     "minLength": 1
+    },
+    "previous_version": {
+     "type": "string",
+     "minLength": 1
+    },
+    "scope": {
+     "type": "string",
+     "minLength": 1
+    },
+    "change_ref": {
+     "type": "string",
+     "minLength": 1,
+     "description": "这次发布对应的客户方变更单或需求单编号（例如 CR-W07-04，示例编号）。项目级、按发布记，不进动作日志。有正式变更流程的客户应当填；没有变更单的项目留空，并写 change_ref_missing_reason"
+    },
+    "change_ref_missing_reason": {
+     "type": "string",
+     "minLength": 1,
+     "description": "没有 change_ref 时写原因，例如客户没有变更单流程、本次发布不涉及范围变更；评审结论里要能看到"
+    }
+   }
+  },
+  "items": {
+   "type": "array",
+   "minItems": 6,
+   "maxItems": 6,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "item",
+     "verdict",
+     "evidence",
+     "owner"
+    ],
+    "properties": {
+     "item": {
+      "enum": [
+       "evaluation",
+       "performance_and_cost",
+       "security_and_permission",
+       "audit_trail",
+       "emergency_and_rollback",
+       "operations_and_handover"
+      ]
+     },
+     "title": {
+      "type": "string"
+     },
+     "verdict": {
+      "enum": [
+       "pass",
+       "block",
+       "observe_after_canary"
+      ]
+     },
+     "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "object",
+       "required": [
+        "path"
+       ],
+       "properties": {
+        "path": {
+         "type": "string"
+        },
+        "sha256": {
+         "type": "string",
+         "pattern": "^[0-9a-f]{64}$"
+        },
+        "note": {
+         "type": "string"
+        },
+        "span_id": {
+         "type": "string",
+         "pattern": "^[0-9a-f]{16}$",
+         "description": "只有引用 trace 的 evidence 才填：被引用的那一条 span 的 span_id（例如护栏触发的 guardrail.check，G2）"
+        },
+        "request_id": {
+         "type": "string",
+         "pattern": "^req-[0-9a-f]{32}$",
+         "description": "只有引用 trace 或动作日志里某一轮的 evidence 才填：那一轮的 request_id（agent.run 的 request.id）"
+        }
+       }
+      }
+     },
+     "reason": {
+      "type": "string"
+     },
+     "owner": {
+      "type": "string",
+      "description": "谁负责这一项（客户方或项目组的人）"
+     },
+     "observe": {
+      "type": "object",
+      "description": "observe_after_canary 必填：看什么指标、阈值、时间窗、谁确认"
+     },
+     "open_items": {
+      "type": "array",
+      "description": "这一项的遗留项：POC 阶段没做、上线后要补的事，每条写清没做什么、谁来做、什么时候用什么数据做。security_and_permission 必须有 topic 为 guardrail_misfire_test 的一条（内容护栏的误拦率和中文真实样本的误拦、漏拦测试，G3）",
+      "items": {
+       "type": "object",
+       "required": [
+        "topic",
+        "gap",
+        "owner",
+        "plan"
+       ],
+       "properties": {
+        "topic": {
+         "type": "string",
+         "description": "遗留项编号，例如 guardrail_misfire_test"
+        },
+        "gap": {
+         "type": "string",
+         "description": "① POC 阶段没做什么"
+        },
+        "owner": {
+         "type": "string",
+         "description": "② 由谁来做（客户方或项目组的人）"
+        },
+        "plan": {
+         "type": "string",
+         "description": "③ 什么时候做、用什么数据做（例如灰度期，用真实顾客留言抽样）"
+        },
+        "unacceptable_rate": {
+         "type": "string",
+         "description": "可选：上线后多大误拦率算不可接受、到了怎么办（检查器不查）"
+        }
+       }
+      }
+     }
+    },
+    "allOf": [
+     {
+      "if": {
+       "properties": {
+        "verdict": {
+         "const": "observe_after_canary"
+        }
+       }
+      },
+      "then": {
+       "required": [
+        "observe"
+       ]
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "verdict": {
+         "const": "block"
+        }
+       }
+      },
+      "then": {
+       "required": [
+        "reason"
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "decision": {
+   "enum": [
+    "ready_for_canary",
+    "blocked"
+   ],
+   "description": "有任一项 block 就只能是 blocked"
+  }
+ }
+}

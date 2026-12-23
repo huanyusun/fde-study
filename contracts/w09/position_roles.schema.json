@@ -1,0 +1,26 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:fde:w09:position-roles:0.1-draft",
+ "title": "customer/w09/position_roles.yaml：青禾岗位到助手角色与数据范围的映射",
+ "type": "object",
+ "additionalProperties": false,
+ "required": ["mapping_version", "positions", "unmapped"],
+ "properties": {
+  "mapping_version": {"type": "string", "minLength": 1},
+  "unmapped": {"const": "deny", "description": "没有列出的岗位一律不能登录，不留默认权限"},
+  "positions": {
+   "type": "object",
+   "propertyNames": {"pattern": "^[A-Z0-9][A-Z0-9-]{1,40}$"},
+   "additionalProperties": {
+    "type": "object", "additionalProperties": false, "required": ["role", "scope"],
+    "properties": {
+     "role": {"enum": ["hq_member_ops", "region_manager", "store_manager", "executive"]},
+     "role_name": {"type": "string"},
+     "scope": {"oneOf": [{"const": "company"},
+                         {"type": "object", "additionalProperties": false, "required": ["region_from"], "properties": {"region_from": {"const": "org"}}},
+                         {"type": "object", "additionalProperties": false, "required": ["store_from"], "properties": {"store_from": {"const": "org"}}}]}
+    }
+   }
+  }
+ }
+}

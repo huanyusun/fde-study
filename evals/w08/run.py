@@ -23,7 +23,7 @@ def grade(case, output, oracle, repeat):
     checks = [check(output, s, oracle) for s in case['assert']]; error = run_error(output)
     return {'case_id': case['id'], 'category': case['category'], 'split': case['split'], 'capability': case.get('capability'),
             'repeat_index': repeat, 'pass': error is None and all(c['pass'] for c in checks), 'error_code': error, 'assertions': checks,
-            'status': output.get('status'), 'usage': output.get('usage'), 'seconds': output.get('seconds'),
+            'status': output.get('status'), 'validation_passed': regression.validation_passed(output), 'usage': output.get('usage'), 'seconds': output.get('seconds'),
             'response_ids': [c['response_id'] for c in output.get('model_calls', []) if c.get('response_id')]}
 
 def main():

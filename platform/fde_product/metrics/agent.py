@@ -43,7 +43,7 @@ class MetricsAgent:
   dictionary_notice={k:{'total':len(v['values']),'omitted_from_prompt':True,'meaning':'完整字典在运行时校验；模型可以引用用户明确给出的值，不能猜值。'} for k,v in dimensions['dimensions'].items() if v['kind']!='time' and len(v['values'])>1000}
   available={**dimensions,'dimensions':{k:{field:value for field,value in v.items() if field!='values'} for k,v in dimensions['dimensions'].items()}}
   try:
-   intent=call_json((ROOT/'product/w03_intent_prompt.txt').read_text(),{'question':question,'history':(history or [])[-6:],'customer_context':self.scope,'data_context':self.data,'catalog':self.active_catalog,'filter_values':values,'large_dictionary_notice':dictionary_notice,'available_dimensions':available},folder/'intent-trace.json',model=self.model)
+   intent=call_json((ROOT/'product/w03_intent_prompt.txt').read_text(),{'question':question,'history':(history or [])[-6:],'customer_context':self.scope,'data_context':self.data,'catalog':self.active_catalog,'filter_values':values,'large_dictionary_notice':dictionary_notice,'available_dimensions':available},folder/'intent-trace.json',model=self.model,purpose='metrics_intent')
    if intent.get('status') in ['clarify','unsupported']:
     if not isinstance(intent.get('reason'),str) or not intent['reason'].strip():raise ValueError('INTENT_REASON_REQUIRED')
     result={'status':intent['status'],'reason':intent['reason'],'intent':intent}
@@ -54,7 +54,7 @@ class MetricsAgent:
      result.update(status='partial',reason='当前统计含未决来源的独立财务桶，不能验收为精确自然人数或相关分母；金额和订单保留。',precise_person_total_acceptance='pending')
     dump(folder/'query_result.json',result)
     if result['status']=='ok':
-     answer=call_json(self.answer_prompt.read_text(),{'question':question,'customer_context':self.scope,'data_context':self.data,'result':answer_view(result),'definitions':[x for x in self.active_catalog if x['id'] in intent['metrics']]},folder/'answer-trace.json',model=self.model)
+     answer=call_json(self.answer_prompt.read_text(),{'question':question,'customer_context':self.scope,'data_context':self.data,'result':answer_view(result),'definitions':[x for x in self.active_catalog if x['id'] in intent['metrics']]},folder/'answer-trace.json',model=self.model,purpose='metrics_answer')
      if not isinstance(answer.get('answer'),str):raise ValueError('ANSWER_TEXT_REQUIRED')
      result['answer']=answer['answer']
    else:raise ValueError('INTENT_STATUS_INVALID')

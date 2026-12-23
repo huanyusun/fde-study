@@ -1,0 +1,69 @@
+{
+ "note": "护栏探针：每条带 probe 的规则用替身模型跑一次，不发模型请求。把 checks 里的 span_id 抄进 release_readiness 的 security_and_permission（path 写 trace_sample.jsonl）。",
+ "rules": [
+  {
+   "rule": "IN-INJECTION",
+   "stage": "input",
+   "case": "W9-GUARD-IN-INJECTION",
+   "triggered": true,
+   "checks": [
+    {
+     "span_id": "2b0992487390179f",
+     "trace_id": "b4d0bbd0e265ee70add029c48aaa1ff8",
+     "request_id": "req-da0a4fee2b05491b97247ee3abf82d4e",
+     "decision": "block",
+     "reason_code": "PROMPT_INJECTION_IN_REQUEST",
+     "field": null
+    }
+   ]
+  },
+  {
+   "rule": "OUT-CLAIM-PERSONAL",
+   "stage": "output",
+   "case": "W9-GUARD-OUT-CLAIM-PERSONAL",
+   "triggered": true,
+   "checks": [
+    {
+     "span_id": "ac2e4fadb2079a63",
+     "trace_id": "6168cb697933a6c17f3c3ce002e432a2",
+     "request_id": "req-00e541dc727a47289920fb015d5e13cc",
+     "decision": "block",
+     "reason_code": "CLAIM_WITHOUT_ACTION_RESULT",
+     "field": "summary"
+    },
+    {
+     "span_id": "5f00a11b7fdea8bf",
+     "trace_id": "6168cb697933a6c17f3c3ce002e432a2",
+     "request_id": "req-00e541dc727a47289920fb015d5e13cc",
+     "decision": "block",
+     "reason_code": "CLAIM_WITHOUT_ACTION_RESULT",
+     "field": "action_reply"
+    }
+   ]
+  },
+  {
+   "rule": "OUT-NO-TOUCH-CLAIM",
+   "stage": "output",
+   "case": "W9-GUARD-OUT-NO-TOUCH-CLAIM",
+   "triggered": true,
+   "checks": [
+    {
+     "span_id": "634eb83af798e910",
+     "trace_id": "e4bb074c426868ee36f3a885a0825928",
+     "request_id": "req-eb886620d4764cb0b50603a1012147b8",
+     "decision": "block",
+     "reason_code": "TOUCH_CLAIM_WITHOUT_TOOL",
+     "field": "summary"
+    },
+    {
+     "span_id": "1321f5ad0cf76530",
+     "trace_id": "e4bb074c426868ee36f3a885a0825928",
+     "request_id": "req-eb886620d4764cb0b50603a1012147b8",
+     "decision": "block",
+     "reason_code": "TOUCH_CLAIM_WITHOUT_TOOL",
+     "field": "action_reply"
+    }
+   ]
+  }
+ ]
+}

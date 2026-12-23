@@ -1,0 +1,14 @@
+# 青禾岗位到助手角色的映射（W09 学员写）。登录时，统一认证凭证里的岗位编码（position）按这里换成 W06 的角色和数据范围。
+# 角色只能是 W06 账号表里已有的：hq_member_ops、region_manager、store_manager、executive。
+# 范围只有三种写法：company（全公司）；{region_from: org}（凭证里的 org 是大区）；{store_from: org}（凭证里的 org 是门店编码）。
+# 这里没有列出的岗位一律不能登录（unmapped 只能是 deny）。岗位编码和含义按 W06 的权限约定与青禾 IT 给的名单写，写完给它写单测。
+#
+# 依据：platform/fde_product/w09/sso_staff.json（青禾 IT 提供的岗位编码与含义）与 customer/w06/accounts.json（W06 角色与范围）。
+# HQ-FIN-AP（财务应付）不列入：财务岗位不属于会员运营助手的使用范围，不能登录。
+mapping_version: qinghe-position-roles-1
+positions:
+  HQ-MKT-OPS: {role: hq_member_ops, role_name: 总部会员运营, scope: company}
+  REG-MGR: {role: region_manager, role_name: 大区经理, scope: {region_from: org}}
+  STORE-MGR: {role: store_manager, role_name: 门店店长, scope: {store_from: org}}
+  HQ-EXEC: {role: executive, role_name: 管理层, scope: company}
+unmapped: deny

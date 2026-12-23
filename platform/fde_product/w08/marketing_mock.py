@@ -13,6 +13,10 @@ Faults are never random. A test admin arms one with POST /v1/_test/faults, and i
 Over-budget and over-limit are not faults: they follow from the configured limits (the admin can preset the month's
 spend with POST /v1/_test/budget). A redeemed coupon is made with POST /v1/_test/coupons/<id>/redeem; a duplicate
 request is just the same request sent twice.
+
+W09 additions (old calls keep working): a per-member tag POST may carry parent_action_ref; the mock then adds it to an
+action-level summary (tag_action_summaries: tag, op, received, succeeded, failed), read with
+GET /v1/tag-action-summaries/<action_ref>. Every request's traceparent header, if any, is kept in the requests table.
 """
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -50,7 +54,9 @@ class Store:
             CREATE TABLE IF NOT EXISTS tag_actions(action_ref TEXT PRIMARY KEY, member_id TEXT, tag TEXT, op TEXT, status TEXT, previous_active INTEGER, version INTEGER, idempotency_key TEXT);
             CREATE TABLE IF NOT EXISTS faults(id INTEGER PRIMARY KEY AUTOINCREMENT, fault TEXT, remaining INTEGER, params TEXT);
             CREATE TABLE IF NOT EXISTS budget(month TEXT PRIMARY KEY, used_cents INTEGER);
-            CREATE TABLE IF NOT EXISTS requests(seq INTEGER PRIMARY KEY AUTOINCREMENT, at REAL, method TEXT, path TEXT, status INTEGER, code TEXT, idempotency_key TEXT, replayed INTEGER, fault TEXT);''')
+            CREATE TABLE IF NOT EXISTS requests(seq INTEGER PRIMARY KEY AUTOINCREMENT, at REAL, method TEXT, path TEXT, status INTEGER, code TEXT, idempotency_key TEXT, replayed INTEGER, fault TEXT, traceparent TEXT);
+            CREATE TABLE IF NOT EXISTS tag_action_summaries(action_ref TEXT PRIMARY KEY, tag TEXT, op TEXT, received INTEGER, succeeded INTEGER, failed INTEGER, first_at REAL, last_at REAL);''')
+            if 'traceparent' not in [r[1] for r in c.execute('PRAGMA table_info(requests)')]: c.execute('ALTER TABLE requests ADD COLUMN traceparent TEXT')
     def connect(self):
         c = sqlite3.connect(self.path, timeout=15); c.row_factory = sqlite3.Row; return c
 
@@ -154,7 +160,9 @@ class Store:
         return {'action_ref': ref, 'member_id': a['member_id'], 'tag': a['tag'], 'op': a['op'], 'status': a['status'], 'tag_active': bool(t['active']), 'tag_version': t['version']}
     def tag(self, key, body):
         ref, member, tag, op = body.get('action_ref'), body.get('member_id'), body.get('tag'), body.get('op', 'add')
+        parent = body.get('parent_action_ref')
         if not isinstance(ref, str) or not REF.fullmatch(ref): raise Reject(400, 'ACTION_REF_INVALID')
+        if parent is not None and (not isinstance(parent, str) or not REF.fullmatch(parent)): raise Reject(400, 'PARENT_ACTION_REF_INVALID')
         if not isinstance(member, str) or not MEMBER.fullmatch(member): raise Reject(400, 'MEMBER_ID_INVALID')
         if op not in ('add', 'remove'): raise Reject(400, 'OP_INVALID')
         if tag not in self.config['operational_tags']: raise Reject(403, 'TAG_NOT_ALLOWED')
@@ -162,18 +170,28 @@ class Store:
             c.execute('BEGIN IMMEDIATE')
             replay = self.begin(c, key, 'tag-action', digest({**body, 'op': op}))
             if replay: return replay[0], replay[1], True, None, None
-            if c.execute('SELECT 1 FROM tag_actions WHERE action_ref=?', (ref,)).fetchone(): status, out = 409, {'code': 'ACTION_REF_EXISTS'}
+            summary = c.execute('SELECT * FROM tag_action_summaries WHERE action_ref=?', (parent,)).fetchone() if parent else None
+            if summary and (summary['tag'] != tag or summary['op'] != op): status, out = 400, {'code': 'PARENT_ACTION_MISMATCH'}
+            elif c.execute('SELECT 1 FROM tag_actions WHERE action_ref=?', (ref,)).fetchone(): status, out = 409, {'code': 'ACTION_REF_EXISTS'}
             else:
                 t = c.execute('SELECT * FROM tags WHERE member_id=? AND tag=?', (member, tag)).fetchone()
                 prev = t['active'] if t else 0; v = (t['version'] if t else 0) + 1
                 c.execute('INSERT INTO tags VALUES (?,?,?,?) ON CONFLICT(member_id, tag) DO UPDATE SET active=excluded.active, version=excluded.version', (member, tag, 1 if op == 'add' else 0, v))
                 c.execute("INSERT INTO tag_actions VALUES (?,?,?,?,'applied',?,?,?)", (ref, member, tag, op, prev, v, key))
                 status, out = 200, self.tag_view(c, ref)
+            if parent and out.get('code') != 'PARENT_ACTION_MISMATCH':
+                ok, now = int(status == 200), time.time()
+                c.execute('INSERT INTO tag_action_summaries VALUES (?,?,?,1,?,?,?,?) ON CONFLICT(action_ref) DO UPDATE SET received=received+1, '
+                          'succeeded=succeeded+excluded.succeeded, failed=failed+excluded.failed, last_at=excluded.last_at', (parent, tag, op, ok, 1 - ok, now, now))
             self.finish(c, key, status, out)
             hold = self.take(c, 'timeout_after_commit')
         return status, out, False, ('timeout_after_commit' if hold is not None else None), hold
     def tag_action(self, ref):
         with self.connect() as c: return self.tag_view(c, ref)
+    def tag_summary(self, ref):
+        with self.connect() as c: s = c.execute('SELECT * FROM tag_action_summaries WHERE action_ref=?', (ref,)).fetchone()
+        if not s: raise Reject(404, 'TAG_ACTION_SUMMARY_NOT_FOUND')
+        return {k: s[k] for k in ('action_ref', 'tag', 'op', 'received', 'succeeded', 'failed')}
     def untag(self, ref):
         with self.lock, self.connect() as c:
             c.execute('BEGIN IMMEDIATE'); a = c.execute('SELECT * FROM tag_actions WHERE action_ref=?', (ref,)).fetchone()
@@ -187,11 +205,11 @@ class Store:
     def member_tags(self, member):
         with self.connect() as c: return [r['tag'] for r in c.execute('SELECT tag FROM tags WHERE member_id=? AND active=1 ORDER BY tag', (member,))]
 
-    def log(self, method, path, status, code, key, replayed, fault):
-        with self.connect() as c: c.execute('INSERT INTO requests(at, method, path, status, code, idempotency_key, replayed, fault) VALUES (?,?,?,?,?,?,?,?)', (time.time(), method, path, status, code, key, int(replayed), fault))
+    def log(self, method, path, status, code, key, replayed, fault, traceparent=None):
+        with self.connect() as c: c.execute('INSERT INTO requests(at, method, path, status, code, idempotency_key, replayed, fault, traceparent) VALUES (?,?,?,?,?,?,?,?,?)', (time.time(), method, path, status, code, key, int(replayed), fault, traceparent))
     def state(self):
         with self.connect() as c:
-            return {t: [dict(r) for r in c.execute(f'SELECT * FROM {t}')] for t in ('batches', 'batch_items', 'coupons', 'tags', 'tag_actions', 'budget', 'requests')}
+            return {t: [dict(r) for r in c.execute(f'SELECT * FROM {t}')] for t in ('batches', 'batch_items', 'coupons', 'tags', 'tag_actions', 'tag_action_summaries', 'budget', 'requests')}
 
 def make_server(db, port=8780, config=None):
     config = {**DEFAULT_CONFIG, **(config or {})}; store = Store(db, config)
@@ -206,7 +224,7 @@ def make_server(db, port=8780, config=None):
             if key and status < 500: self.send_header('Idempotent-Replayed', 'true' if replayed else 'false')
             for h in headers: self.send_header(*h)
             self.end_headers(); self.wfile.write(data)
-            if not logged: store.log(self.command, self.path, status, body.get('code') if isinstance(body, dict) else None, key, replayed, fault)
+            if not logged: store.log(self.command, self.path, status, body.get('code') if isinstance(body, dict) else None, key, replayed, fault, self.headers.get('traceparent'))
         def do_GET(self): self.route()
         def do_POST(self): self.route()
         def body(self):
@@ -244,7 +262,7 @@ def make_server(db, port=8780, config=None):
             if not REF.fullmatch(key): raise Reject(400, 'IDEMPOTENCY_KEY_INVALID')
             status, out, replayed, fault, hold = fn(key, self.body())
             if hold is not None:  # committed: record the request now, then hold the answer past the client's timeout
-                store.log(self.command, self.path, status, out.get('code') if isinstance(out, dict) else None, key, replayed, fault)
+                store.log(self.command, self.path, status, out.get('code') if isinstance(out, dict) else None, key, replayed, fault, self.headers.get('traceparent'))
                 time.sleep(float(hold.get('seconds', config['hold_seconds'])))
             try: self.send(status, out, replayed, key, fault, logged=hold is not None)
             except OSError: pass  # the client gave up waiting; the effect stands
@@ -260,6 +278,7 @@ def make_server(db, port=8780, config=None):
             if p == '/v1/tag-catalog' and m == 'GET': self.need(account, 'tag:read'); return self.send(200, {'operational_tags': config['operational_tags']})
             if p == '/v1/tag-actions' and m == 'POST': return self.mutate(account, 'tag:write', key, store.tag)
             if (g := re.fullmatch(r'/v1/tag-actions/([^/]+)', p)) and m == 'GET': self.need(account, 'tag:read'); return self.send(200, store.tag_action(g[1]))
+            if (g := re.fullmatch(r'/v1/tag-action-summaries/([^/]+)', p)) and m == 'GET': self.need(account, 'tag:read'); return self.send(200, store.tag_summary(g[1]))
             if (g := re.fullmatch(r'/v1/tag-actions/([^/]+)/undo', p)) and m == 'POST': self.need(account, 'tag:write'); self.body(); return self.send(200, store.untag(g[1]))
             if (g := re.fullmatch(r'/v1/members/(U[0-9a-f]{24})/tags', p)) and m == 'GET': self.need(account, 'tag:read'); return self.send(200, {'member_id': g[1], 'tags': store.member_tags(g[1])})
             raise Reject(404, 'NOT_FOUND')

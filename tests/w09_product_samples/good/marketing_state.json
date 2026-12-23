@@ -1,0 +1,67 @@
+{
+ "note": "测试样例：营销系统模拟服务的状态导出（state()），与 action_log、trace_sample 同一批运行",
+ "batches": [
+  {
+   "batch_ref": "QH-B-5922457ac841e6fbe3a3",
+   "template_id": null,
+   "idempotency_key": "qh-bdf2693c-1ebb-4ac8-88dc-75ae60766980"
+  },
+  {
+   "batch_ref": "QH-B-75aaba33d45b749c818b",
+   "template_id": null,
+   "idempotency_key": "qh-d179486a-59d4-450d-9c3e-73d1660b72fc"
+  },
+  {
+   "batch_ref": "QH-B-5bff90a69ad029c4c3b9",
+   "template_id": null,
+   "idempotency_key": "qh-69f516e6-2553-487e-b843-eadd6cd9a64e"
+  }
+ ],
+ "tag_action_summaries": [],
+ "requests": [
+  {
+   "seq": 1,
+   "method": "POST",
+   "path": "/v1/coupon-batches",
+   "status": 200,
+   "code": null,
+   "idempotency_key": "qh-bdf2693c-1ebb-4ac8-88dc-75ae60766980",
+   "replayed": 0,
+   "fault": null,
+   "traceparent": "00-2d6467231cc68bb31fad4bf9ef58bc50-fd8e6a1a77591474-01"
+  },
+  {
+   "seq": 2,
+   "method": "POST",
+   "path": "/v1/coupon-batches",
+   "status": 200,
+   "code": null,
+   "idempotency_key": "qh-d179486a-59d4-450d-9c3e-73d1660b72fc",
+   "replayed": 0,
+   "fault": null,
+   "traceparent": "00-3f4cec12afad1e71734209147eff0ed2-a972094f9773a27e-01"
+  },
+  {
+   "seq": 3,
+   "method": "GET",
+   "path": "/v1/coupon-batches/QH-B-75aaba33d45b749c818b",
+   "status": 200,
+   "code": null,
+   "idempotency_key": null,
+   "replayed": 0,
+   "fault": null,
+   "traceparent": "00-3f4cec12afad1e71734209147eff0ed2-e993ce024845af05-01"
+  },
+  {
+   "seq": 4,
+   "method": "POST",
+   "path": "/v1/coupon-batches",
+   "status": 200,
+   "code": null,
+   "idempotency_key": "qh-69f516e6-2553-487e-b843-eadd6cd9a64e",
+   "replayed": 0,
+   "fault": null,
+   "traceparent": "00-4120b0b353bd684932620dc76328959b-17e85272ea35d39b-01"
+  }
+ ]
+}

@@ -60,6 +60,29 @@ def final_contract(observations):
         for key in ['member_ids','unknown_member_ids','blocked_member_ids','unresolved_source_ids']:properties[key]={'type':'array','maxItems':0}
     return {'type':'object','properties':properties,'required':required,'additionalProperties':False}
 
+def program_fill(result,observations):
+    """The program's own text in the final answer, filled by the program: the fixed fact summary (fact_summary) and each
+    recommendation's fixed suggestion (suggestion_text), which the contract holds as const. The model is no longer asked to
+    copy them word for word; what it wrote instead is kept in model_claim. Facts, sets, citations and policy are still
+    validated against the tool results as before: only these two program texts are filled."""
+    if not isinstance(result,dict):return result
+    out=dict(result);claim={}
+    summary=fact_summary(observations)
+    if summary is not None and out.get('summary')!=summary:
+        if out.get('summary'):claim['summary']=out.get('summary')
+        out['summary']=summary
+    recs=out.get('recommendations')
+    if isinstance(recs,list):
+        filled=[]
+        for r in recs:
+            fixed=suggestion_text(r.get('member_id'),observations) if isinstance(r,dict) else None
+            if fixed is not None and r.get('suggestion')!=fixed:
+                claim.setdefault('suggestions',{})[r.get('member_id')]=r.get('suggestion');r={**r,'suggestion':fixed}
+            filled.append(r)
+        out['recommendations']=filled
+    if claim:out['model_claim']={**(out.get('model_claim') or {}),**claim}
+    return out
+
 def failed_summary(schema,code):
     """What the reader sees when the answer fails validation: the program's fixed summary of this turn when the contract
     has one, otherwise one fixed sentence. The model's own text stays in model_claim only."""
@@ -106,6 +129,21 @@ def validate_disposition(result,cohort,recommendations,good,citations):
         if reason in OPEN_REASONS and result.get('status')=='completed':return False,'NON_RECOMMENDATION_REQUIRES_INCOMPLETE'
     return True,None
 
+# Input errors the model can correct itself by calling the same tool again with other arguments (author 2026-11-08):
+# a misspelt store, arguments that failed the tool contract, a tier value not in the data. Denials (SCOPE_DENIED,
+# TOOL_DENIED), an ambiguous store name (the user must choose) and system or data errors are not in this set.
+RECOVERABLE_INPUT_ERRORS={'STORE_NOT_FOUND','INVALID_ARGUMENTS','MEMBER_TOOL_CONTRACT_FAILED','TIER_VALUE_NOT_IN_DATA'}
+
+def recovered_calls(observations,citations):
+    """Positions of failed calls that a later call of the same tool replaced: the failure is a recoverable input error, and
+    a later call of that tool returned ok and is cited by evidence_id. Decided from the observations, not from the answer text."""
+    done=set()
+    for i,o in enumerate(observations):
+        r=o['result']
+        if r.get('status')=='ok' or r.get('code') not in RECOVERABLE_INPUT_ERRORS:continue
+        if any(p['name']==o['name'] and p['result'].get('status')=='ok' and p['result'].get('evidence_id') in citations for p in observations[i+1:]):done.add(i)
+    return done
+
 def validate_final(result,observations):
     if not isinstance(result,dict) or result.get('status') not in ['completed','incomplete','clarification','refused']:return False,'FINAL_SCHEMA'
     citations=result.get('evidence_ids',[])
@@ -114,7 +152,9 @@ def validate_final(result,observations):
     if any(e not in good for e in citations):return False,'UNKNOWN_EVIDENCE'
     if result['status'] in ['completed','incomplete'] and (not observations or not citations):return False,'CURRENT_TURN_EVIDENCE_REQUIRED'
     if result['status']=='completed':
-        for o in observations:
+        recovered=recovered_calls(observations,citations)
+        for i,o in enumerate(observations):
+            if i in recovered:continue
             r=o['result']
             if r.get('status')!='ok' or r.get('coverage_complete') is False or r.get('page',{}).get('complete') is False:return False,'PARTIAL_RESULT_CANNOT_COMPLETE'
             if r.get('evidence_id') not in citations:return False,'REQUESTED_TOOL_EVIDENCE_OMITTED'
@@ -192,30 +232,36 @@ class MemberAgent(UpgradedAgent):
             from jsonschema import validate,ValidationError
             result={};passed=False;code='FINAL_TOOL_MUST_BE_SEPARATE'
             try:
-                result=json.loads(finals[0]['function']['arguments'])
+                result=self.prepare_final(json.loads(finals[0]['function']['arguments']),obs)
                 if len(calls)==1:
-                    validate(result,self.final_schema(obs));passed,code=self.final_check(result,obs)
+                    checked={k:v for k,v in result.items() if k!='model_claim'}   # the model's own text kept aside is not part of the answer checked
+                    validate(checked,self.final_schema(obs));passed,code=self.final_check(checked,obs)
             except (ValueError,TypeError,KeyError,ValidationError):code='FINAL_TYPED_CONTRACT'
             answer={**result,'validation_passed':passed,'validation_code':code,'validation_scope':VALIDATION_SCOPE}
             if not passed:answer.update(status='incomplete',summary=failed_summary(self.final_schema(obs),code),model_claim=result)
             messages.append({'role':'tool','tool_call_id':finals[0]['id'],'content':json.dumps({'accepted':passed,'validation_code':code,'validation_scope':VALIDATION_SCOPE})})
             return {'messages':messages,'observations':obs,'result':answer,'draft':None,'usage':usage}
+        from ..w09_observe import span
         for i,c in enumerate(calls):
             name=c.get('function',{}).get('name','');args=None
-            try:
-                args=json.loads(c['function']['arguments'])
-                if i>=8:raise ValueError('TOO_MANY_CALLS')
-                if name=='query_metrics':
-                    if set(args)!={'question'}:raise ValueError('INVALID_METRIC_ARGUMENTS')
-                    history=[{'role':m['role'],'content':m.get('content','')} for m in state['messages'][:-1] if m.get('role') in ['user','assistant'] and not m.get('tool_calls')]
-                    result=self.metrics.ask(args['question'],history)
-                    result={**result,'evidence_id':digest(result)}
-                    for k,v in result.get('model_usage',{}).items():
-                        if isinstance(v,(int,float)) and not isinstance(v,bool):usage[k]=usage.get(k,0)+v
-                elif name in NAMES:result=self.member_call(name,args,state,c.get('id','invalid'))
-                else:raise ValueError('TOOL_FORBIDDEN')
-            except (ValueError,KeyError,TypeError):result={'status':'error','code':'INVALID_ARGUMENTS_OR_TOOL'}
-            result=self.tool_view(name,args,result,state,c.get('id','invalid'))
+            with span(self,'tool.call') as tspan:
+                tspan.set_attribute('tool.name',name)
+                try:
+                    args=json.loads(c['function']['arguments'])
+                    if i>=8:raise ValueError('TOO_MANY_CALLS')
+                    if name=='query_metrics':
+                        if set(args)!={'question'}:raise ValueError('INVALID_METRIC_ARGUMENTS')
+                        history=[{'role':m['role'],'content':m.get('content','')} for m in state['messages'][:-1] if m.get('role') in ['user','assistant'] and not m.get('tool_calls')]
+                        result=self.metrics.ask(args['question'],history)
+                        result={**result,'evidence_id':digest(result)}
+                        for k,v in result.get('model_usage',{}).items():
+                            if isinstance(v,(int,float)) and not isinstance(v,bool):usage[k]=usage.get(k,0)+v
+                    elif name in NAMES:result=self.member_call(name,args,state,c.get('id','invalid'))
+                    else:raise ValueError('TOOL_FORBIDDEN')
+                except (ValueError,KeyError,TypeError):result={'status':'error','code':'INVALID_ARGUMENTS_OR_TOOL'}
+                result=self.tool_view(name,args,result,state,c.get('id','invalid'))
+                tspan.set_attribute('tool.status',str(result.get('status','ok')) if isinstance(result,dict) else 'ok')
+                if isinstance(result,dict) and result.get('code'):tspan.set_attribute('tool.code',str(result['code']))
             obs.append({'name':name,'args':args,'result':result,'call_id':c.get('id','invalid')})
             messages.append({'role':'tool','tool_call_id':c.get('id','invalid'),'content':json.dumps(limit_rows(result) if name=='query_metrics' else result,ensure_ascii=False)})
         return {'messages':messages,'observations':obs,'draft':None,'usage':usage}
@@ -225,6 +271,7 @@ class MemberAgent(UpgradedAgent):
     final_description='提交当前轮的只读分析结果；严格按 schema 填写已验证工具的当前集合与证据，不能引用历史轮次；不执行联系。'
     def final_schema(self,observations):return final_contract(observations)
     def final_check(self,result,observations):return validate_final(result,observations)
+    def prepare_final(self,result,observations):return program_fill(result,observations)
     def member_call(self,name,args,state,call_id):return self.member_service.call(name,args)
     def tool_view(self,name,args,result,state,call_id):return result
     def model_node(self,state):
@@ -234,15 +281,22 @@ class MemberAgent(UpgradedAgent):
         turn_rule='这是当前轮唯一允许引用的工具证据清单：'+json.dumps(inventory,ensure_ascii=False)+'。历史会话只用于理解需求；历史轮次的指标证据即使真实，也不得添加到本轮 evidence_ids 或建议中。消费条件及数值直接引用本轮 member_cohort.members；不能用上一轮全公司/月度指标替代个体年度消费。清单为空时先调用工具。保持严格 JSON 及当前轮证据约定。'
         schemas=self.schemas(False)
         if self.formal_result_contract and inventory:schemas=schemas+[{'type':'function','function':{'name':'submit_member_analysis','description':self.final_description,'parameters':self.final_schema(state['observations'])}}]
-        try:message,usage=self.model.complete([{'role':'system','content':self.prompt}]+state['messages']+[{'role':'system','content':turn_rule}],schemas)
-        except ModelError as e:return {'result':{'status':'incomplete','summary':e.code},'steps':state['steps']+1}
+        from ..w09_observe import usage_attributes,set_all,span
+        with span(self,'model.call') as mspan:
+            mspan.set_attribute('model.name',getattr(self.model,'model','scripted'));mspan.set_attribute('step',state['steps'])
+            try:message,usage=self.model.complete([{'role':'system','content':self.prompt}]+state['messages']+[{'role':'system','content':turn_rule}],schemas)
+            except ModelError as e:
+                mspan.set_attribute('error.code',e.code);set_all(mspan,usage_attributes({},len((getattr(self.model,'last_call',None) or {}).get('attempts',[])) or 1));return {'result':{'status':'incomplete','summary':e.code},'steps':state['steps']+1}
+            set_all(mspan,usage_attributes(usage,len((getattr(self.model,'last_call',None) or {}).get('attempts',[])) or 1))
+            for k in ('tokens.cache_read','tokens.cache_write'):
+                if (getattr(mspan,'attributes',None) or {}).get(k) is None:mspan.set_attribute(k+'.known',False)
         message=public_message(message);update={'messages':state['messages']+[message],'steps':state['steps']+1,'usage':{k:state.get('usage',{}).get(k,0)+usage.get(k,0) for k in ['prompt_tokens','completion_tokens','total_tokens']}}
         if not message.get('tool_calls'):
-            try:result=parse_final(message.get('content'));passed,code=self.final_check(result,state['observations'])
+            try:result=self.prepare_final(parse_final(message.get('content')),state['observations']);passed,code=self.final_check(result,state['observations'])
             except (ValueError,TypeError,KeyError):result={};passed=False;code='FINAL_JSON'
             if self.formal_result_contract:
                 from jsonschema import validate,ValidationError
-                try:validate(result,self.final_schema(state['observations']))
+                try:validate({k:v for k,v in result.items() if k!='model_claim'},self.final_schema(state['observations']))
                 except (ValidationError,ValueError,TypeError):passed=False;code='FINAL_TYPED_CONTRACT'
             update['result']={**result,'validation_passed':passed,'validation_code':code,'validation_scope':VALIDATION_SCOPE}
             if not passed:update['result'].update(status='incomplete',summary=failed_summary(self.final_schema(state['observations']),code),model_claim=result)

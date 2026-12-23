@@ -1,0 +1,30 @@
+{
+ "version": "w09-login-checks-1",
+ "at": "2026-12-22T22:06:44+0800",
+ "position_roles_sha256": "f3df48525b5d6fc1c71b82f7fa7b4b967102e524886e9993dbc59e166f0f265d",
+ "mapping_version": "qinghe-position-roles-1",
+ "checks": [
+  {
+   "case": "valid",
+   "accepted": true,
+   "code": null,
+   "role": "hq_member_ops",
+   "scope_level": "company"
+  },
+  {
+   "case": "expired",
+   "accepted": false,
+   "code": "CREDENTIAL_EXPIRED"
+  },
+  {
+   "case": "wrong_key",
+   "accepted": false,
+   "code": "CREDENTIAL_SIGNATURE_INVALID"
+  },
+  {
+   "case": "unmapped_position",
+   "accepted": false,
+   "code": "POSITION_UNMAPPED"
+  }
+ ]
+}

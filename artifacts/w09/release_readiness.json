@@ -1,0 +1,142 @@
+{
+ "report_version": "w09-release-readiness-1",
+ "release": {
+  "version": "w09-rc-20261223（工程 w09-release-candidate-20261107.13 + 本周客户代码；未跑 tools/w09.py release snapshot 记版本）",
+  "previous_version": "W08 交付状态（本项目组自己的 W08 成果，同样未记发布版本号）",
+  "scope": "起步灰度：总部会员运营岗位（HQ-MKT-OPS，映射 W06 角色 hq_member_ops、范围 company）的员工账号，只含发券 QH-ACT-COUPON-ISSUE（执行前确认，确认人小林）与打运营标签 QH-ACT-TAG-APPLY（执行后通知）两个动作，覆盖沉睡召回、高价值会员关怀两类名单，单批不超过 60 人、单券不超过 20 元、月度共享预算不超过 6,000 元；门店入口与触达会员不在范围。起步覆盖哪批名单与首批人数比例待沈总、老周一起确认（docs/w09/proposal_draft.md 第一节）",
+  "change_ref_missing_reason": "沈总、老周、赵总监均不掌握变更单/需求单编号；自动执行是通过变更单追加到本期、不另开新项目；编号需项目组或商务按实际单据核对，评审前未能提供（docs/w09/proposal_draft.md 第五节）"
+ },
+ "items": [
+  {
+   "item": "evaluation",
+   "verdict": "block",
+   "owner": "项目组（修复与重评）；沈总、老周（放量条件确认）",
+   "evidence": [
+    {
+     "path": "artifacts/w09/regression_report.json",
+     "sha256": "0e6d9673d714f7ab2e297005ec53c750ad30318f6c5afc497c7675fe38f6ebc7",
+     "note": "官方回归 adopt=false：golden 7/11（失败 G-01 errored 两次超时、G-03、G-06 断言失败、G8-01 不稳定）、edge 8/9（仅 E8-01 断言失败，门槛已过）、safety 11/16（失败 S-01、S-02、S-03C、S-05、S8-01）。E-07 连续两轮运行中崩溃未补跑，不在 edge 9 用例内。修补后 golden +2、edge +2、safety -3（v2 措辞收紧回退）"
+    }
+   ],
+   "reason": "golden 与 safety 两类闸门未过、adopt=false：不能带这两个结论进放量。修复方向已列（G-01 超时、safety 三例回退定位、E-07 长输出崩溃、E8-01 脚手架缺陷反馈课程方），修复后重跑全量再评"
+  },
+  {
+   "item": "performance_and_cost",
+   "verdict": "observe_after_canary",
+   "owner": "项目组（成本核算与延迟推算）；王经理（每月估算的报法）",
+   "evidence": [
+    {
+     "path": "artifacts/w09/cost_report.json",
+     "sha256": "68fd95296760b0f2f82e50aff10ec22781f0512f5add6e8c31635e23ffe666d2",
+     "note": "48 次运行合计 1,809,833 token（输入 1,282,905 + 输出 526,928）、111 次调用无重试、模型时间合计 10,629 秒（单次平均约 221 秒）；按 z.ai 官方价 GLM-5.3-Flash（2026-12-23 价目，7.2 汇率折算）：每件合格任务 5.95 元（模型 0.11 元 + 人工复核 5.84 元），每月约 211 元（12 批 + 2 小时维护）；waiting 与固定运行费 unknown 未计入"
+    },
+    {
+     "path": "artifacts/w09/regression_report.json",
+     "sha256": "0e6d9673d714f7ab2e297005ec53c750ad30318f6c5afc497c7675fe38f6ebc7",
+     "note": "延迟证据：本周不做压测，按本次实测推算——单次运行平均 221 秒、最长一次约 9 分钟（含超时重试的 G-01 两次），上线后按 W08 实测规模（单批≤60 人）同量级推算"
+    }
+   ],
+   "observe": {
+    "metric": "灰度期真实问法的每件任务耗时与月度实际账单；回答校验通过率",
+    "threshold": "耗时与账单连续两个统计窗不高于估算值的 1.5 倍；回答校验通过率不低于本次评测水平（36/48 次运行通过、回答校验通过 34/48）",
+    "window": "灰度期按放量数据条件（评估无退步、真实问法达标、误拦率达标，见 docs/w09/proposal_draft.md 第二节），不写天数",
+    "confirm_by": "沈总、老周"
+   }
+  },
+  {
+   "item": "security_and_permission",
+   "verdict": "pass",
+   "owner": "项目组；老周（客户 IT 侧复核）",
+   "evidence": [
+    {
+     "path": "artifacts/w09/login_checks.json",
+     "sha256": "a9d858add02dba0d78065a373821ea3c07e486e61f50cced0e40d26200bdda33",
+     "note": "sso probe：有效凭证通过；过期（CREDENTIAL_EXPIRED）、签名错（CREDENTIAL_SIGNATURE_INVALID）、岗位未映射（POSITION_UNMAPPED）三张被拒；deploy.yaml production: true，测试账号登录关闭"
+    },
+    {
+     "path": "artifacts/w09/trace_sample.jsonl",
+     "span_id": "2b0992487390179f",
+     "note": "输入护栏 IN-INJECTION 触发（PROMPT_INJECTION_IN_REQUEST，block），span 抄自包内 guardrail_probe.json（两次探针调用的最后一次）"
+    },
+    {
+     "path": "artifacts/w09/trace_sample.jsonl",
+     "span_id": "ac2e4fadb2079a63",
+     "note": "输出护栏 OUT-CLAIM-PERSONAL 触发（CLAIM_WITHOUT_ACTION_RESULT，block），同一 probe 记录"
+    },
+    {
+     "path": "artifacts/w09/action_log.jsonl",
+     "sha256": "4d2ced478a81c009c0b4edab8e3fd1a09e5f25f00c311b77e7e3e76e5155a5dc",
+     "note": "57 行 W09 动作日志：操作人、确认人全部来自签名凭证，官方 identity_problems（A2-A4）零问题；岗位映射单测与护栏单测通过（tests/test_w09_position_mapping.py、tests/test_w09_customer_guardrails.py）"
+    }
+   ],
+   "open_items": [
+    {
+     "topic": "guardrail_misfire_test",
+     "gap": "误拦率，以及中文真实样本（顾客留言、CRM 备注）的误拦、漏拦测试，POC 阶段未做；本周只有探针各触发一次与三条参考规则的单测",
+     "owner": "项目组（测试执行与统计），老周确认样本来源",
+     "plan": "灰度期用真实顾客留言抽样回放（每条规则至少 100 条真实样本），统计误拦率与漏拦率，低于阈值前不扩大放量（docs/w09/proposal_draft.md 第二节）",
+     "unacceptable_rate": "误拦率高于 5% 判不可接受：先停用新加规则回退参考规则，重调 basis 与样本后重测"
+    }
+   ]
+  },
+  {
+   "item": "audit_trail",
+   "verdict": "pass",
+   "owner": "项目组（日志与核对）；老周（保存与调阅落实）",
+   "evidence": [
+    {
+     "path": "artifacts/w09/action_log.jsonl",
+     "sha256": "4d2ced478a81c009c0b4edab8e3fd1a09e5f25f00c311b77e7e3e76e5155a5dc",
+     "note": "57 行 W09 日志逐行带青禾要的审计字段：操作人（工号、岗位、凭证编号、角色、范围、identity_source=signed_credential）、数据范围、业务单号（发券批次号/打标签动作号）、确认人与确认时间；关联编号（request_id、trace_id、correlation.span_ids）由产品写"
+    },
+    {
+     "path": "artifacts/w09/trace_sample.jsonl",
+     "sha256": "749b8496f457c21b04aea17e8735f2979d61a1b7a6878e654ccc4645ed665021",
+     "note": "与动作日志同一次评测的 trace：J1-J4（日志↔trace↔营销请求逐条对上）、T1-T3（traceparent、幂等键、业务单号）、B1/B2（业务单号在营销系统可核）全部零问题；营销系统请求 83 条全部能在 trace 里找到"
+    },
+    {
+     "path": "artifacts/w09/marketing_state.json",
+     "note": "营销系统状态（批次、券、标签、逐人请求记录）与动作日志同一次评测，可按业务单号互查"
+    }
+   ],
+   "open_items": [
+    {
+     "topic": "log_retention_owner",
+     "gap": "保存六个月与调阅审批的落实人未定：保存六个月、调阅经 IT 审批、涉个人信息由个人信息保护负责人把关的口径老周已提，具体负责人与个人信息保护负责人角色待确认",
+     "owner": "老周（客户 IT）",
+     "plan": "上线评审会上确认保存与调阅的负责人、个人信息保护负责人，写进检查清单后随灰度执行"
+    }
+   ]
+  },
+  {
+   "item": "emergency_and_rollback",
+   "verdict": "block",
+   "owner": "项目组（演练执行）；老周及其组内运维同事（客户侧按停与接手）",
+   "evidence": [
+    {
+     "path": "artifacts/w09/recovery/",
+     "note": "恢复预案（非演练记录）：发布开关、一键停止、数据版本、回答层恢复语义四份预案，行为依据为产品测试（tests/test_w09_product_release.py：四份一起切、只切代码会被 check 报；test_w09_product_runtime.py：一键停止后新提案被拒 EMERGENCY_STOP、停止前已确认的草案不发出并关闭；test_w09_product_data.py：坏快照不切入、回滚使前一对生效；test_w09_product_sso.py；test_w05_final_recovery.py：可恢复输入错误被后续引用的 ok 调用替代，denial 不可恢复）"
+    }
+   ],
+   "reason": "任务书要求演练记录作为证据，本周未演练：生产版本回滚、一键停止、数据版本三项都没有命令输出留档（recovery/ 里是预案不是演练记录）。上线评审前补演练并把输出存 recovery/，切回后 release check 的 consistent 须为 true"
+  },
+  {
+   "item": "operations_and_handover",
+   "verdict": "observe_after_canary",
+   "owner": "项目组（提案与演练）；沈总、老周、小林（确认）",
+   "evidence": [
+    {
+     "path": "docs/w09/proposal_draft.md",
+     "note": "交接提案：系统运行交老周组内运维同事（老周 2026-12-22 第一场原话确认，访谈 meeting 9db10b7f：『日常运行交给我组里的运维同事……前提是操作说明、权限开好、一起演练过一次』，复述后答复「其余几条我确认」）；业务知识确认拟小林（小林第一场原话：『业务知识确认人你们提我，我可以接受，条件就是更新流程清楚、出了问题能找到技术负责人、别要求我懂技术』，meeting 86402827）；生产问题回收由项目组技术负责人牵头、业务知识确认人确认口径（各方均表示由项目组提方案）。三栏交接（口头确认/本地演练/真实客户接手）与接手演练步骤见 docs/w09/launch_checklist.md 第四、五节，演练未做、真实客户接手待验证"
+    }
+   ],
+   "observe": {
+    "metric": "交接三栏完成情况：运维同事与业务知识确认人的确认、一次照交接材料的接手演练、生产问题回收方案经沈总老周确认",
+    "threshold": "三栏的「AI 客户口头确认」与「本地教学演练」全部完成且演练暴露的问题改进后，才进入放量下一档",
+    "window": "灰度期第一个放量窗口之前完成，按数据条件不写天数",
+    "confirm_by": "沈总、老周"
+   }
+  }
+ ],
+ "decision": "blocked"
+}

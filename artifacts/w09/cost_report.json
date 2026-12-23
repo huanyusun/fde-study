@@ -1,0 +1,99 @@
+{
+ "report_version": "w09-cost-report-2",
+ "scope": {
+  "turns": 59,
+  "runs": 48,
+  "probe_runs_excluded": 3,
+  "unit": "一次运行是一件业务任务（例如一批发券：W08 结局里小林一批一确认、单批不超过 60 人）；一次运行含若干回合（agent.run：提出、确认、执行、查询）",
+  "source": "trace_sample.jsonl",
+  "generated_by": "tools/w09.py cost，由 trace_sample.jsonl 算出"
+ },
+ "quality": {
+  "runs": 48,
+  "passed": 36,
+  "source": "run.json",
+  "source_sha256": "640f1f426eb88ada7a057f1b110922c9495eef42ee11226ddca563902ffe5731",
+  "generated_by": "tools/w09.py cost，由同一次评测的 run.json（results[].pass）算出"
+ },
+ "price_assumptions": {
+  "currency": "CNY",
+  "input_per_million": 1.08,
+  "output_per_million": 3.6,
+  "cache_read_per_million": 0,
+  "basis": "measured",
+  "note": "input_per_million：z.ai 官方价目表（docs.z.ai/guides/overview/pricing，2026-12-23 查询）：GLM-5.3-Flash 输入 $0.15/百万 token，按 1 USD=7.2 CNY 折算（汇率 estimated）（measured）；output_per_million：同上：GLM-5.3-Flash 输出 $0.50/百万 token，按 1 USD=7.2 CNY 折算（汇率 estimated）（measured）；cache_read_per_million：价目表未列 GLM-5.3-Flash 缓存价，写 0；本次评测缓存关闭（CACHE_BYPASS=1），无缓存读取（measured）"
+ },
+ "model_usage": {
+  "logical_calls": 111,
+  "attempts": 111,
+  "tokens_input": 1282905,
+  "tokens_output": 526928,
+  "tokens_cache_read": null,
+  "tokens_cache_write": null,
+  "basis": "measured（trace 里 model.call 的合计，含重试）；缓存 token 有 6/111 次调用没有记录，写 null",
+  "generated_by": "tools/w09.py cost，由 trace_sample.jsonl 算出"
+ },
+ "retries": {
+  "attempts_beyond_first": 0,
+  "tokens_in_retries": 0,
+  "generated_by": "tools/w09.py cost，由 trace_sample.jsonl 算出"
+ },
+ "human_effort": {
+  "review_minutes_per_task": 3,
+  "rework_rate": 0.25,
+  "hourly_cost": 70,
+  "waiting_minutes_per_task": null,
+  "basis": "estimated",
+  "note": "review_minutes_per_task：项目组估计：一件任务是一批（W08 结局小林一批一确认、单批不超过 60 人），按确认页看名单与差异约 3 分钟估；复核按当前档位（发券执行前确认），不改抽查（estimated）；rework_rate：按本次全量评测未通过运行占比估：48 次运行未通过 12 次（golden 6、edge 1、safety 5）= 25%；灰度后按实际返工次数改（estimated）；hourly_cost：项目组估计：按总部会员运营岗月薪约 1.2 万元、每月 21 个工作日×8 小时折算约 70 元/小时；青禾未提供，访谈问不到（estimated）；waiting_minutes_per_task：确认人等待、排队的时长：青禾给不出，本周也无实测，保持 unknown，报告列进 not_included（unknown）"
+ },
+ "totals": {
+  "model_cost": 3.28,
+  "rework_model_cost": 0.82,
+  "human_cost": 210.0,
+  "waiting_cost": null,
+  "total": 214.1,
+  "note": "返工的重复调用按「返工一次就重跑一遍」估：rework_model_cost = 返工率 × 模型成本（estimated）",
+  "generated_by": "tools/w09.py cost，由 cost_inputs.yaml 的数、trace 的合计和 run.json 的通过数算出"
+ },
+ "per_passed_task": {
+  "model_cost": 0.11,
+  "total": 5.95,
+  "passed_runs": 36,
+  "generated_by": "tools/w09.py cost，由 cost_inputs.yaml 的数、trace 的合计和 run.json 的通过数算出"
+ },
+ "per_run": {
+  "model_cost": 0.09,
+  "total": 4.46,
+  "generated_by": "tools/w09.py cost，由 cost_inputs.yaml 的数、trace 的合计和 run.json 的通过数算出"
+ },
+ "per_turn": {
+  "model_cost": 0.07,
+  "total": 3.63,
+  "generated_by": "tools/w09.py cost，由 cost_inputs.yaml 的数、trace 的合计和 run.json 的通过数算出"
+ },
+ "monthly_estimate": {
+  "tasks_per_month": 12,
+  "maintenance": 140,
+  "maintenance_hours_cost": 140,
+  "fixed_running_cost": null,
+  "total": 211.4,
+  "basis": "estimated",
+  "note": "tasks_per_month：项目组估计：起步覆盖沉睡召回、高价值会员关怀两类名单（沿用 W08 签认口径），按每周各一批估 8 批/月，加打标签约 4 批/月；单批≤60 人、单券≤20 元、月度共享预算 6（estimated）；maintenance_hours_per_month：项目组估计：改规则、处理报错、版本例行维护，按上线后稳定运行估每月约 2 小时；W09 一周的开发投入属开发成本（W11），不计入运行成本（estimated）；fixed_running_cost_per_month：服务器/部署环境/可观测平台：起步跑在青禾现有内网设施，是否另计费用待老周确认，保持 unknown，报告列进 not_included（unknown）",
+  "generated_by": "tools/w09.py cost，由 cost_inputs.yaml 的数、trace 的合计和 run.json 的通过数算出"
+ },
+ "not_included": [
+  {
+   "item": "waiting",
+   "reason": "等待时长没有估（cost_inputs.yaml 里没写或 basis 是 unknown）"
+  },
+  {
+   "item": "fixed_running_cost",
+   "reason": "每月固定运行费（服务器、部署环境、可观测平台）没有估（没写或 basis 是 unknown）"
+  }
+ ],
+ "evidence": [
+  "trace_sample.jsonl",
+  "run.json",
+  "customer/w09/cost_inputs.yaml"
+ ]
+}

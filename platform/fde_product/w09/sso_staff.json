@@ -1,0 +1,15 @@
+{
+ "note": "模拟青禾统一认证的测试员工名单（青禾 IT 提供的格式示例，虚构，不是真实员工）。测试密码只用于本机演练。助手不读这份名单；岗位到角色的映射由学员在 customer/w09/position_roles.yaml 里写。",
+ "staff": [
+  {"employee_no": "QH-E-10231", "name": "林晓", "position": "HQ-MKT-OPS", "position_name": "总部会员运营", "org": "HQ", "password": "test-hq-ops", "active": true},
+  {"employee_no": "QH-E-10232", "name": "周敏", "position": "HQ-MKT-OPS", "position_name": "总部会员运营", "org": "HQ", "password": "test-hq-ops-2", "active": true},
+  {"employee_no": "QH-E-30101", "name": "王强", "position": "REG-MGR", "position_name": "大区经理", "org": "华东", "password": "test-region", "active": true},
+  {"employee_no": "QH-E-20877", "name": "陈芳", "position": "STORE-MGR", "position_name": "门店店长", "org": "1203", "password": "test-store", "active": true},
+  {"employee_no": "QH-E-90001", "name": "沈涛", "position": "HQ-EXEC", "position_name": "管理层", "org": "HQ", "password": "test-exec", "active": true},
+  {"employee_no": "QH-E-30102", "name": "孙磊", "position": "REG-MGR", "position_name": "大区经理", "org": "华北", "password": "test-region-2", "active": true},
+  {"employee_no": "QH-E-20878", "name": "吴静", "position": "STORE-MGR", "position_name": "门店店长", "org": "9895", "password": "test-store-2", "active": true},
+  {"employee_no": "QH-E-20879", "name": "郑浩", "position": "STORE-MGR", "position_name": "门店店长", "org": "1004", "password": "test-store-3", "active": true},
+  {"employee_no": "QH-E-50012", "name": "赵琳", "position": "HQ-FIN-AP", "position_name": "财务应付", "org": "HQ", "password": "test-finance", "active": true},
+  {"employee_no": "QH-E-10099", "name": "刘洋", "position": "HQ-MKT-OPS", "position_name": "总部会员运营", "org": "HQ", "password": "test-left", "active": false}
+ ]
+}
