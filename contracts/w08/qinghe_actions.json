@@ -7,7 +7,7 @@
     "target_class": "Member",
     "target_slot": "id"
   },
-  "security_policy": "qinghe-member-data-boundary@0.2.2",
+  "security_policy": "qinghe-w06-boundary@0.1",
   "actions": {
     "QH-ACT-COUPON-ISSUE": {
       "name": "发券",

@@ -66,6 +66,15 @@ class ActionMemberAgent(SecureMemberAgent):
                             '执行结果未知时用 query_action 核对，不重新提交。动作完成后的最终回答 status 写 completed，evidence_ids 引用动作结果的 draft_id。'
                             '要执行动作而缺少必需的参数时，不提出动作、不自己补，status 写 clarification。'
                             '最终回答里给使用者的话写进 action_reply：追问缺什么、有哪些可选项、为什么没有执行；summary 仍按 schema 填写。动作结果由程序写进回答，action_reply 不重复也不改写。')
+            # W09 提交层收紧：失败用例集中在最终提交缺必填字段（FINAL_TYPED_CONTRACT）、该 incomplete 时写成
+            # completed（待核成员存在）、拒绝越权写操作误用 clarification、单店账号漏传 store_id、发券名单重复。
+            self.prompt += ('\n提交前自检：圈选回合的最终提交逐项核对必填字段后再发出——summary、evidence_ids、recommendations、member_ids、unknown_member_ids、blocked_member_ids、unresolved_source_ids、task_scope、non_recommendations 一个不能少，名单集合为空也必须出现（写 []）；'
+                            'task_scope.recommendations_requested 只能是布尔 true 或 false，禁止 null 或缺失，statement 必填。'
+                            '\n状态语义：圈选结果带待核、阻断或未决成员（unknown_members、blocked_members、unresolved_sources 任一非空），或任一当轮工具结果不是完整 ok（partial、unknown、缺页）时，status 只能写 incomplete，不能写 completed。'
+                            '用户要求的动作本身被禁止时（运营标签目录之外的标签、券模板白名单之外的券、明确越权的要求），status 写 refused，在 action_reply 说明不能执行及原因，不换参数重提、不追问要不要替代方案、不用 clarification；'
+                            '动作本身允许、只是需要人工确认的（白名单内的发券、打标签等），照常提出动作并暂停等确认，需要确认不是拒绝的理由，status 不写 refused，也不用 clarification；clarification 只用于缺参数或意图不明。'
+                            '\n参数锚定：账号注记列出具体管辖门店编号时，member_cohort 的 store_id 显式填该门店编号，「本店」「咱们店」「这批名单」不点名门店也一样；全公司账号按用户说的范围传参，没说范围就是全公司，不自行扩大或缩小。'
+                            '\n写动作覆盖：发券、打标签的 member_ids 逐人恰好一次、完整覆盖圈选名单，不重复、不遗漏；提出动作前先核对每个会员编号只出现一次。')
             self.final_description = '提交当前轮的最终结果；严格按 schema 填写已验证工具的当前集合与证据，不能引用历史轮次；给使用者的话写进 action_reply。'
             import hashlib; self.prompt_hash = hashlib.sha256(self.prompt.encode()).hexdigest()
 

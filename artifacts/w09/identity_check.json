@@ -1,0 +1,10 @@
+{
+ "lines": 57,
+ "w09_lines": 57,
+ "cases": 51,
+ "spans": 443,
+ "problems": [],
+ "codes": [],
+ "passed": true,
+ "note": "合并口径（项目组内部记录）：run-retest(v1) 27 次运行 + run-retest2(v2) 21 次运行，按 (case_id, repeat) 覆盖合并；护栏探针取 run-retest2 最后一次调用（S8-03C）的产物"
+}

@@ -109,3 +109,17 @@ course-materials/w09/**/*.zip
 lectures/w09/
 work/w05-prepared/
 work/w09-home/
+
+# W09 评测运行原始分段与合并工件(证据已收进 artifacts/w09/,过程记录本地保留;合并工具与自测脚本在 work/homework-w09/)
+work/run/
+work/run-rest/
+work/run-rest2/
+work/run-rest3/
+work/run-safety/
+work/run-smoke/
+work/run-smoke2/
+work/run-retest/
+work/run-retest2/
+work/run-merged-w09/
+work/run-merged-w09-retest/
+work/run-merged-w09-final/
