@@ -1,0 +1,53 @@
+{
+ "baseline_coverage": [
+  "2024-09-01",
+  "2026-09-01"
+ ],
+ "counts": {
+  "campaign_calendar.csv": 4,
+  "coupon_batches.csv": 18,
+  "coupon_redemptions.csv": 11,
+  "coupons.csv": 45,
+  "crm_order_export_v3.csv": 173,
+  "data_events.csv": 3,
+  "list_runs.csv": 19,
+  "member_identity.csv": 86,
+  "pos_order_export_v3.csv": 8
+ },
+ "coverage": [
+  "2026-09-01",
+  "2027-01-25"
+ ],
+ "generator": "w10-practice-generator-1",
+ "id": "qinghe-w10-practice",
+ "limits": {
+  "batch_max_members": 60,
+  "max_face_value_yuan": 20,
+  "monthly_budget_yuan": 6000
+ },
+ "note": "练习数据包，数与官方数据包 v3 无关",
+ "sha256": {
+  "README_v3.md": "5c7f5afa83f91f08fb46781d84af29ab27e63f410e5cc68c7200e6a87a769379",
+  "action_log.jsonl": "0bfa7f5010797ef2cbf0fcf71aefb621cab6f025cd5b3132c1dac43bf7d56f34",
+  "campaign_calendar.csv": "25130a19d27b03b864b31ec164c9f092e79dfec328264426c2e07989b2b63726",
+  "coupon_batches.csv": "d3ffa7ce81320048f443ed279245b2f9ccccfb0f1ea2fae6dcddaff7e7bae47b",
+  "coupon_redemptions.csv": "e7ddc6fa73c0b3986865ae8a3ac059970996f63612e34d0e7a932e106d7cdf9a",
+  "coupons.csv": "19f3d9dcbc1cd5b9901e5b1fe5e8bc2f8aaf7269a7689340cf4c2a33996c9dde",
+  "crm_order_export_v3.csv": "4cbb1423aae4dce81313db68819b247d8f9f05ce89f804def5b7a45aaf534094",
+  "data_events.csv": "2fa71b1c4f5c171da0186bf0680b200b7a74bb180e161768562899345ea12957",
+  "list_runs.csv": "6175b4b524b1b59b9bf9ffaeaa12801eb80b3b12a74e0d6dca3eab38030af4b1",
+  "member_identity.csv": "7683a5e02e3ab7336d78ab1e34740af9f2731999501d7bfdaf042bde4355fab5",
+  "pos_order_export_v3.csv": "1177c68ef552b62431e4ca903213f557ed35b345dba74defe70bea983a9fccf9"
+ },
+ "snapshot_at": "2027-01-25T00:00:00",
+ "synthetic": true,
+ "upstream": {
+  "actions": "qinghe-w08-actions-0.2",
+  "baseline_assistant": "fde-checkpoint-w09-for-w10-20261118.2",
+  "ontology": "w05_member@9341448e90bb9d5a560c446dd214363991c3ce002498328edbd504a6d20f7fe9",
+  "rules_version": "qinghe-w05-rules-20261008.1",
+  "security_policy": "qinghe-member-data-boundary@0.2.2",
+  "v1": "qinghe-w04-v1.1",
+  "v2": "qinghe-w05-v2.0-candidate.2"
+ }
+}

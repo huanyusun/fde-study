@@ -1,0 +1,10 @@
+{
+ "passed": true,
+ "problems": [],
+ "counts": {
+  "orders": 47103,
+  "batches": 27,
+  "coupons": 1119,
+  "redemptions": 229
+ }
+}
