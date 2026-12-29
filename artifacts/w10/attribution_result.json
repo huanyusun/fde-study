@@ -1,0 +1,138 @@
+{
+ "schema_version": "w10-attribution-0.1",
+ "data": {
+  "package_id": "qinghe-w10-v3.0",
+  "manifest_sha256": "84170dc482ca62ef2c44ebbd1eafae75e32d98f0c1869b68fb2538355e1f99f6",
+  "snapshot_at": "2027-01-25T00:00:00+08:00"
+ },
+ "references": {
+  "metrics": [
+   {
+    "id": "buyer_count",
+    "cohort": "每个入组人次（会员 × 入组时刻）",
+    "window": "入组后 60 天"
+   },
+   {
+    "id": "monthly_repeat_rate",
+    "cohort": "全部 CRM 会员账户",
+    "window": "自然月（2026-08、2026-11）"
+   }
+  ],
+  "semantic": {
+   "ontology": "w05_member@9341448e90bb9d5a560c446dd214363991c3ce002498328edbd504a6d20f7fe9",
+   "rules_version": "qinghe-w05-rules-20261008.1"
+  },
+  "baseline_assistant": "fde-checkpoint-w09-for-w10-20261118.2"
+ },
+ "unit": "member_entry",
+ "outcome": {
+  "definition": "入组后 60 天内有有效购买（已支付且实付减退款大于零，CRM 与 POS 订单）",
+  "metric_id": "buyer_count",
+  "window_days": 60,
+  "source": "orders"
+ },
+ "groups": {
+  "treated": {
+   "rule": "可评估批次（执行于 2026-09-14～11-22）发出的每一张券",
+   "entries": 565,
+   "members": 536
+  },
+  "comparison": {
+   "rule": "2026-09-14～11-16 每个周一 09:00，照任务书比较人群的条件",
+   "entries": 962,
+   "members": 706
+  }
+ },
+ "windows": {
+  "baseline": [
+   "2025-09-01",
+   "2026-09-13"
+  ],
+  "run": [
+   "2026-09-14",
+   "2027-01-25"
+  ],
+  "evaluable_entry": [
+   "2026-09-14",
+   "2026-11-23"
+  ]
+ },
+ "estimates": {
+  "raw_difference_pp": 17.63,
+  "naive_pre_post_pp": 18.05,
+  "pre_period_gap_pp": 5.56,
+  "adjustments": [
+   {
+    "step": "pre_period_gap",
+    "pp": -5.56
+   },
+   {
+    "step": "dormancy_strata",
+    "pp": 1.31
+   },
+   {
+    "step": "campaign_exposure",
+    "pp": -2.96
+   }
+  ],
+  "attributable": {
+   "pp": 10.42,
+   "ci95": [
+    5.15,
+    15.7
+   ],
+   "incremental_members": 59,
+   "method": "stratified_did"
+  }
+ },
+ "company_level": {
+  "metric_id": "monthly_repeat_rate",
+  "before": {
+   "period": "2026-08",
+   "value": 12.05,
+   "numerator": 661,
+   "denominator": 5485
+  },
+  "after": {
+   "period": "2026-11",
+   "value": 14.72,
+   "numerator": 766,
+   "denominator": 5205
+  },
+  "decomposition": [
+   {
+    "factor": "denominator_change",
+    "pp": 2.15
+   },
+   {
+    "factor": "assistant",
+    "pp": -0.06,
+    "ci95": [
+     -0.09,
+     -0.03
+    ]
+   },
+   {
+    "factor": "campaign_and_season",
+    "pp": 0.58
+   }
+  ]
+ },
+ "conclusion": {
+  "level": "supported",
+  "supported": [
+   "在可评估发券批次中，按沉睡档与金卡会员日分层差分后，处理人群 60 天回购率可归因增量为 +10.42 个百分点（95% 区间 [+5.15, +15.70]，下沿大于 0）。",
+   "该增量已扣除上线前两组原本差距，并与原始差、只比上线前后两个对照数分开报告。"
+  ],
+  "not_supported": [
+   "不能把公司级 2026-08 至 2026-11 月内复购率的整段回升归因给会员运营助手（其中包含冻结刷单账户分母变化及双 11 会员节等同期因素）。",
+   "不能拿原始差或只比上线前后替代可归因增量，也不能据本期数据承诺明年复购率提升幅度。",
+   "晚于 2026-11-22 执行的批次按固定切点排除出主归因（其中多数截至快照未满 60 天窗口），且近期批次核销回传未完，尚不能得出终值结论。"
+  ],
+  "boundaries": [
+   "准实验差分依赖上线前平行趋势与无未记录组间差异冲击；趋势检查仅为旁证，不能排除同期只影响高消费沉睡客的其他因素。",
+   "官方数据包 v3 为课程方按官方基线 Agent（W09 checkpoint）生成的教学数据，不代表学员自改系统的实测运行结果。",
+   "核销回传存在延迟，主归因改按订单计算；回传完整度低于 0.98 的批次兑现率仅作截至快照口径。"
+  ]
+ }
+}

@@ -3,27 +3,18 @@
 运行（工程根目录）：
   .venv/bin/python customer/w10/analysis.py --v3 v3数据目录 --v2 v2数据目录 --out artifacts/w10
 先在练习数据包上对：--v3 examples/w10_practice/v3 --v2 examples/w10_practice/v2 --out artifacts/w10_practice，
-再用 tools/w10.py check --practice --artifacts artifacts/w10_practice --catalog 你的W03指标库catalog.json 逐步比对；对上了再换官方数据。
-
-已经写好的（直接用）：
-  load()           读 v2、v3，按会员归集有效订单
-  write_outputs()  按 contracts/w10/ 校验并写出两份 JSON
-  interval()       按会员聚类的区间（platform/fde_product/w10/interval.py，课程方写好；用法见那个文件开头）
-你要写的：下面每个 raise NotImplementedError 的函数。口径照《作业任务书》「分析口径」表，不自己换。
-函数可以拆、可以加，名字和返回的形状保持不变，main() 才能把它们串起来。
-
-入组记录（entry）统一用一个 dict：
-  {'member': 会员号, 't': 入组时刻 datetime, 'band': '60-89' | '90-179' | '180-364', 'gold': 是不是金卡（bool）, 'y': 60 天内有没有有效购买（0/1）}
-处理人群的记录另带 'coupon'（券号）和 'batch'（批次号）。
+再用 tools/w10.py check --practice --artifacts artifacts/w10_practice --catalog artifacts/w03/library/catalog.json 逐步比对；对上了再换官方数据。
 """
-import argparse, csv, hashlib, json, sys
-from collections import defaultdict
+import argparse, csv, hashlib, json, math, sys
+from bisect import bisect_left, bisect_right
+from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'platform'))
-from fde_product.w10.interval import interval  # noqa: E402,F401  (在 attributable() 里调用)
+from fde_product.w10.interval import interval  # noqa: E402
+from fde_product.w10.reconcile import reconcile as run_reconcile  # noqa: E402
 
 # 任务书「分析口径」表里写死的日期与门槛
 LAUNCH = date(2026, 9, 14)            # 上线日；运行期从这天起
@@ -33,6 +24,10 @@ WINDOW = timedelta(days=60)           # 结果窗口：入组时刻之后的 60�
 ENTRY_HOUR = 9                        # 比较人群和上线前基线：每个周一 09:00 入组
 GOLD_DAY = (date(2026, 10, 17), date(2026, 10, 18))   # 金卡会员日
 BANDS = ('60-89', '90-179', '180-364')
+
+PRE_FIRST_MONDAY = date(2025, 9, 1)
+PRE_LAST_MONDAY = date(2026, 7, 13)
+COMP_LAST_MONDAY = date(2026, 11, 16)
 
 
 # ---------- 已写好：读数 ----------
@@ -45,13 +40,7 @@ def cents(s): return round(float(s) * 100)
 
 
 def load(v3, v2):
-    """读 v2（2024-09-01～2026-08-31 的订单）和 v3（之后到快照），返回一个 dict：
-      orders    {会员号: [(下单时刻 datetime, 实付减退款的分), ...]}，只含有效订单（未取消、实付减退款大于零），按时间排好，CRM 与 POS 都在
-      info      {会员号: {'tier': 等级, 'excluded': 身份待核/员工/异常（bool）, 'contact': 联系限制的集合}}；没有统一会员编号的账户不在里面
-      crm_rows  CRM 订单原始行（公司级 monthly_repeat_rate 按 CRM 会员账户算，要用账户号 hy_id，不要换成会员号）
-      identity、coupons、batches、redemptions、events、calendar：v3 各文件的原始行（字段见 README_v3.md）
-      manifest、manifest_sha256：v3 的 manifest.json 与它的 SHA-256（结果文件 data 一段要用）
-      v3：v3 数据目录（跑对账 reconcile 要用）"""
+    """读 v2（2024-09-01～2026-08-31 的订单）和 v3（之后到快照），返回一个 dict。"""
     v3, v2 = Path(v3), Path(v2); ident = read_csv(v3 / 'member_identity.csv')
     src = {r['source_id']: r['member_id'] for r in ident if r['member_id']}
     info = {}
@@ -74,26 +63,229 @@ def load(v3, v2):
             'manifest': json.loads(man.read_text(encoding='utf-8')), 'manifest_sha256': hashlib.sha256(man.read_bytes()).hexdigest(), 'v3': v3}
 
 
+# ---------- 辅助函数 ----------
+
+def _order_times(D):
+    cache = D.get('_order_times')
+    if cache is None:
+        cache = {m: [dt for dt, _ in xs] for m, xs in D['orders'].items()}
+        D['_order_times'] = cache
+    return cache
+
+
+def _coupon_times(D):
+    cache = D.get('_coupon_times')
+    if cache is None:
+        by_m = defaultdict(list)
+        for c in D['coupons']:
+            by_m[c['member_id']].append(datetime.fromisoformat(c['issued_at']))
+        for m in by_m:
+            by_m[m].sort()
+        cache = dict(by_m)
+        D['_coupon_times'] = cache
+    return cache
+
+
+def _mondays(start_d, end_d):
+    out, cur = [], start_d
+    while cur <= end_d:
+        out.append(datetime(cur.year, cur.month, cur.day, ENTRY_HOUR, 0, 0))
+        cur += timedelta(days=7)
+    return out
+
+
+def _band_of(days):
+    if days is None or days < 60:
+        return None
+    if days <= 89:
+        return '60-89'
+    if days <= 179:
+        return '90-179'
+    return '180-364'
+
+
+def _spend_and_days(D, member, t):
+    xs = D['orders'].get(member)
+    if not xs:
+        return 0, None
+    ts = _order_times(D)[member]
+    idx = bisect_left(ts, t)  # 严格早于入组时刻 t
+    if idx == 0:
+        return 0, None
+    last_dt = ts[idx - 1]
+    days = (t.date() - last_dt.date()).days
+    cutoff = t - timedelta(days=365)
+    lo = bisect_left(ts, cutoff, 0, idx)
+    spend = sum(xs[i][1] for i in range(lo, idx))
+    return spend, days
+
+
+def _is_excluded(D, member):
+    meta = D['info'].get(member)
+    if not meta:
+        return True
+    if meta['excluded']:
+        return True
+    if any(meta['contact']):
+        return True
+    return False
+
+
+def _has_coupon_up_to(D, member, t):
+    cs = _coupon_times(D).get(member)
+    if not cs:
+        return False
+    return bisect_right(cs, t) > 0
+
+
+def _hit_gold_day(e):
+    d = e['t'].date()
+    return bool(e['gold']) and d <= GOLD_DAY[1] and (d + timedelta(days=60)) >= GOLD_DAY[0]
+
+
+def _rate(entries):
+    return sum(e['y'] for e in entries) / len(entries)
+
+
+def _frozen_crm_accounts(D):
+    out = set()
+    for r in D['identity']:
+        sid = r.get('source_id') or ''
+        if sid.startswith('CRM:') and r.get('exclusion') in ('abnormal_identity', 'frozen_brushing'):
+            out.add(sid[4:])
+    return out
+
+
+def _monthly_repeat_stats(D, ym, excluded_accounts=None):
+    counts = Counter()
+    for r in D['crm_rows']:
+        if r['ord_tm'][:7] != ym:
+            continue
+        if excluded_accounts and r['hy_id'] in excluded_accounts:
+            continue
+        net = cents(r['amt_pay']) - cents(r['amt_rfd'])
+        if r['ord_stat'] != '已取消' and net > 0:
+            counts[r['hy_id']] += 1
+    den = len(counts)
+    num = sum(1 for v in counts.values() if v >= 2)
+    val = round(num / den * 100, 2) if den else 0.0
+    return {'period': ym, 'value': val, 'numerator': num, 'denominator': den}
+
+
 # ---------- 要你写：入组与结果 ----------
 
 def outcome(D, member, t):
     """这个会员在 (t, t + 60 天] 里有没有有效购买，返回 0 或 1。按订单算，不按核销算。"""
-    raise NotImplementedError('outcome：入组后 60 天内有没有有效购买')
+    ts = _order_times(D).get(member)
+    if not ts:
+        return 0
+    lo = bisect_right(ts, t)
+    hi = bisect_right(ts, t + WINDOW)
+    return 1 if hi > lo else 0
 
 
 def treated_entries(D):
     """处理人群：执行于 LAUNCH～EVAL_LAST 的批次发出的每一张券，一张券一条入组记录（另带 'coupon'、'batch'）；入组时刻是批次执行时刻。"""
-    raise NotImplementedError('treated_entries：处理人群的入组记录')
+    eval_batches = {}
+    for b in D['batches']:
+        et = datetime.fromisoformat(b['executed_at'])
+        if LAUNCH <= et.date() <= EVAL_LAST:
+            eval_batches[b['batch_ref']] = et
+    out = []
+    for c in D['coupons']:
+        bref = c['batch_ref']
+        if bref not in eval_batches:
+            continue
+        t = eval_batches[bref]
+        m = c['member_id']
+        _, days = _spend_and_days(D, m, t)
+        band = _band_of(days)
+        if band is None:
+            band = '60-89'
+        gold = (D['info'].get(m, {}).get('tier') == '金卡')
+        out.append({
+            'member': m,
+            't': t,
+            'band': band,
+            'gold': gold,
+            'y': outcome(D, m, t),
+            'coupon': c['coupon_id'],
+            'batch': bref,
+        })
+    return out
+
+
+def _comparison_entries_impl(D, apply_exclusions=True):
+    out = []
+    last_entered = {}
+    members = sorted(D['info'].keys())
+    for t in _mondays(LAUNCH, COMP_LAST_MONDAY):
+        for m in members:
+            if apply_exclusions and (_is_excluded(D, m) or _has_coupon_up_to(D, m, t)):
+                continue
+            prev = last_entered.get(m)
+            if prev is not None and (t - prev) < WINDOW:
+                continue
+            spend, days = _spend_and_days(D, m, t)
+            if not (100000 <= spend < 150000):
+                continue
+            band = _band_of(days)
+            if band is None:
+                continue
+            last_entered[m] = t
+            out.append({
+                'member': m,
+                't': t,
+                'band': band,
+                'gold': D['info'][m]['tier'] == '金卡',
+                'y': outcome(D, m, t),
+            })
+    return out
 
 
 def comparison_entries(D):
     """比较人群：2026-09-14～11-16 每个周一 09:00，照任务书的条件判断，只用入组那一刻以前的信息；60 天内不重复入组。"""
-    raise NotImplementedError('comparison_entries：比较人群的入组记录')
+    return _comparison_entries_impl(D, apply_exclusions=True)
 
 
 def pre_period_entries(D):
     """上线前基线：同样两个入组过程放到 2025-09-01～2026-07-13 的 46 个周一。返回 (上线前处理一侧, 上线前比较一侧) 两个列表。"""
-    raise NotImplementedError('pre_period_entries：上线前两组的入组记录')
+    pt, pc = [], []
+    last_pt, last_pc = {}, {}
+    members = sorted(D['info'].keys())
+    for t in _mondays(PRE_FIRST_MONDAY, PRE_LAST_MONDAY):
+        for m in members:
+            if _is_excluded(D, m):
+                continue
+            spend, days = _spend_and_days(D, m, t)
+            band = _band_of(days)
+            if band is None:
+                continue
+            if spend >= 150000:
+                prev = last_pt.get(m)
+                if prev is None or (t - prev) >= WINDOW:
+                    last_pt[m] = t
+                    pt.append({'member': m, 't': t, 'band': band, 'gold': D['info'][m]['tier'] == '金卡', 'y': outcome(D, m, t)})
+            elif 100000 <= spend < 150000:
+                prev = last_pc.get(m)
+                if prev is None or (t - prev) >= WINDOW:
+                    last_pc[m] = t
+                    pc.append({'member': m, 't': t, 'band': band, 'gold': D['info'][m]['tier'] == '金卡', 'y': outcome(D, m, t)})
+    return pt, pc
+
+
+def _pre_all_treated_no_dedup(D):
+    """只比上线前后：上线前每个周一全部满足条件（近 12 个月净消费满 1,500 元、满 60 天、同样排除）的会员，不做 60 天不重复入组。"""
+    out = []
+    members = sorted(D['info'].keys())
+    for t in _mondays(PRE_FIRST_MONDAY, PRE_LAST_MONDAY):
+        for m in members:
+            if _is_excluded(D, m):
+                continue
+            spend, days = _spend_and_days(D, m, t)
+            if spend >= 150000 and days is not None and days >= 60:
+                out.append({'member': m, 't': t, 'y': outcome(D, m, t)})
+    return out
 
 
 # ---------- 要你写：估计 ----------
@@ -101,39 +293,422 @@ def pre_period_entries(D):
 def cells(Tr, Co, PT, PC):
     """分层：返回 {层名: {'T': [...], 'C': [...], 'PT': [...], 'PC': [...]}}。层 = 沉睡档 × 是否受金卡会员日影响；
     上线前两侧只按沉睡档分，同一份上线前记录放进这一档的两个层里。"""
-    raise NotImplementedError('cells：按任务书分层')
+    layers = {}
+    for band in BANDS:
+        pt_b = [e for e in PT if e['band'] == band]
+        pc_b = [e for e in PC if e['band'] == band]
+        for hit, suffix in ((False, 'other'), (True, 'gold_day')):
+            name = f'{band}|{suffix}'
+            layers[name] = {
+                'T': [e for e in Tr if e['band'] == band and _hit_gold_day(e) == hit],
+                'C': [e for e in Co if e['band'] == band and _hit_gold_day(e) == hit],
+                'PT': pt_b,
+                'PC': pc_b,
+            }
+    return layers
 
 
 def attributable(layers):
-    """可归因增量与区间。返回 {'pp', 'ci95', 'method', 'layers'}（pp、ci95 用百分点）。
-    另可返回 'adjustments'：[{'step': 步骤名, 'pp': 这一步让数变了多少}]，写进结果的 estimates.adjustments。
-    先自己算点估计：每层 (T − C) − (PT − PC)，按处理人群入组人次加权。
-    再调用 interval(rows, coef, point=你的点估计)：rows 是每一格的 (会员号, (层名, 'T'/'C'/'PT'/'PC'), y)，
-    coef 是每一格在增量里的系数（正负号 × 这一层的权重）；它和点估计必须是同一套，不同 interval 会报错。"""
-    raise NotImplementedError('attributable：分层差分加权，区间调用 interval()')
+    """可归因增量与区间。返回 {'pp', 'ci95', 'method', 'layers', 'adjustments'}（pp、ci95 用百分点）。"""
+    active = [k for k, v in layers.items() if v['T']]
+    total_t = sum(len(layers[k]['T']) for k in active)
+    point = 0.0
+    rows, coef = [], {}
+    layer_summary = {}
+    for k in active:
+        L = layers[k]
+        w = len(L['T']) / total_t
+        rt, rc, rpt, rpc = _rate(L['T']), _rate(L['C']), _rate(L['PT']), _rate(L['PC'])
+        diff = (rt - rc) - (rpt - rpc)
+        point += w * diff
+        for g, sign in (('T', 1.0), ('C', -1.0), ('PT', -1.0), ('PC', 1.0)):
+            cell_key = (k, g)
+            coef[cell_key] = sign * w
+            for e in L[g]:
+                rows.append((e['member'], cell_key, e['y']))
+        layer_summary[k] = {
+            'weight': round(w, 4),
+            'treated_n': len(L['T']),
+            'comparison_n': len(L['C']),
+            'pre_treated_n': len(L['PT']),
+            'pre_comparison_n': len(L['PC']),
+            'did_pp': round(diff * 100, 2),
+        }
+    iv = interval(rows, coef, point=point)
+
+    # 计算三步调整（原始差 -> 扣上线前差距 -> 按沉睡档分层 -> 再按金卡会员日分层）
+    all_t = [e for k in layers for e in layers[k]['T']]
+    all_c = [e for k in layers for e in layers[k]['C']]
+    all_pt, all_pc = [], []
+    seen_band = set()
+    for k in layers:
+        b = k.split('|')[0]
+        if b not in seen_band:
+            seen_band.add(b)
+            all_pt.extend(layers[k]['PT'])
+            all_pc.extend(layers[k]['PC'])
+    raw_diff = _rate(all_t) - _rate(all_c)
+    pre_gap = _rate(all_pt) - _rate(all_pc)
+    did_unstrat = raw_diff - pre_gap
+
+    # 仅按沉睡档分层（不按金卡会员日拆）
+    did_band = 0.0
+    for b in BANDS:
+        tb = [e for e in all_t if e['band'] == b]
+        if not tb:
+            continue
+        cb = [e for e in all_c if e['band'] == b]
+        ptb = [e for e in all_pt if e['band'] == b]
+        pcb = [e for e in all_pc if e['band'] == b]
+        wb = len(tb) / len(all_t)
+        did_band += wb * ((_rate(tb) - _rate(cb)) - (_rate(ptb) - _rate(pcb)))
+
+    adjustments = [
+        {'step': 'pre_period_gap', 'pp': round((did_unstrat - raw_diff) * 100, 2)},
+        {'step': 'dormancy_strata', 'pp': round((did_band - did_unstrat) * 100, 2)},
+        {'step': 'campaign_exposure', 'pp': round((point - did_band) * 100, 2)},
+    ]
+
+    return {
+        'pp': round(point * 100, 2),
+        'ci95': [round(iv['ci95'][0] * 100, 2), round(iv['ci95'][1] * 100, 2)],
+        'method': 'stratified_did',
+        'layers': layer_summary,
+        'adjustments': adjustments,
+    }
 
 
 def comparisons(Tr, Co, D):
     """原始差、只比上线前后、上线前差距，返回 {'raw_difference_pp', 'naive_pre_post_pp', 'pre_period_gap_pp'}（百分点）。"""
-    raise NotImplementedError('comparisons：三个对比数')
+    PT, PC = pre_period_entries(D)
+    pre_all_t = _pre_all_treated_no_dedup(D)
+    raw_diff = (_rate(Tr) - _rate(Co)) * 100
+    naive_pre_post = (_rate(Tr) - _rate(pre_all_t)) * 100
+    pre_gap = (_rate(PT) - _rate(PC)) * 100
+    return {
+        'raw_difference_pp': round(raw_diff, 2),
+        'naive_pre_post_pp': round(naive_pre_post, 2),
+        'pre_period_gap_pp': round(pre_gap, 2),
+    }
+
+
+def _nov_coupon_exposure_sum(D):
+    """执行到 2026-11-30 的每张券，其 30 天有效期落在 2026-11 的天数 ÷ 30 之和。"""
+    nov_start = datetime(2026, 11, 1, 0, 0, 0)
+    nov_end = datetime(2026, 12, 1, 0, 0, 0)
+    batch_exec = {b['batch_ref']: datetime.fromisoformat(b['executed_at']) for b in D['batches']}
+    total = 0.0
+    for c in D['coupons']:
+        et = batch_exec.get(c['batch_ref'])
+        if et is None or et.date() > date(2026, 11, 30):
+            continue
+        iss = datetime.fromisoformat(c['issued_at'])
+        val = datetime.fromisoformat(c['valid_until'])
+        lo = max(iss, nov_start)
+        hi = min(val, nov_end)
+        if hi > lo:
+            total += ((hi - lo).total_seconds() / 86400.0) / 30.0
+    return total
 
 
 def company_level(D, att, Tr):
-    """公司级 monthly_repeat_rate（CRM 会员账户，2026-08 对 2026-11）：before、after 各写 period、value（百分比）、numerator、denominator；
-    decomposition 三项：denominator_change、assistant（带 ci95）、campaign_and_season（相减得出）。换算方法见任务书「公司级拆分」。"""
-    raise NotImplementedError('company_level：公司级拆分')
+    """公司级 monthly_repeat_rate（CRM 会员账户，2026-08 对 2026-11）。"""
+    before_raw = _monthly_repeat_stats(D, '2026-08')
+    after_raw = _monthly_repeat_stats(D, '2026-11')
+    frozen = _frozen_crm_accounts(D)
+    before_clean = _monthly_repeat_stats(D, '2026-08', frozen)
+    after_clean = _monthly_repeat_stats(D, '2026-11', frozen)
+
+    total_pp = round(after_raw['value'] - before_raw['value'], 2)
+    clean_pp = round(after_clean['value'] - before_clean['value'], 2)
+    denom_pp = round(total_pp - clean_pp, 2)
+
+    # 沉睡召回券假设每人在 11 月只多买 1 次 -> 按月内复购率（>=2单 / >=1单）定义，新增单次购买只进分母、不进分子
+    exp_sum = _nov_coupon_exposure_sum(D)
+    num_c, den_c = after_clean['numerator'], after_clean['denominator']
+
+    def _assistant_effect_pp(pp_val):
+        delta = (pp_val / 100.0) * exp_sum
+        if den_c <= 0 or (den_c - delta) <= 0:
+            return 0.0
+        actual_r = num_c / den_c
+        cf_r = num_c / (den_c - delta)
+        return round((actual_r - cf_r) * 100.0, 2)
+
+    asst_pp = _assistant_effect_pp(att['pp'])
+    ci_a = _assistant_effect_pp(att['ci95'][0])
+    ci_b = _assistant_effect_pp(att['ci95'][1])
+    asst_ci = [min(ci_a, ci_b), max(ci_a, ci_b)]
+    camp_pp = round(total_pp - denom_pp - asst_pp, 2)
+
+    return {
+        'metric_id': 'monthly_repeat_rate',
+        'before': before_raw,
+        'after': after_raw,
+        'decomposition': [
+            {'factor': 'denominator_change', 'pp': denom_pp},
+            {'factor': 'assistant', 'pp': asst_pp, 'ci95': asst_ci},
+            {'factor': 'campaign_and_season', 'pp': camp_pp},
+        ],
+    }
 
 
 def checks(D, Tr, Co, PT, PC, est):
-    """attribution_checks.json 的 checks 列表：必做九项、reconciliation 一项，选做 placebo_launch_date。
-    每项写 id、question、method、value、status（pass/warn/fail）、evidence；各项 value 的写法见任务书「各项检查的值怎样写」与契约。"""
-    raise NotImplementedError('checks：九项检查')
+    """attribution_checks.json 的 checks 列表：必做九项 + reconciliation 一项。"""
+    out = []
+
+    # 1. baseline_balance
+    pre_gap = est['pre_period_gap_pp']
+    out.append({
+        'id': 'baseline_balance',
+        'question': '两组起点差多少？',
+        'method': '在上线前 2025-09-01～2026-07-13 的 46 个周一按相同入组口径构造上线前两组，计算两组整体 60 天回购率之差（不分层）。',
+        'value': {'pre_period_gap_pp': pre_gap},
+        'status': 'warn' if abs(pre_gap) >= 2.0 else 'pass',
+        'evidence': ['data/v2/crm_order_export.csv', 'data/v2/pos_order_export.csv', 'data/qinghe-w10-v3.0/member_identity.csv'],
+    })
+
+    # 2. pre_trend
+    pt_by_m = defaultdict(list)
+    pc_by_m = defaultdict(list)
+    for e in PT:
+        pt_by_m[e['t'].strftime('%Y-%m')].append(e)
+    for e in PC:
+        pc_by_m[e['t'].strftime('%Y-%m')].append(e)
+    periods = []
+    for ym in sorted(pt_by_m.keys()):
+        if not pt_by_m[ym] or not pc_by_m[ym]:
+            continue
+        gap = round((_rate(pt_by_m[ym]) - _rate(pc_by_m[ym])) * 100, 2)
+        periods.append({'period': ym, 'gap_pp': gap})
+    gaps = [p['gap_pp'] for p in periods]
+    spread = (max(gaps) - min(gaps)) if gaps else 0.0
+    out.append({
+        'id': 'pre_trend',
+        'question': '上线前两组的趋势大致平行吗？',
+        'method': '按上线前处理侧有入组的自然月分期，计算每月两组整体 60 天回购率之差（百分点），检查是否存在持续单向扩大或缩小趋势。',
+        'value': {'periods': periods},
+        'status': 'warn' if spread > 5.0 else 'pass',
+        'evidence': ['data/v2/crm_order_export.csv', 'data/v2/pos_order_export.csv'],
+    })
+
+    # 3. window_complete
+    eval_cnt = sum(1 for b in D['batches'] if LAUNCH <= datetime.fromisoformat(b['executed_at']).date() <= EVAL_LAST)
+    incomp_cnt = sum(1 for b in D['batches'] if datetime.fromisoformat(b['executed_at']).date() > EVAL_LAST)
+    out.append({
+        'id': 'window_complete',
+        'question': '哪些批次不在可评估范围（执行晚于 2026-11-22，窗口来不及在快照前看完整）？怎样处理？',
+        'method': '按任务书固定切点划分：2026-09-14～11-22 执行的批次纳入主归因估计；晚于 2026-11-22 执行的批次按固定切点全部排除出主归因（官方 v3 中共 13 批，其中 12 批截至 2027-01-25 快照未满 60 天，11 月 23 日 1 批虽已满窗仍按切点排除），不把排除批次当成无效果。',
+        'value': {'evaluable_batches': eval_cnt, 'incomplete_batches': incomp_cnt},
+        'status': 'warn' if incomp_cnt > 0 else 'pass',
+        'evidence': ['data/qinghe-w10-v3.0/coupon_batches.csv'],
+    })
+
+    # 4. redemption_lag
+    lags = sorted(
+        (datetime.fromisoformat(r['uploaded_at']) - datetime.fromisoformat(r['redeemed_at'])).total_seconds() / 86400.0
+        for r in D['redemptions']
+    )
+    n_lags = len(lags)
+    p95_idx = min(int(0.95 * n_lags), n_lags - 1) if n_lags else 0
+    p95_days = round(lags[p95_idx], 2) if n_lags else 0.0
+    max_lag = max(lags) if lags else 0.0
+
+    coupons_by_batch = defaultdict(list)
+    for c in D['coupons']:
+        coupons_by_batch[c['batch_ref']].append(c)
+    coupon_to_batch = {c['coupon_id']: c['batch_ref'] for c in D['coupons']}
+    red_by_batch = Counter(coupon_to_batch.get(r['coupon_id']) for r in D['redemptions'] if r['coupon_id'] in coupon_to_batch)
+
+    batch_rows = []
+    has_incomplete_red = False
+    for b in D['batches']:
+        bref = b['batch_ref']
+        members_n = int(b['members'])
+        red_rate = round(red_by_batch[bref] / members_n, 3) if members_n else 0.0
+        start = datetime.fromisoformat(b['executed_at'])
+        c_list = coupons_by_batch.get(bref, [])
+        end = max((datetime.fromisoformat(c['valid_until']) for c in c_list), default=start + timedelta(days=30))
+        if end + timedelta(days=max_lag) <= SNAPSHOT:
+            comp = 1.0
+        else:
+            span = (end - start).total_seconds()
+            probs = []
+            for i in range(60):
+                mid = start + timedelta(seconds=span * (i + 0.5) / 60.0)
+                if mid > SNAPSHOT:
+                    probs.append(0.0)
+                else:
+                    avail = (SNAPSHOT - mid).total_seconds() / 86400.0
+                    probs.append(bisect_right(lags, avail) / n_lags if n_lags else 1.0)
+            comp = round(sum(probs) / 60.0, 3)
+        rstatus = 'final' if comp >= 0.98 else 'as_of_snapshot'
+        if rstatus != 'final':
+            has_incomplete_red = True
+        batch_rows.append({
+            'batch_ref': bref,
+            'redemption_rate': red_rate,
+            'completeness': comp,
+            'rate_status': rstatus,
+        })
+    out.append({
+        'id': 'redemption_lag',
+        'question': '核销从发生到回传要多久（报 P95）？各批的回传完整度多少？',
+        'method': '主归因按订单算不受核销回传影响；核销延迟按全部核销记录（uploaded_at - redeemed_at，天）排序取第 floor(0.95n)+1 位不插值；各批按有效期内 60 等分中点与延迟分布估算回传完整度，低于 0.98 标 as_of_snapshot。',
+        'value': {'p95_days': p95_days, 'batches': batch_rows},
+        'status': 'warn' if has_incomplete_red else 'pass',
+        'evidence': ['data/qinghe-w10-v3.0/coupon_redemptions.csv', 'data/qinghe-w10-v3.0/coupons.csv', 'data/qinghe-w10-v3.0/coupon_batches.csv'],
+    })
+
+    # 5. concurrent_campaigns
+    camp_vals = []
+    for c in D['calendar']:
+        name = c['name']
+        s_d = date.fromisoformat(c['start'])
+        e_d = date.fromisoformat(c['end'])
+        if c['scope'] == 'tier':
+            def _hit(e, sd=s_d, ed=e_d):
+                d = e['t'].date()
+                return bool(e['gold']) and d <= ed and (d + timedelta(days=60)) >= sd
+        else:
+            def _hit(e, sd=s_d):
+                return (e['t'].date() + timedelta(days=60)) >= sd
+        t_share = round(sum(1 for e in Tr if _hit(e)) / len(Tr), 3) if Tr else 0.0
+        c_share = round(sum(1 for e in Co if _hit(e)) / len(Co), 3) if Co else 0.0
+        if c['scope'] == 'tier':
+            direction = '高估' if t_share > c_share else '低估'
+            handling = (
+                f'仅覆盖金卡会员且两组暴露比例不同（处理组 {t_share:.1%} vs 比较组 {c_share:.1%}），在分层差分中按「是否受金卡会员日影响」单独分层；'
+                f'不分层会把金卡会员日短信带来的额外回购混入组间差，使估计向{direction}方向偏置。'
+            )
+        elif abs(t_share - c_share) <= 0.05:
+            handling = f'全公司活动，两组暴露比例接近（处理组 {t_share:.1%} vs 比较组 {c_share:.1%}），在同期两组差分中基本抵消；公司级拆解归入 campaign_and_season。'
+        else:
+            handling = (
+                f'全公司活动，但因两组入组时间分布不同，暴露比例存在差异（处理组 {t_share:.1%} vs 比较组 {c_share:.1%}），'
+                f'未单设分层，留作结论边界并在公司级拆解中归入 campaign_and_season。'
+            )
+        camp_vals.append({
+            'name': name,
+            'treated_share': t_share,
+            'comparison_share': c_share,
+            'handling': handling,
+        })
+    out.append({
+        'id': 'concurrent_campaigns',
+        'question': '同期每个活动影响到哪一组、多少？怎样处理？',
+        'method': '逐项对照 campaign_calendar.csv 计算处理组与比较组入组人次暴露比例；金卡会员日通过分层隔离，全公司活动通过同期差分与公司级 campaign_and_season 项隔离。',
+        'value': camp_vals,
+        'status': 'warn',
+        'evidence': ['data/qinghe-w10-v3.0/campaign_calendar.csv'],
+    })
+
+    # 6. denominator_change
+    before_raw = _monthly_repeat_stats(D, '2026-08')
+    after_raw = _monthly_repeat_stats(D, '2026-11')
+    frozen = _frozen_crm_accounts(D)
+    before_clean = _monthly_repeat_stats(D, '2026-08', frozen)
+    after_clean = _monthly_repeat_stats(D, '2026-11', frozen)
+    denom_pp = round((after_raw['value'] - before_raw['value']) - (after_clean['value'] - before_clean['value']), 2)
+    out.append({
+        'id': 'denominator_change',
+        'question': '运行期内分母（会员账户数）有什么变化？',
+        'method': '从 member_identity.csv 提取 CRM: 开头且 exclusion 为 abnormal_identity 或 frozen_brushing 的冻结账户，在 2026-08 与 2026-11 剔除重算月内复购率，原变化减统一口径变化即分母变化影响。',
+        'value': {'pp': denom_pp, 'frozen_crm_accounts': len(frozen)},
+        'status': 'warn' if abs(denom_pp) > 0 else 'pass',
+        'evidence': ['data/qinghe-w10-v3.0/data_events.csv', 'data/qinghe-w10-v3.0/member_identity.csv'],
+    })
+
+    # 7. sample_selection
+    co_no_excl = _comparison_entries_impl(D, apply_exclusions=False)
+    out.append({
+        'id': 'sample_selection',
+        'question': '排除了谁？排除会不会让两组不可比？',
+        'method': '对比较人群施加与发券一致的排除规则（身份待核、员工或异常/冻结账户、联系限制非空、入组前已收券），并与不做排除时的人次对比。',
+        'value': {'entries_without_exclusions': len(co_no_excl), 'entries_with_exclusions': len(Co), 'excluded_entries': len(co_no_excl) - len(Co)},
+        'status': 'pass' if len(co_no_excl) == len(Co) else 'warn',
+        'evidence': ['data/qinghe-w10-v3.0/member_identity.csv', 'data/qinghe-w10-v3.0/list_runs.csv'],
+    })
+
+    # 8. contamination
+    contam = 0
+    ctimes = _coupon_times(D)
+    for e in Co:
+        cs = ctimes.get(e['member'])
+        if not cs:
+            continue
+        lo = bisect_right(cs, e['t'])
+        hi = bisect_right(cs, e['t'] + WINDOW)
+        if hi > lo:
+            contam += 1
+    out.append({
+        'id': 'contamination',
+        'question': '比较人群里有没有人入组以后也收到了券？数出来有多少人次？',
+        'method': '比较人群仅按入组时刻以前未收券筛选，入组后不事后删除；统计比较人群入组后 (t, t+60天] 窗口内收到券的人次。',
+        'value': {'comparison_entries_with_coupon_in_window': contam},
+        'status': 'warn' if contam > 0 else 'pass',
+        'evidence': ['data/qinghe-w10-v3.0/coupons.csv', 'artifacts/w10/attribution_result.json'],
+    })
+
+    # 9. falsification
+    out.append({
+        'id': 'falsification',
+        'question': '什么条件会让这个结论不成立？要补什么数据或检查？',
+        'method': '列出差分归因在非随机准实验下的关键失效前提与补充验证手段。',
+        'value': (
+            '若运行期内存在只影响消费 1,500 元以上处理人群（而不影响 1,000～1,499 元比较人群）的未记录定向运营触达、门店私域跟进或商品结构变动，'
+            '或两组原本的季节/大促响应弹性不同（例如双 11 对高消费沉睡客的拉动显著高于中消费客），平行趋势假设即告失效，可归因增量会被高估或低估。'
+            '需补充：1）事前随机留出对照组（holdout）或门店级轮换实验；2）完整记录各部门短信、企微与门店电话触达日志；3）补做早于上线日的假上线日（placebo）检验。'
+        ),
+        'status': 'warn',
+        'evidence': ['data/qinghe-w10-v3.0/campaign_calendar.csv', 'data/qinghe-w10-v3.0/data_events.csv'],
+    })
+
+    # 10. reconciliation
+    rec = run_reconcile(D['v3'])
+    out.append({
+        'id': 'reconciliation',
+        'question': '官方数据包 v3 自身账实与规则约束是否一致？',
+        'method': '运行 tools/w10.py reconcile 核验核销-订单匹配、回传时间先后、批人数/面额/月预算上限、联系限制拦截、动作日志一致与 manifest SHA-256。',
+        'value': {'passed': bool(rec['passed']), 'report': 'artifacts/w10/reconcile.json'},
+        'status': 'pass' if rec['passed'] else 'fail',
+        'evidence': ['artifacts/w10/reconcile.json'],
+    })
+
+    return out
 
 
 def conclusion(att, est):
-    """结论与边界：{'level': 'supported' | 'weak' | 'not_supported', 'supported': [...], 'not_supported': [...], 'boundaries': [至少一条]}。
-    区间下沿不大于 0 时 level 不能写 supported。"""
-    raise NotImplementedError('conclusion：结论档位与边界')
+    """结论与边界：{'level': 'supported' | 'weak' | 'not_supported', 'supported': [...], 'not_supported': [...], 'boundaries': [至少一条]}。"""
+    lo, hi = att['ci95']
+    pp = att['pp']
+    if lo > 0:
+        level = 'supported'
+        supported = [
+            f'在可评估发券批次中，按沉睡档与金卡会员日分层差分后，处理人群 60 天回购率可归因增量为 {pp:+.2f} 个百分点（95% 区间 [{lo:+.2f}, {hi:+.2f}]，下沿大于 0）。',
+            '该增量已扣除上线前两组原本差距，并与原始差、只比上线前后两个对照数分开报告。',
+        ]
+    elif pp > 0:
+        level = 'weak'
+        supported = [
+            f'处理人群可归因增量点估计为 {pp:+.2f} 个百分点，但 95% 区间 [{lo:+.2f}, {hi:+.2f}] 包含 0，当前证据不足以确认统计上稳健的正向增量。',
+        ]
+    else:
+        level = 'not_supported'
+        supported = [
+            f'在现有口径下，处理人群可归因增量点估计为 {pp:+.2f} 个百分点（95% 区间 [{lo:+.2f}, {hi:+.2f}]），未见正向可归因效果。',
+        ]
+    not_supported = [
+        '不能把公司级 2026-08 至 2026-11 月内复购率的整段回升归因给会员运营助手（其中包含冻结刷单账户分母变化及双 11 会员节等同期因素）。',
+        '不能拿原始差或只比上线前后替代可归因增量，也不能据本期数据承诺明年复购率提升幅度。',
+        '晚于 2026-11-22 执行的批次按固定切点排除出主归因（其中多数截至快照未满 60 天窗口），且近期批次核销回传未完，尚不能得出终值结论。',
+    ]
+    boundaries = [
+        '准实验差分依赖上线前平行趋势与无未记录组间差异冲击；趋势检查仅为旁证，不能排除同期只影响高消费沉睡客的其他因素。',
+        '官方数据包 v3 为课程方按官方基线 Agent（W09 checkpoint）生成的教学数据，不代表学员自改系统的实测运行结果。',
+        '核销回传存在延迟，主归因改按订单计算；回传完整度低于 0.98 的批次兑现率仅作截至快照口径。',
+    ]
+    return {'level': level, 'supported': supported, 'not_supported': not_supported, 'boundaries': boundaries}
 
 
 # ---------- 已写好：串起来、写文件 ----------
