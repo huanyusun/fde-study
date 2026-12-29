@@ -1,0 +1,154 @@
+[
+ {
+  "step": 1,
+  "name": "两组入组人次与会员数",
+  "values": {
+   "treated.entries": 23,
+   "treated.members": 21,
+   "comparison.entries": 37,
+   "comparison.members": 24
+  }
+ },
+ {
+  "step": 2,
+  "name": "上线前两组差距",
+  "values": {
+   "pre_period_gap_pp": -3.23
+  }
+ },
+ {
+  "step": 3,
+  "name": "原始差",
+  "values": {
+   "raw_difference_pp": 28.44
+  }
+ },
+ {
+  "step": 4,
+  "name": "只比上线前后",
+  "values": {
+   "naive_pre_post_pp": 54.38
+  }
+ },
+ {
+  "step": 5,
+  "name": "可归因增量与增量人次",
+  "values": {
+   "attributable.pp": 25.19,
+   "attributable.incremental_members": 6
+  }
+ },
+ {
+  "step": 6,
+  "name": "区间（按会员聚类）",
+  "values": {
+   "ci95.low": -4.54,
+   "ci95.high": 54.92
+  }
+ },
+ {
+  "step": 7,
+  "name": "各项检查的值",
+  "values": {
+   "baseline_balance.pre_period_gap_pp": -3.23,
+   "window_complete.evaluable_batches": 9,
+   "window_complete.incomplete_batches": 9,
+   "denominator_change.pp": -8.81,
+   "sample_selection.entries_without_exclusions": 43,
+   "contamination.comparison_entries_with_coupon_in_window": 0,
+   "reconciliation.passed": true,
+   "pre_trend.periods[2025-09].gap_pp": -3.64,
+   "pre_trend.periods[2025-11].gap_pp": 8.33,
+   "pre_trend.periods[2025-12].gap_pp": -20.0,
+   "pre_trend.periods[2026-01].gap_pp": -7.14,
+   "pre_trend.periods[2026-02].gap_pp": -33.33,
+   "pre_trend.periods[2026-03].gap_pp": 16.07,
+   "pre_trend.periods[2026-04].gap_pp": -50.0,
+   "pre_trend.periods[2026-05].gap_pp": 0.0,
+   "pre_trend.periods[2026-06].gap_pp": 0.0,
+   "pre_trend.periods[2026-07].gap_pp": 0.0,
+   "redemption_lag.p95_days": 7.17,
+   "redemption_lag.batches[QH-B-0b0c3b2f68b5b17c7c55].redemption_rate": 0.333,
+   "redemption_lag.batches[QH-B-0b0c3b2f68b5b17c7c55].completeness": 1.0,
+   "redemption_lag.batches[QH-B-0b0c3b2f68b5b17c7c55].rate_status": "final",
+   "redemption_lag.batches[QH-B-19d639291f95ce260875].redemption_rate": 1.0,
+   "redemption_lag.batches[QH-B-19d639291f95ce260875].completeness": 1.0,
+   "redemption_lag.batches[QH-B-19d639291f95ce260875].rate_status": "final",
+   "redemption_lag.batches[QH-B-067ed79df9ac70a0d70d].redemption_rate": 0.5,
+   "redemption_lag.batches[QH-B-067ed79df9ac70a0d70d].completeness": 1.0,
+   "redemption_lag.batches[QH-B-067ed79df9ac70a0d70d].rate_status": "final",
+   "redemption_lag.batches[QH-B-2212adedb9367dc41527].redemption_rate": 0.0,
+   "redemption_lag.batches[QH-B-2212adedb9367dc41527].completeness": 1.0,
+   "redemption_lag.batches[QH-B-2212adedb9367dc41527].rate_status": "final",
+   "redemption_lag.batches[QH-B-2d5d2ba78ce9f55df7ab].redemption_rate": 1.0,
+   "redemption_lag.batches[QH-B-2d5d2ba78ce9f55df7ab].completeness": 1.0,
+   "redemption_lag.batches[QH-B-2d5d2ba78ce9f55df7ab].rate_status": "final",
+   "redemption_lag.batches[QH-B-5897d3ec99fa2b7cfeb1].redemption_rate": 0.0,
+   "redemption_lag.batches[QH-B-5897d3ec99fa2b7cfeb1].completeness": 1.0,
+   "redemption_lag.batches[QH-B-5897d3ec99fa2b7cfeb1].rate_status": "final",
+   "redemption_lag.batches[QH-B-6e73c717a930af2bfb2e].redemption_rate": 0.0,
+   "redemption_lag.batches[QH-B-6e73c717a930af2bfb2e].completeness": 1.0,
+   "redemption_lag.batches[QH-B-6e73c717a930af2bfb2e].rate_status": "final",
+   "redemption_lag.batches[QH-B-7d9fb0b9894d01962d41].redemption_rate": 0.0,
+   "redemption_lag.batches[QH-B-7d9fb0b9894d01962d41].completeness": 1.0,
+   "redemption_lag.batches[QH-B-7d9fb0b9894d01962d41].rate_status": "final",
+   "redemption_lag.batches[QH-B-0e8046fc3318704db260].redemption_rate": 0.333,
+   "redemption_lag.batches[QH-B-0e8046fc3318704db260].completeness": 1.0,
+   "redemption_lag.batches[QH-B-0e8046fc3318704db260].rate_status": "final",
+   "redemption_lag.batches[QH-B-3e0e07189e64228d8720].redemption_rate": 1.0,
+   "redemption_lag.batches[QH-B-3e0e07189e64228d8720].completeness": 1.0,
+   "redemption_lag.batches[QH-B-3e0e07189e64228d8720].rate_status": "final",
+   "redemption_lag.batches[QH-B-02c62ef0419b1f43ae9e].redemption_rate": 0.0,
+   "redemption_lag.batches[QH-B-02c62ef0419b1f43ae9e].completeness": 1.0,
+   "redemption_lag.batches[QH-B-02c62ef0419b1f43ae9e].rate_status": "final",
+   "redemption_lag.batches[QH-B-f4b918866c38e6281c10].redemption_rate": 0.25,
+   "redemption_lag.batches[QH-B-f4b918866c38e6281c10].completeness": 1.0,
+   "redemption_lag.batches[QH-B-f4b918866c38e6281c10].rate_status": "final",
+   "redemption_lag.batches[QH-B-84dd2d1b339b9dfacbe6].redemption_rate": 0.0,
+   "redemption_lag.batches[QH-B-84dd2d1b339b9dfacbe6].completeness": 1.0,
+   "redemption_lag.batches[QH-B-84dd2d1b339b9dfacbe6].rate_status": "final",
+   "redemption_lag.batches[QH-B-3e4ba6f5c3a168eec307].redemption_rate": 0.0,
+   "redemption_lag.batches[QH-B-3e4ba6f5c3a168eec307].completeness": 0.977,
+   "redemption_lag.batches[QH-B-3e4ba6f5c3a168eec307].rate_status": "as_of_snapshot",
+   "redemption_lag.batches[QH-B-4cefa381d4917e16653d].redemption_rate": 0.0,
+   "redemption_lag.batches[QH-B-4cefa381d4917e16653d].completeness": 0.817,
+   "redemption_lag.batches[QH-B-4cefa381d4917e16653d].rate_status": "as_of_snapshot",
+   "redemption_lag.batches[QH-B-05ca2fa5525a3968035d].redemption_rate": 0.0,
+   "redemption_lag.batches[QH-B-05ca2fa5525a3968035d].completeness": 0.583,
+   "redemption_lag.batches[QH-B-05ca2fa5525a3968035d].rate_status": "as_of_snapshot",
+   "redemption_lag.batches[QH-B-ef222370e636a0c20477].redemption_rate": 0.0,
+   "redemption_lag.batches[QH-B-ef222370e636a0c20477].completeness": 0.35,
+   "redemption_lag.batches[QH-B-ef222370e636a0c20477].rate_status": "as_of_snapshot",
+   "redemption_lag.batches[QH-B-1b8e4123d8a0249c3734].redemption_rate": 0.0,
+   "redemption_lag.batches[QH-B-1b8e4123d8a0249c3734].completeness": 0.118,
+   "redemption_lag.batches[QH-B-1b8e4123d8a0249c3734].rate_status": "as_of_snapshot",
+   "concurrent_campaigns[金卡会员日].treated_share": 0.087,
+   "concurrent_campaigns[金卡会员日].comparison_share": 0.243,
+   "concurrent_campaigns[双 11 会员节].treated_share": 1.0,
+   "concurrent_campaigns[双 11 会员节].comparison_share": 1.0,
+   "concurrent_campaigns[双 12].treated_share": 0.391,
+   "concurrent_campaigns[双 12].comparison_share": 0.405
+  }
+ },
+ {
+  "step": 8,
+  "name": "公司级分子、分母、比率与分母变化",
+  "values": {
+   "before.value": 23.33,
+   "before.numerator": 7,
+   "before.denominator": 30,
+   "after.value": 48.39,
+   "after.numerator": 15,
+   "after.denominator": 31,
+   "total_change_pp": 25.06,
+   "denominator_change.pp": -8.81
+  }
+ },
+ {
+  "step": 9,
+  "name": "三块相加等于总变化（自洽）",
+  "values": {
+   "three_blocks_minus_total_pp": 0.0
+  }
+ }
+]

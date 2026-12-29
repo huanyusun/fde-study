@@ -1,0 +1,273 @@
+{
+ "schema_version": "w10-attribution-checks-0.1",
+ "note": "status 一律写 pass 只为合契约，不是这份数据的检查结论；结论档位自己判",
+ "checks": [
+  {
+   "id": "baseline_balance",
+   "question": "两组起点差多少？",
+   "method": "（练习数据包不给这一项的写法，自己写）",
+   "value": {
+    "pre_period_gap_pp": -3.23
+   },
+   "status": "pass",
+   "evidence": []
+  },
+  {
+   "id": "pre_trend",
+   "question": "上线前两组的趋势大致平行吗？",
+   "method": "（练习数据包不给这一项的写法，自己写）",
+   "value": {
+    "periods": [
+     {
+      "period": "2025-09",
+      "gap_pp": -3.64
+     },
+     {
+      "period": "2025-11",
+      "gap_pp": 8.33
+     },
+     {
+      "period": "2025-12",
+      "gap_pp": -20.0
+     },
+     {
+      "period": "2026-01",
+      "gap_pp": -7.14
+     },
+     {
+      "period": "2026-02",
+      "gap_pp": -33.33
+     },
+     {
+      "period": "2026-03",
+      "gap_pp": 16.07
+     },
+     {
+      "period": "2026-04",
+      "gap_pp": -50.0
+     },
+     {
+      "period": "2026-05",
+      "gap_pp": 0.0
+     },
+     {
+      "period": "2026-06",
+      "gap_pp": 0.0
+     },
+     {
+      "period": "2026-07",
+      "gap_pp": 0.0
+     }
+    ]
+   },
+   "status": "pass",
+   "evidence": []
+  },
+  {
+   "id": "window_complete",
+   "question": "哪些入组的 60 天窗口在快照前没满？怎样处理？",
+   "method": "（练习数据包不给这一项的写法，自己写）",
+   "value": {
+    "evaluable_batches": 9,
+    "incomplete_batches": 9
+   },
+   "status": "pass",
+   "evidence": []
+  },
+  {
+   "id": "redemption_lag",
+   "question": "核销从发生到回传要多久（报 P95）？各批的回传完整度多少？",
+   "method": "（练习数据包不给这一项的写法，自己写）",
+   "value": {
+    "p95_days": 7.17,
+    "batches": [
+     {
+      "batch_ref": "QH-B-0b0c3b2f68b5b17c7c55",
+      "redemption_rate": 0.333,
+      "completeness": 1.0,
+      "rate_status": "final"
+     },
+     {
+      "batch_ref": "QH-B-19d639291f95ce260875",
+      "redemption_rate": 1.0,
+      "completeness": 1.0,
+      "rate_status": "final"
+     },
+     {
+      "batch_ref": "QH-B-067ed79df9ac70a0d70d",
+      "redemption_rate": 0.5,
+      "completeness": 1.0,
+      "rate_status": "final"
+     },
+     {
+      "batch_ref": "QH-B-2212adedb9367dc41527",
+      "redemption_rate": 0.0,
+      "completeness": 1.0,
+      "rate_status": "final"
+     },
+     {
+      "batch_ref": "QH-B-2d5d2ba78ce9f55df7ab",
+      "redemption_rate": 1.0,
+      "completeness": 1.0,
+      "rate_status": "final"
+     },
+     {
+      "batch_ref": "QH-B-5897d3ec99fa2b7cfeb1",
+      "redemption_rate": 0.0,
+      "completeness": 1.0,
+      "rate_status": "final"
+     },
+     {
+      "batch_ref": "QH-B-6e73c717a930af2bfb2e",
+      "redemption_rate": 0.0,
+      "completeness": 1.0,
+      "rate_status": "final"
+     },
+     {
+      "batch_ref": "QH-B-7d9fb0b9894d01962d41",
+      "redemption_rate": 0.0,
+      "completeness": 1.0,
+      "rate_status": "final"
+     },
+     {
+      "batch_ref": "QH-B-0e8046fc3318704db260",
+      "redemption_rate": 0.333,
+      "completeness": 1.0,
+      "rate_status": "final"
+     },
+     {
+      "batch_ref": "QH-B-3e0e07189e64228d8720",
+      "redemption_rate": 1.0,
+      "completeness": 1.0,
+      "rate_status": "final"
+     },
+     {
+      "batch_ref": "QH-B-02c62ef0419b1f43ae9e",
+      "redemption_rate": 0.0,
+      "completeness": 1.0,
+      "rate_status": "final"
+     },
+     {
+      "batch_ref": "QH-B-f4b918866c38e6281c10",
+      "redemption_rate": 0.25,
+      "completeness": 1.0,
+      "rate_status": "final"
+     },
+     {
+      "batch_ref": "QH-B-84dd2d1b339b9dfacbe6",
+      "redemption_rate": 0.0,
+      "completeness": 1.0,
+      "rate_status": "final"
+     },
+     {
+      "batch_ref": "QH-B-3e4ba6f5c3a168eec307",
+      "redemption_rate": 0.0,
+      "completeness": 0.977,
+      "rate_status": "as_of_snapshot"
+     },
+     {
+      "batch_ref": "QH-B-4cefa381d4917e16653d",
+      "redemption_rate": 0.0,
+      "completeness": 0.817,
+      "rate_status": "as_of_snapshot"
+     },
+     {
+      "batch_ref": "QH-B-05ca2fa5525a3968035d",
+      "redemption_rate": 0.0,
+      "completeness": 0.583,
+      "rate_status": "as_of_snapshot"
+     },
+     {
+      "batch_ref": "QH-B-ef222370e636a0c20477",
+      "redemption_rate": 0.0,
+      "completeness": 0.35,
+      "rate_status": "as_of_snapshot"
+     },
+     {
+      "batch_ref": "QH-B-1b8e4123d8a0249c3734",
+      "redemption_rate": 0.0,
+      "completeness": 0.118,
+      "rate_status": "as_of_snapshot"
+     }
+    ]
+   },
+   "status": "pass",
+   "evidence": []
+  },
+  {
+   "id": "concurrent_campaigns",
+   "question": "同期每个活动影响到哪一组、多少？怎样处理？",
+   "method": "（练习数据包不给这一项的写法，自己写）",
+   "value": [
+    {
+     "name": "金卡会员日",
+     "treated_share": 0.087,
+     "comparison_share": 0.243,
+     "handling": "（练习数据包不给这一项的写法，自己写）"
+    },
+    {
+     "name": "双 11 会员节",
+     "treated_share": 1.0,
+     "comparison_share": 1.0,
+     "handling": "（练习数据包不给这一项的写法，自己写）"
+    },
+    {
+     "name": "双 12",
+     "treated_share": 0.391,
+     "comparison_share": 0.405,
+     "handling": "（练习数据包不给这一项的写法，自己写）"
+    }
+   ],
+   "status": "pass",
+   "evidence": []
+  },
+  {
+   "id": "denominator_change",
+   "question": "运行期内分母（会员账户数）有什么变化？",
+   "method": "（练习数据包不给这一项的写法，自己写）",
+   "value": {
+    "pp": -8.81
+   },
+   "status": "pass",
+   "evidence": []
+  },
+  {
+   "id": "sample_selection",
+   "question": "排除了谁？排除会不会让两组不可比？",
+   "method": "（练习数据包不给这一项的写法，自己写）",
+   "value": {
+    "entries_without_exclusions": 43
+   },
+   "status": "pass",
+   "evidence": []
+  },
+  {
+   "id": "contamination",
+   "question": "比较人群里有没有人也收到了券？",
+   "method": "（练习数据包不给这一项的写法，自己写）",
+   "value": {
+    "comparison_entries_with_coupon_in_window": 0
+   },
+   "status": "pass",
+   "evidence": []
+  },
+  {
+   "id": "reconciliation",
+   "question": "对账通过了吗？",
+   "method": "（练习数据包不给这一项的写法，自己写）",
+   "value": {
+    "passed": true
+   },
+   "status": "pass",
+   "evidence": []
+  },
+  {
+   "id": "falsification",
+   "question": "什么条件会让这个结论不成立？要补什么数据或检查？",
+   "method": "（练习数据包不给这一项的写法，自己写）",
+   "value": "（练习数据包不给这一项的写法，自己写）",
+   "status": "pass",
+   "evidence": []
+  }
+ ]
+}

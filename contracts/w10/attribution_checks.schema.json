@@ -1,0 +1,456 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:fde:w10:attribution-checks:0.1-draft",
+ "title": "artifacts/w10/attribution_checks.json：关键假设与异常情况的检查",
+ "type": "object",
+ "required": [
+  "schema_version",
+  "checks"
+ ],
+ "properties": {
+  "schema_version": {
+   "const": "w10-attribution-checks-0.1"
+  },
+  "checks": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "question",
+     "method",
+     "value",
+     "status",
+     "evidence"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "必做九项：baseline_balance、pre_trend、window_complete、redemption_lag、concurrent_campaigns、denominator_change、sample_selection、contamination、falsification；另有固定 id 的 reconciliation（对账，要写）和 placebo_launch_date（假上线日，选做）。其余 id 可以自加，value 不限形状"
+     },
+     "question": {
+      "type": "string",
+      "minLength": 1
+     },
+     "method": {
+      "type": "string",
+      "minLength": 1
+     },
+     "value": {},
+     "status": {
+      "enum": [
+       "pass",
+       "warn",
+       "fail"
+      ]
+     },
+     "evidence": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "allOf": [
+     {
+      "if": {
+       "properties": {
+        "id": {
+         "const": "baseline_balance"
+        }
+       },
+       "required": [
+        "id"
+       ]
+      },
+      "then": {
+       "properties": {
+        "value": {
+         "type": "object",
+         "required": [
+          "pre_period_gap_pp"
+         ],
+         "properties": {
+          "pre_period_gap_pp": {
+           "type": "number"
+          }
+         },
+         "description": "两组起点差多少：pre_period_gap_pp 是上线前两组的差距（百分点），与结果文件 estimates.pre_period_gap_pp 相同；各层的差距、两组各层人次占比可以另加键"
+        }
+       }
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "id": {
+         "const": "pre_trend"
+        }
+       },
+       "required": [
+        "id"
+       ]
+      },
+      "then": {
+       "properties": {
+        "value": {
+         "type": "object",
+         "required": [
+          "periods"
+         ],
+         "properties": {
+          "periods": {
+           "type": "array",
+           "minItems": 2,
+           "items": {
+            "type": "object",
+            "required": [
+             "period",
+             "gap_pp"
+            ],
+            "properties": {
+             "period": {
+              "type": "string"
+             },
+             "gap_pp": {
+              "type": "number"
+             }
+            },
+            "description": "每一期（例如每月）两组的差距"
+           }
+          }
+         },
+         "description": "上线前两组差距随时间怎样变：periods 按时间排开，每一期写 period 和 gap_pp"
+        }
+       }
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "id": {
+         "const": "window_complete"
+        }
+       },
+       "required": [
+        "id"
+       ]
+      },
+      "then": {
+       "properties": {
+        "value": {
+         "type": "object",
+         "required": [
+          "evaluable_batches",
+          "incomplete_batches"
+         ],
+         "properties": {
+          "evaluable_batches": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "incomplete_batches": {
+           "type": "integer",
+           "minimum": 0
+          }
+         },
+         "description": "可评估的批次数和 60 天窗口在快照前没满的批次数；怎样处理写进 method 或另加键"
+        }
+       }
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "id": {
+         "const": "redemption_lag"
+        }
+       },
+       "required": [
+        "id"
+       ]
+      },
+      "then": {
+       "properties": {
+        "value": {
+         "type": "object",
+         "required": [
+          "p95_days",
+          "batches"
+         ],
+         "properties": {
+          "p95_days": {
+           "type": "number"
+          },
+          "batches": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "required": [
+             "batch_ref",
+             "redemption_rate",
+             "completeness",
+             "rate_status"
+            ],
+            "properties": {
+             "batch_ref": {
+              "type": "string"
+             },
+             "redemption_rate": {
+              "type": "number"
+             },
+             "completeness": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+             },
+             "rate_status": {
+              "enum": [
+               "final",
+               "as_of_snapshot"
+              ]
+             }
+            },
+            "description": "每一批：兑现率 = 该批快照前已回传的核销张数 ÷ 该批发出的券张数；completeness 是回传完整度，不到 0.98 的批次 rate_status 写 as_of_snapshot"
+           }
+          }
+         },
+         "description": "核销从发生到回传的延迟（P95，天）与各批的兑现率"
+        }
+       }
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "id": {
+         "const": "concurrent_campaigns"
+        }
+       },
+       "required": [
+        "id"
+       ]
+      },
+      "then": {
+       "properties": {
+        "value": {
+         "type": "array",
+         "minItems": 1,
+         "items": {
+          "type": "object",
+          "required": [
+           "name",
+           "treated_share",
+           "comparison_share",
+           "handling"
+          ],
+          "properties": {
+           "name": {
+            "type": "string",
+            "description": "活动名，照 campaign_calendar.csv 里的名称写"
+           },
+           "treated_share": {
+            "type": "number"
+           },
+           "comparison_share": {
+            "type": "number"
+           },
+           "handling": {
+            "type": "string",
+            "minLength": 1
+           }
+          },
+          "description": "一个活动：两组各有多大比例的入组人次受它影响、怎样处理、为什么"
+         },
+         "description": "同期每个活动一项"
+        }
+       }
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "id": {
+         "const": "denominator_change"
+        }
+       },
+       "required": [
+        "id"
+       ]
+      },
+      "then": {
+       "properties": {
+        "value": {
+         "type": "object",
+         "required": [
+          "pp"
+         ],
+         "properties": {
+          "pp": {
+           "type": "number"
+          }
+         },
+         "description": "分母变化对公司级复购率的影响（百分点），与 company_level.decomposition 里 denominator_change 一项相同"
+        }
+       }
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "id": {
+         "const": "sample_selection"
+        }
+       },
+       "required": [
+        "id"
+       ]
+      },
+      "then": {
+       "properties": {
+        "value": {
+         "type": "object",
+         "required": [
+          "entries_without_exclusions"
+         ],
+         "properties": {
+          "entries_without_exclusions": {
+           "type": "integer",
+           "minimum": 0
+          }
+         },
+         "description": "比较人群不做排除时有多少入组人次；排除了谁、排除会不会让两组不可比，可以另加键"
+        }
+       }
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "id": {
+         "const": "contamination"
+        }
+       },
+       "required": [
+        "id"
+       ]
+      },
+      "then": {
+       "properties": {
+        "value": {
+         "type": "object",
+         "required": [
+          "comparison_entries_with_coupon_in_window"
+         ],
+         "properties": {
+          "comparison_entries_with_coupon_in_window": {
+           "type": "integer",
+           "minimum": 0
+          }
+         },
+         "description": "比较人群里入组后 60 天窗口内也收到券的人次（数出来的数）；证据写券表和入组名单"
+        }
+       }
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "id": {
+         "const": "falsification"
+        }
+       },
+       "required": [
+        "id"
+       ]
+      },
+      "then": {
+       "properties": {
+        "value": {
+         "type": "string",
+         "minLength": 1,
+         "description": "什么条件会让结论不成立、要补什么数据或检查"
+        }
+       }
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "id": {
+         "const": "placebo_launch_date"
+        }
+       },
+       "required": [
+        "id"
+       ]
+      },
+      "then": {
+       "properties": {
+        "value": {
+         "type": "object",
+         "required": [
+          "fake_launch_date",
+          "attributable_pp",
+          "ci95"
+         ],
+         "properties": {
+          "fake_launch_date": {
+           "type": "string",
+           "format": "date"
+          },
+          "attributable_pp": {
+           "type": "number"
+          },
+          "ci95": {
+           "type": "array",
+           "items": {
+            "type": "number"
+           },
+           "minItems": 2,
+           "maxItems": 2
+          }
+         },
+         "description": "选做：假上线日（早于真实上线日）、在它上面算出的增量和区间"
+        }
+       }
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "id": {
+         "const": "reconciliation"
+        }
+       },
+       "required": [
+        "id"
+       ]
+      },
+      "then": {
+       "properties": {
+        "value": {
+         "type": "object",
+         "required": [
+          "passed"
+         ],
+         "properties": {
+          "passed": {
+           "type": "boolean"
+          },
+          "report": {
+           "type": "string"
+          }
+         },
+         "description": "对账结果：passed 照抄 reconcile.py 输出的 passed，report 写对账输出文件的位置"
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ "description": "九项必做检查与两项固定 id 的额外项，每项的 value 写法见 allOf；九项是否齐全由自查 K2 判"
+}

@@ -1,0 +1,369 @@
+{
+ "schema_version": "w10-attribution-checks-0.1",
+ "checks": [
+  {
+   "id": "baseline_balance",
+   "question": "两组起点差多少？",
+   "method": "在上线前 2025-09-01～2026-07-13 的 46 个周一按相同入组口径构造上线前两组，计算两组整体 60 天回购率之差（不分层）。",
+   "value": {
+    "pre_period_gap_pp": 5.56
+   },
+   "status": "warn",
+   "evidence": [
+    "data/v2/crm_order_export.csv",
+    "data/v2/pos_order_export.csv",
+    "data/qinghe-w10-v3.0/member_identity.csv"
+   ]
+  },
+  {
+   "id": "pre_trend",
+   "question": "上线前两组的趋势大致平行吗？",
+   "method": "按上线前处理侧有入组的自然月分期，计算每月两组整体 60 天回购率之差（百分点），检查是否存在持续单向扩大或缩小趋势。",
+   "value": {
+    "periods": [
+     {
+      "period": "2025-09",
+      "gap_pp": 3.05
+     },
+     {
+      "period": "2025-10",
+      "gap_pp": 11.14
+     },
+     {
+      "period": "2025-11",
+      "gap_pp": 7.58
+     },
+     {
+      "period": "2025-12",
+      "gap_pp": 13.41
+     },
+     {
+      "period": "2026-01",
+      "gap_pp": 2.11
+     },
+     {
+      "period": "2026-02",
+      "gap_pp": 4.27
+     },
+     {
+      "period": "2026-03",
+      "gap_pp": 2.42
+     },
+     {
+      "period": "2026-04",
+      "gap_pp": 8.63
+     },
+     {
+      "period": "2026-05",
+      "gap_pp": 6.14
+     },
+     {
+      "period": "2026-06",
+      "gap_pp": 9.0
+     },
+     {
+      "period": "2026-07",
+      "gap_pp": -4.32
+     }
+    ]
+   },
+   "status": "warn",
+   "evidence": [
+    "data/v2/crm_order_export.csv",
+    "data/v2/pos_order_export.csv"
+   ]
+  },
+  {
+   "id": "window_complete",
+   "question": "哪些批次不在可评估范围（执行晚于 2026-11-22，窗口来不及在快照前看完整）？怎样处理？",
+   "method": "按任务书固定切点划分：2026-09-14～11-22 执行的批次纳入主归因估计；晚于 2026-11-22 执行的批次按固定切点全部排除出主归因（官方 v3 中共 13 批，其中 12 批截至 2027-01-25 快照未满 60 天，11 月 23 日 1 批虽已满窗仍按切点排除），不把排除批次当成无效果。",
+   "value": {
+    "evaluable_batches": 14,
+    "incomplete_batches": 13
+   },
+   "status": "warn",
+   "evidence": [
+    "data/qinghe-w10-v3.0/coupon_batches.csv"
+   ]
+  },
+  {
+   "id": "redemption_lag",
+   "question": "核销从发生到回传要多久（报 P95）？各批的回传完整度多少？",
+   "method": "主归因按订单算不受核销回传影响；核销延迟按全部核销记录（uploaded_at - redeemed_at，天）排序取第 floor(0.95n)+1 位不插值；各批按有效期内 60 等分中点与延迟分布估算回传完整度，低于 0.98 标 as_of_snapshot。",
+   "value": {
+    "p95_days": 3.97,
+    "batches": [
+     {
+      "batch_ref": "QH-B-7f9a94a1c4db17bcf066",
+      "redemption_rate": 0.13,
+      "completeness": 1.0,
+      "rate_status": "final"
+     },
+     {
+      "batch_ref": "QH-B-b4db0a7fd0a9a415019f",
+      "redemption_rate": 0.333,
+      "completeness": 1.0,
+      "rate_status": "final"
+     },
+     {
+      "batch_ref": "QH-B-04c080ec16043856162c",
+      "redemption_rate": 0.667,
+      "completeness": 1.0,
+      "rate_status": "final"
+     },
+     {
+      "batch_ref": "QH-B-4c936614761d0f64f28b",
+      "redemption_rate": 0.283,
+      "completeness": 1.0,
+      "rate_status": "final"
+     },
+     {
+      "batch_ref": "QH-B-e7e58256f0b5814fec49",
+      "redemption_rate": 0.217,
+      "completeness": 1.0,
+      "rate_status": "final"
+     },
+     {
+      "batch_ref": "QH-B-1a04ebf0e2989e060e7a",
+      "redemption_rate": 0.2,
+      "completeness": 1.0,
+      "rate_status": "final"
+     },
+     {
+      "batch_ref": "QH-B-7cc67409f76f75641c96",
+      "redemption_rate": 0.283,
+      "completeness": 1.0,
+      "rate_status": "final"
+     },
+     {
+      "batch_ref": "QH-B-e8c1fe111a2966ddc926",
+      "redemption_rate": 0.25,
+      "completeness": 1.0,
+      "rate_status": "final"
+     },
+     {
+      "batch_ref": "QH-B-16966713ee1ca924520c",
+      "redemption_rate": 0.217,
+      "completeness": 1.0,
+      "rate_status": "final"
+     },
+     {
+      "batch_ref": "QH-B-09dadd16e29c30f4c169",
+      "redemption_rate": 0.185,
+      "completeness": 1.0,
+      "rate_status": "final"
+     },
+     {
+      "batch_ref": "QH-B-234332dd04c5f16d6524",
+      "redemption_rate": 0.292,
+      "completeness": 1.0,
+      "rate_status": "final"
+     },
+     {
+      "batch_ref": "QH-B-13983ee7549ab283df22",
+      "redemption_rate": 0.263,
+      "completeness": 1.0,
+      "rate_status": "final"
+     },
+     {
+      "batch_ref": "QH-B-870e1a605314f138da30",
+      "redemption_rate": 0.214,
+      "completeness": 1.0,
+      "rate_status": "final"
+     },
+     {
+      "batch_ref": "QH-B-ac4085851528dc1de81a",
+      "redemption_rate": 0.259,
+      "completeness": 1.0,
+      "rate_status": "final"
+     },
+     {
+      "batch_ref": "QH-B-a9c941982092b96dcc9d",
+      "redemption_rate": 0.25,
+      "completeness": 1.0,
+      "rate_status": "final"
+     },
+     {
+      "batch_ref": "QH-B-4361ebd67e8c794f92ee",
+      "redemption_rate": 0.22,
+      "completeness": 1.0,
+      "rate_status": "final"
+     },
+     {
+      "batch_ref": "QH-B-596e47f2d6375060ad48",
+      "redemption_rate": 0.083,
+      "completeness": 1.0,
+      "rate_status": "final"
+     },
+     {
+      "batch_ref": "QH-B-a8c65a7bcbe733151068",
+      "redemption_rate": 0.167,
+      "completeness": 1.0,
+      "rate_status": "final"
+     },
+     {
+      "batch_ref": "QH-B-ff5c6837c279696b8052",
+      "redemption_rate": 0.0,
+      "completeness": 1.0,
+      "rate_status": "final"
+     },
+     {
+      "batch_ref": "QH-B-5e2bb2856e325a9f0147",
+      "redemption_rate": 0.183,
+      "completeness": 1.0,
+      "rate_status": "final"
+     },
+     {
+      "batch_ref": "QH-B-1d3c2e0e50a21af2cec1",
+      "redemption_rate": 0.119,
+      "completeness": 1.0,
+      "rate_status": "final"
+     },
+     {
+      "batch_ref": "QH-B-fac75482e248b9d4fedf",
+      "redemption_rate": 0.217,
+      "completeness": 0.998,
+      "rate_status": "final"
+     },
+     {
+      "batch_ref": "QH-B-f003063f30c7f49fe2b5",
+      "redemption_rate": 0.244,
+      "completeness": 0.996,
+      "rate_status": "final"
+     },
+     {
+      "batch_ref": "QH-B-fa8548d2d5c16c49d94a",
+      "redemption_rate": 0.205,
+      "completeness": 0.887,
+      "rate_status": "as_of_snapshot"
+     },
+     {
+      "batch_ref": "QH-B-6f73bf93392d207e8b21",
+      "redemption_rate": 0.256,
+      "completeness": 0.653,
+      "rate_status": "as_of_snapshot"
+     },
+     {
+      "batch_ref": "QH-B-b0392bbf92ec73f79132",
+      "redemption_rate": 0.143,
+      "completeness": 0.425,
+      "rate_status": "as_of_snapshot"
+     },
+     {
+      "batch_ref": "QH-B-9faed204818486ff8df0",
+      "redemption_rate": 0.08,
+      "completeness": 0.182,
+      "rate_status": "as_of_snapshot"
+     }
+    ]
+   },
+   "status": "warn",
+   "evidence": [
+    "data/qinghe-w10-v3.0/coupon_redemptions.csv",
+    "data/qinghe-w10-v3.0/coupons.csv",
+    "data/qinghe-w10-v3.0/coupon_batches.csv"
+   ]
+  },
+  {
+   "id": "concurrent_campaigns",
+   "question": "同期每个活动影响到哪一组、多少？怎样处理？",
+   "method": "按任务书口径对照 campaign_calendar.csv 计算占比（金卡会员日按窗口交叠，全公司活动按入组+60天不早于活动首日），并在 handling 中补充真实窗口交叠核对；金卡会员日通过分层隔离，其余全公司活动未单设分层、留作边界。",
+   "value": [
+    {
+     "name": "金卡会员日",
+     "treated_share": 0.719,
+     "comparison_share": 0.585,
+     "handling": "仅覆盖金卡会员且两组暴露比例不同（处理组 71.9% vs 比较组 58.5%），在分层差分中按「是否受金卡会员日影响」单独分层；不分层会把金卡会员日短信带来的额外回购混入组间差，使估计向高估方向偏置。"
+    },
+    {
+     "name": "双 11 会员节",
+     "treated_share": 1.0,
+     "comparison_share": 1.0,
+     "handling": "全公司活动，按任务书「入组+60天不早于活动首日」口径计算两组占比为 100.0% vs 100.0%；按 [2026-11-01, 2026-11-11] 真实窗口交叠核对，处理组为 89.7%（507/565）、比较组为 71.3%（686/962），两组真实交叠存在差异，无法依赖同步差分自动抵消，未单设分层，留作结论边界；公司级 2026-08→11 不可拆残差（campaign_and_season）可能包含该活动影响。"
+    },
+    {
+     "name": "双 12",
+     "treated_share": 0.464,
+     "comparison_share": 0.369,
+     "handling": "全公司活动（发生于 11 月之后，不影响 2026-08 对 2026-11 公司级月内复购率），按任务书口径两组占比为 46.4% vs 36.9%（真实窗口交叠 46.4% vs 36.9%），两组暴露存在差异且未单设分层，留作处理人群 60 天归因结论边界。"
+    },
+    {
+     "name": "年货节",
+     "treated_share": 0.103,
+     "comparison_share": 0.287,
+     "handling": "全公司活动（发生于 11 月之后，不影响 2026-08 对 2026-11 公司级月内复购率），按任务书口径两组占比为 10.3% vs 28.7%（真实窗口交叠 10.3% vs 28.7%），两组暴露存在差异且未单设分层，留作处理人群 60 天归因结论边界。"
+    }
+   ],
+   "status": "warn",
+   "evidence": [
+    "data/qinghe-w10-v3.0/campaign_calendar.csv"
+   ]
+  },
+  {
+   "id": "denominator_change",
+   "question": "运行期内分母（会员账户数）有什么变化？",
+   "method": "从 member_identity.csv 提取 CRM: 开头且 exclusion 为 abnormal_identity 或 frozen_brushing 的冻结账户，在 2026-08 与 2026-11 剔除重算月内复购率，原变化减统一口径变化即分母变化影响。",
+   "value": {
+    "pp": 2.15,
+    "frozen_crm_accounts": 13038
+   },
+   "status": "warn",
+   "evidence": [
+    "data/qinghe-w10-v3.0/data_events.csv",
+    "data/qinghe-w10-v3.0/member_identity.csv"
+   ]
+  },
+  {
+   "id": "sample_selection",
+   "question": "排除了谁？排除会不会让两组不可比？",
+   "method": "对比较人群施加与发券一致的排除规则（身份待核、员工或异常/冻结账户、联系限制非空、入组前已收券），并与不做排除时的人次对比。",
+   "value": {
+    "entries_without_exclusions": 1023,
+    "entries_with_exclusions": 962,
+    "excluded_entries": 61
+   },
+   "status": "warn",
+   "evidence": [
+    "data/qinghe-w10-v3.0/member_identity.csv",
+    "data/qinghe-w10-v3.0/list_runs.csv"
+   ]
+  },
+  {
+   "id": "contamination",
+   "question": "比较人群里有没有人入组以后也收到了券？数出来有多少人次？",
+   "method": "比较人群仅按入组时刻以前未收券筛选，入组后不事后删除；统计比较人群入组后 (t, t+60天] 窗口内收到券的人次。",
+   "value": {
+    "comparison_entries_with_coupon_in_window": 0
+   },
+   "status": "pass",
+   "evidence": [
+    "data/qinghe-w10-v3.0/coupons.csv",
+    "artifacts/w10/attribution_result.json"
+   ]
+  },
+  {
+   "id": "falsification",
+   "question": "什么条件会让这个结论不成立？要补什么数据或检查？",
+   "method": "列出差分归因在非随机准实验下的关键失效前提与补充验证手段。",
+   "value": "若运行期内存在只影响消费 1,500 元以上处理人群（而不影响 1,000～1,499 元比较人群）的未记录定向运营触达、门店私域跟进或商品结构变动，或两组原本的季节/大促响应弹性不同（例如双 11 对高消费沉睡客的拉动显著高于中消费客），平行趋势假设即告失效，可归因增量会被高估或低估。需补充：1）事前随机留出对照组（holdout）或门店级轮换实验；2）完整记录各部门短信、企微与门店电话触达日志；3）补做早于上线日的假上线日（placebo）检验。",
+   "status": "warn",
+   "evidence": [
+    "data/qinghe-w10-v3.0/campaign_calendar.csv",
+    "data/qinghe-w10-v3.0/data_events.csv"
+   ]
+  },
+  {
+   "id": "reconciliation",
+   "question": "官方数据包 v3 自身账实与规则约束是否一致？",
+   "method": "运行 tools/w10.py reconcile 核验核销-订单匹配、回传时间先后、批人数/面额/月预算上限、联系限制拦截、动作日志一致与 manifest SHA-256。",
+   "value": {
+    "passed": true,
+    "report": "artifacts/w10/reconcile.json"
+   },
+   "status": "pass",
+   "evidence": [
+    "artifacts/w10/reconcile.json"
+   ]
+  }
+ ]
+}

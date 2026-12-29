@@ -1,0 +1,141 @@
+{
+ "version": "w10-materials-20261117.14",
+ "state": "packaged_not_distributed",
+ "source_commit": "0cad145bab02b64d01b045ee6f9560711453d4d4",
+ "missing": [],
+ "v3_manifest_sha256": "84170dc482ca62ef2c44ebbd1eafae75e32d98f0c1869b68fb2538355e1f99f6",
+ "engineering": {
+  "archive": "fde-student-w10-release-candidate-20261117.8.zip",
+  "sha256": "e7ce3f15a1ea99a135753c0b3f3bdacfd34ec7755a37cd94dcee87b426c83bca"
+ },
+ "v3_reconcile": {
+  "passed": true,
+  "counts": {
+   "orders": 47103,
+   "batches": 27,
+   "coupons": 1119,
+   "redemptions": 229
+  }
+ },
+ "files": {
+  "00_使用说明.md": "47ed008708aee8d5990c1b521e60d0bfea35e16981337eb17ec89d434878db24",
+  "05_作业任务书.md": "fa3a706919a72fa83e7b11b83a32e428c838f31395e50326355bcbff25c86148",
+  "08_访谈参考.md": "d532ae51a5524729d099ba15325a46466c453452c6afe5783cd75ff897efbb04",
+  "W09_checkpoint/MANIFEST.json": "00e4f99a15cb8ae2c4326a8b6e1b43612a0fb2ded5f8440bf844b15065f5c250",
+  "W09_checkpoint/README.md": "fb2da71925025470bd2734f69c945ae976d6db762b48c7cb098f9661664919fb",
+  "W09_checkpoint/artifacts/w09/action_log.jsonl": "ad3138914d9e8923371096b9e1dfbc871ee7a2eb55c4e43b727474ff5f1e03d5",
+  "W09_checkpoint/artifacts/w09/baseline/run.json": "ee3d52adf22538e49586eecc6f7ddb1d84aad4883a4c448ae806ef32e75dd088",
+  "W09_checkpoint/artifacts/w09/cost_report.json": "ad6cbef95e6ad16f1f10d1b679afef7af9267414bce366d6b3e61bfadac40e23",
+  "W09_checkpoint/artifacts/w09/guardrail_probe.json": "91ac4789cf135b72d47fbdaf2db2d63fbe6d320b0bb32af7490b3e876375e2d1",
+  "W09_checkpoint/artifacts/w09/identity_check.json": "30194a450d90d3d0ef0f152ec46696d29af4259cd278433a8b0286f4ad1ba40c",
+  "W09_checkpoint/artifacts/w09/interviews/zhou-w09-01.json": "f4d18bf87eee6de7c43d15e1d547c4cf2b7ce8c88cfba31b7162165b257d32f0",
+  "W09_checkpoint/artifacts/w09/login_checks.json": "070f698cc3302f69aec90ee048ab4aca547afe898fce1e1b63b30ba75269d9d3",
+  "W09_checkpoint/artifacts/w09/marketing_state.json": "2dcabdc22cf79a96fd2074ebc52c14e79de2929d8cba89a647afe2c0e3c1a0e3",
+  "W09_checkpoint/artifacts/w09/recovery/check-after-switch.json": "3bdca816efe386f5533a6d13983ca79dbc4dd03dfaf025c27f1b6ffe329c9e91",
+  "W09_checkpoint/artifacts/w09/recovery/data-active.json": "a3e04036db431fd50979809e384596ac1d73ddb2592c291e9dea8afa429fd930",
+  "W09_checkpoint/artifacts/w09/recovery/data-check.json": "796e32880d0cd6aac5f52042460d077c08ecc2b4676a58989b754b8d30876c7c",
+  "W09_checkpoint/artifacts/w09/recovery/data-freeze.json": "36a519d4d7b8b170fefe2bef38380fbb854b4408c14f3c005547538f561bace6",
+  "W09_checkpoint/artifacts/w09/recovery/resume-then-propose.json": "3f2f699c25fb668af37a4ffb101515c5431e7bd0bcd5a3e8a5a38e3cdc33e586",
+  "W09_checkpoint/artifacts/w09/recovery/resume.json": "e66e4991aff3ab40b358b6f664008aef297ad26f0a6cd343e0350507ece73235",
+  "W09_checkpoint/artifacts/w09/recovery/snapshot-v1.json": "af5b9b09ab1cdfcb831b5fe54b2d04cc1f48f7d7033fd4850e6948893a7faae4",
+  "W09_checkpoint/artifacts/w09/recovery/snapshot-v2.json": "3884595c38506c813091c9ca626c54aa75d5fe506ec18593519919a040ad7797",
+  "W09_checkpoint/artifacts/w09/recovery/stop-after-confirm/action_log.jsonl": "c69599cbc2ae71e1e31f991661f092dc6e50aa4610d0d6c74eada46696ef4e11",
+  "W09_checkpoint/artifacts/w09/recovery/stop-after-confirm/demo6.json": "b57df46c54d20054e10d529b5a87b5f248838bce4878e8f3b407fe498df1017e",
+  "W09_checkpoint/artifacts/w09/recovery/stop-after-confirm/marketing.sqlite": "27d21a2e0c85f7c4a5ee691c9844a01c368647c71faf0e548cb0e6ca976330bc",
+  "W09_checkpoint/artifacts/w09/recovery/stop-after-confirm/mock_state.json": "2f76919973156ba495af08f3fb46cdf5758dd8a714928ef87bdfc996ea6210ae",
+  "W09_checkpoint/artifacts/w09/recovery/stop-after-confirm/requests/0001-agent.json": "8ec8b00f5b295e661231623d8d6b0227ce941fc00f9ee5945d039730b5c0fc3a",
+  "W09_checkpoint/artifacts/w09/recovery/stop-after-confirm/requests/0002-agent.json": "8f4783ce1fd1854420414d305492c9b8def2b0f0202a5f76d682d6a30bc5289d",
+  "W09_checkpoint/artifacts/w09/recovery/stop-after-confirm/requests/0003-agent.json": "ac05101a82f9c9231a83fb5b3c9e4fd5a9818366bf7550c7af009b4a62194bcb",
+  "W09_checkpoint/artifacts/w09/recovery/stop-after-confirm/trace.jsonl": "3e90c404951df1ada463e1b13b9cc5468fd988422456d5d44d45502b66d27de6",
+  "W09_checkpoint/artifacts/w09/recovery/stop-page.txt": "31695075eaa87d1f12b7073c262c272ab255ff0c530f5085912d1656300dd5af",
+  "W09_checkpoint/artifacts/w09/recovery/stop.json": "9c120d9f4ad227c529f5fc403ce9d5095192616f11c819185749d7f52b0e3daa",
+  "W09_checkpoint/artifacts/w09/recovery/switch-back-v1.json": "678979e48fd363a4a906f0892776bb6fc17401039a3ee45e193e10ec224af193",
+  "W09_checkpoint/artifacts/w09/recovery/v2-change.txt": "b9d1ca6f14604f0bcc15f7d44ba165e8abe35d2755fd9cb71518448ea074dc0d",
+  "W09_checkpoint/artifacts/w09/regression_report.json": "1799a04662b2df7c5c93885f67005c690b60b2ae8b54e065381dca80d1f4a7d8",
+  "W09_checkpoint/artifacts/w09/release_readiness.json": "a9aeef46939d1279c5daea5115b7b45a6ee39f0edd1aaed56eb26bd15a57e68d",
+  "W09_checkpoint/artifacts/w09/sso_issued.jsonl": "62053845893a92dac55be9357ebafc2e5d008c52f13efc0b6e129deeb6ac6d08",
+  "W09_checkpoint/artifacts/w09/trace_sample.jsonl": "ddcf40ab4a02ec6194360ec8fe8442fe21c06c2e022a4cdbd3a0972a2dfc7cbf",
+  "W09_checkpoint/customer/w08/connectors.py": "557f56df1db6fad8f35097e37cedcf1d1480eabcff04fe9144e7e899d5e45cdc",
+  "W09_checkpoint/customer/w09/audit.py": "14775216c6b47b8527e39313ce02eda98ae28e1671eda6bf582c0194def845f7",
+  "W09_checkpoint/customer/w09/cost_inputs.yaml": "02fbd9083ca0626ab399b4c6c485ce8dcecf843da2c878201ef78daf69c7af24",
+  "W09_checkpoint/customer/w09/deploy.yaml": "3e5084c579411a1150fb4c3d72722e0dc8219edd205849eefe64a1caad1d4ab7",
+  "W09_checkpoint/customer/w09/eval_identities.json": "aad168c98131f4c961593bcd6a2e0abb79698bc7f65d9489de607110e4c0e21a",
+  "W09_checkpoint/customer/w09/guardrails.py": "82ba0781fa6025aa361e9e31f1482dfb2b258b9548197caa97189dd7a5ef3107",
+  "W09_checkpoint/customer/w09/position_roles.yaml": "2abbeef115c9e1e73e2f75f9efc4656a8d8416121fcf55a5cde725f16e791229",
+  "W09_checkpoint/customer/w09/sso_public_key.pem": "24eb44f02a6df4bce8ba395a551a60e6676259c6a65c5f273fefa5624caf3249",
+  "W09_checkpoint/customer/w09/test_position_roles.py": "2cca7ee61c95dea856351b960b4dd45bf248e9e913e427f8804399f12dd8a136",
+  "W09_checkpoint/docs/w09/launch_checklist.md": "5c76b0d1587b917196c3a874a3398b4f5b53d5604bac4c1f6e8b0ad83bab3342",
+  "W09_checkpoint/交接演示/V07交接演示脚本.md": "5dc12ac9a785eed4c09508615a4763c7dc08654e506f914b7a88304a23a9cee4",
+  "W09_checkpoint/交接演示/运行操作说明.md": "5a71aca197145c79ca25cd945414673b867e231eda619ec5b42debb60fc00c4a",
+  "W09_checkpoint/来源与采用说明.md": "c66d2add34b67a1f302d5bde730497020d1f0ba061046889d2ca8d1468dad6fa",
+  "客户材料/01_验收会议通知.md": "03ba8cd5ba01bf37a33b1ce518cb44cbc8a98478b1034daa037db88a0949175f",
+  "客户材料/02_验收会质询单.md": "9fe19aad8ca3c8a0e9f8650f53c271b1e5c2130329d00ff7019688a2c0015d82",
+  "客户材料/03_关于明年会员运营预算的说明.md": "df0c1819f66ba3374b011525f3b1317ad3a942a7a6543f0bf28bad6f7ce0d6c5",
+  "客户材料/04_运行期同期活动日历.md": "83cb726a65be963aef8a49536ec09c7ed5f76a05c22402dd72fc590381d1dfbd",
+  "客户材料/05_运行期费用明细.md": "85a79dc834c9b0e9a462f88bab60aa66f1db697a83459ab2cec4dd2c86e54aa6",
+  "工程/fde-student-w10-release-candidate-20261117.8.zip": "e7ce3f15a1ea99a135753c0b3f3bdacfd34ec7755a37cd94dcee87b426c83bca",
+  "数据/qinghe-w10-v3.0.zip": "34827ecc9fd4114f9dc6ba2146561ed01978863c60cac421a290c26e3b2bf317",
+  "案例手册/C10_dunnhumby.md": "fef0b810fa2c4a9d9916a5d81f83bd12b4bce175efdd8ba8c96de8c622133c90",
+  "案例手册/C12_跨境电商团队.md": "be84f255ea2e0082b54f63692cd3d364caecb34926fac626d14b3fea31c03fbf",
+  "模板/客户汇报模板.md": "01a3e4f96cddded28d247003a22da0e58b3ea6a5e17dfc531ca5ea9558ab266b",
+  "模板/验收材料模板.md": "c4f36fe5d7e081933254c0d7f58901433e57a5b2f5ce2d08fb5cc984713f779f"
+ },
+ "manifest_scope": "All payload files except this manifest; hashes use SHA-256.",
+ "changes": [
+  {
+   "date": "2026-11-20",
+   "files": [
+    "工程/ fde-student-w10-release-candidate-20261117.5.zip → fde-student-w10-release-candidate-20261117.6.zip（f41d280a…；只换 platform/fde_product/metrics/agent.py、metrics/integration.py、w05/integration.py：指标问答给模型的结果超过 500 行时只给按分组列升序的前 500 行，带总行数与截断说明，FDE_ANSWER_MAX_ROWS 可调；query_result.json 仍为全量）",
+    "05_作业任务书.md（版本说明、工程包文件名）；00_使用说明.md（材料包与工程版本号、SHA-256）"
+   ],
+   "by": "「修复上限」会话（沙盘 adc1cf68，验证 instructor/validation/answer-cap-20261120）；W11 总控 11-20 定出包方案",
+   "confirmed_by_author": true,
+   "confirmed": "2026-11-20，作者在「修复上限」会话确认修法、上限 500 与材料补法"
+  },
+  {
+   "date": "2026-11-21",
+   "files": [
+    "W09_checkpoint/README.md（只改第 1 行标题）、W09_checkpoint/MANIFEST.json（README 哈希、revision），编号仍 .2",
+    "00_使用说明.md（版本行）"
+   ],
+   "by": "checkpoint 补充会话（方案 W11/checkpoint补充-20261120/方案.md 第三节，知识库 6ae27553）",
+   "confirmed_by_author": true,
+   "confirmed": "2026-11-21，作者在 checkpoint 补充会话本人回复「同意方案第四节第 1、2、5、6、7 件和标题写法」"
+  },
+  {
+   "date": "2026-12-04",
+   "files": [
+    "工程/ .6 → .7（0ffa7471…；只换 platform/fde_product/w06/testing.py、tests/test_w06_security.py；README 版本说明）",
+    "05_作业任务书.md v0.2.8（工程包文件名；第四节写明上传打好的 zip 包、不交工程目录或仓库链接；本周不调用模型，不加 404 一行）",
+    "00_使用说明.md（版本行）"
+   ],
+   "by": "专栏技术会话（W12 总控排，12-03 批改登记第 1、6、12、13 条；作者 12-04 定 W08 以后可以更新、工程「重新封吧，主要是保持一致」，经 W12 总控转达；主干 fde-sandbox 43fcd6ec、eddd3e60，验证 instructor/validation/missing-fields-20261204）",
+   "confirmed_by_author": true,
+   "confirmed": "2026-12-04，作者审阅措辞通过（原话「措辞没问题」），经 W12 总控转达"
+  },
+  {
+   "date": "2026-12-11",
+   "files": [
+    "工程/ .7 → .8（e7ce3f15…；换 evals/w07/assertions.py、regression.py、run.py、examples/safety_set.jsonl，evals/w08/run.py，platform/fde_product/w05/runtime.py；README 版本说明）",
+    "05_作业任务书.md v0.2.9（版本说明、工程包文件名）",
+    "00_使用说明.md（版本行）",
+    "W09_checkpoint/ .2 → .3（README 第 3、50 行与第 4 节新增一条；MANIFEST 的 id、for、requires.w09_package、recheck、revision、README 哈希）：依赖改为 W09 工程 .13；在全新解压的 .13 上零请求复查通过，回归报告与成本报告重新生成后逐字节相同；产出物与其余文档未改"
+   ],
+   "by": "训练营技术会话（W12 总控排，12-11 批改登记「一之二」丙类第 1、2、3、5 条；作者 12-11 定「按照你的建议来」，经 W12 总控转达；主干 fde-sandbox 0cad145b，验证 instructor/validation/contract-detail-20261211）",
+   "confirmed_by_author": true,
+   "confirmed": "2026-12-11，作者审阅说明文字通过，原话「确认」，经 W12 总控转达"
+  },
+  {
+   "date": "2026-12-17",
+   "files": [
+    "05_作业任务书.md v0.2.10（版本说明；接续补准备目录位置与没有准备目录时的做法；路线第 4 步注明骨架文件头的比对命令不带重定向；路线第 7 步 --catalog 备选位置；分析口径表加「天数与沉睡档」一行、估计行写明 pre_period_gap_pp 整体相减、只比上线前后不做 60 天不重复入组；假设检查 window_complete 的问法；各项检查的值写明 pre_trend、window_complete、redemption_lag（p95 取法、completeness 算法、redemption_rate 分母）、concurrent_campaigns 的取法；公司级拆分写明冻结账户名单；第七节补第 7 步对不上、NotImplementedError、不合契约不写文件、FileNotFoundError，MISSING 原因，K1 警告补只比上线前后）",
+    "W09_checkpoint/ .3 → .4（docs/w09/launch_checklist.md「应急与回滚」一行、artifacts/w09/release_readiness.json 对应观察项的 metric 与 threshold 按 W09 任务书 v0.2.9 模板改写；README 第 3 行；MANIFEST 的 id、previous、revision、哈希）",
+    "00_使用说明.md（第 3 行加 .14 版本说明；表第 10 行 checkpoint README 写的工程号 .10 改为 .13）"
+   ],
+   "by": "W12 总控（12-16 发放前内容检查实跑发现，作者 12-17 定「改」，原话；算法照 W11 材料包 W10_checkpoint 参考实现与练习答案）",
+   "confirmed_by_author": true,
+   "confirmed": "2026-12-17，作者审阅说明文字通过，原话「确认」"
+  }
+ ],
+ "date": "2026-12-17"
+}

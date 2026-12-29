@@ -123,3 +123,10 @@ work/run-retest2/
 work/run-merged-w09/
 work/run-merged-w09-retest/
 work/run-merged-w09-final/
+
+# W10 本周下载、课件、home 与练习比对中间产物(不入库)
+downloads/w10/
+course-materials/w10/**/*.zip
+lectures/w10/
+work/w10-home/
+artifacts/w10_practice/

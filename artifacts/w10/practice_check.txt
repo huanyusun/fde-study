@@ -1,0 +1,70 @@
+练习数据包：逐步和 answers/steps.json 比较；这里的数和官方数据包无关，在官方数据包上自查照旧不比标准值
+{
+ "passed": true,
+ "mode": "practice",
+ "notice": "练习数据包：逐步和 answers/steps.json 比较；这里的数和官方数据包无关，在官方数据包上自查照旧不比标准值",
+ "problems": [],
+ "warnings": [
+  {
+   "code": "M1",
+   "detail": "没有给 --catalog，没有核对指标 ID 是否在 W03 指标库里"
+  }
+ ],
+ "steps": [
+  {
+   "step": 1,
+   "name": "两组入组人次与会员数",
+   "passed": true,
+   "differences": []
+  },
+  {
+   "step": 2,
+   "name": "上线前两组差距",
+   "passed": true,
+   "differences": []
+  },
+  {
+   "step": 3,
+   "name": "原始差",
+   "passed": true,
+   "differences": []
+  },
+  {
+   "step": 4,
+   "name": "只比上线前后",
+   "passed": true,
+   "differences": []
+  },
+  {
+   "step": 5,
+   "name": "可归因增量与增量人次",
+   "passed": true,
+   "differences": []
+  },
+  {
+   "step": 6,
+   "name": "区间（按会员聚类）",
+   "passed": true,
+   "differences": []
+  },
+  {
+   "step": 7,
+   "name": "各项检查的值",
+   "passed": true,
+   "differences": []
+  },
+  {
+   "step": 8,
+   "name": "公司级分子、分母、比率与分母变化",
+   "passed": true,
+   "differences": []
+  },
+  {
+   "step": 9,
+   "name": "三块相加等于总变化（自洽）",
+   "passed": true,
+   "differences": []
+  }
+ ],
+ "first_failed_step": null
+}

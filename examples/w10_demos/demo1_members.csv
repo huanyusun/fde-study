@@ -1,0 +1,8 @@
+member,days_since_last_purchase_at_day0,purchase_day,coupon_day
+甲,90,,
+乙,70,20,
+丙,40,50,
+丁,80,40,35
+戊,65,30,10
+己,100,,-5
+庚,61,,

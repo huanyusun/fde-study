@@ -1,0 +1,424 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:fde:w10:attribution-result:0.1-draft",
+ "title": "artifacts/w10/attribution_result.json：处理人群层与公司级层的效果归因",
+ "type": "object",
+ "required": [
+  "schema_version",
+  "data",
+  "references",
+  "unit",
+  "outcome",
+  "groups",
+  "windows",
+  "estimates",
+  "company_level",
+  "conclusion"
+ ],
+ "properties": {
+  "schema_version": {
+   "const": "w10-attribution-0.1"
+  },
+  "data": {
+   "type": "object",
+   "required": [
+    "package_id",
+    "manifest_sha256",
+    "snapshot_at"
+   ],
+   "properties": {
+    "package_id": {
+     "type": "string"
+    },
+    "manifest_sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    },
+    "snapshot_at": {
+     "type": "string"
+    }
+   }
+  },
+  "references": {
+   "type": "object",
+   "required": [
+    "metrics",
+    "semantic"
+   ],
+   "properties": {
+    "metrics": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "cohort",
+       "window"
+      ],
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]*$",
+        "description": "W03 指标稳定 ID"
+       },
+       "cohort": {
+        "type": "string",
+        "minLength": 1,
+        "description": "人群定义"
+       },
+       "window": {
+        "type": "string",
+        "minLength": 1,
+        "description": "窗口"
+       },
+       "library": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "semantic": {
+     "type": "object",
+     "required": [
+      "ontology",
+      "rules_version"
+     ],
+     "properties": {
+      "ontology": {
+       "type": "string",
+       "pattern": "^w05_member@[0-9a-f]{64}$",
+       "description": "W05 会员本体 w05_member@SHA-256：照抄官方数据包 manifest.json 的 upstream.ontology"
+      },
+      "rules_version": {
+       "type": "string",
+       "minLength": 1,
+       "description": "照抄官方数据包 manifest.json 的 upstream.rules_version"
+      },
+      "cohort_contract": {
+       "type": "string",
+       "description": "可选"
+      }
+     }
+    },
+    "baseline_assistant": {
+     "type": "string"
+    }
+   }
+  },
+  "unit": {
+   "const": "member_entry"
+  },
+  "outcome": {
+   "type": "object",
+   "required": [
+    "definition",
+    "metric_id",
+    "window_days",
+    "source"
+   ],
+   "properties": {
+    "definition": {
+     "type": "string",
+     "description": "入组后 60 天内有有效购买；窗口是入组时刻之后的 60×24 小时，到期那一刻算在内，入组那一刻不算"
+    },
+    "metric_id": {
+     "const": "buyer_count",
+     "description": "处理人群层的结果用 W03 指标 buyer_count（入组后 60 天内有有效购买的人次），它也要写进 references.metrics"
+    },
+    "window_days": {
+     "const": 60
+    },
+    "source": {
+     "enum": [
+      "orders",
+      "redemptions"
+     ]
+    }
+   }
+  },
+  "groups": {
+   "type": "object",
+   "required": [
+    "treated",
+    "comparison"
+   ],
+   "properties": {
+    "treated": {
+     "type": "object",
+     "required": [
+      "rule",
+      "entries",
+      "members"
+     ],
+     "properties": {
+      "rule": {
+       "type": "string",
+       "minLength": 1
+      },
+      "entries": {
+       "type": "integer",
+       "minimum": 0,
+       "description": "入组人次：可评估批次（执行于 2026-09-14～11-22）发出的券张数；入组时刻是券所在批次的执行时刻"
+      },
+      "members": {
+       "type": "integer",
+       "minimum": 0,
+       "description": "去重以后的会员数"
+      },
+      "exclusions": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "comparison": {
+     "type": "object",
+     "required": [
+      "rule",
+      "entries",
+      "members"
+     ],
+     "properties": {
+      "rule": {
+       "type": "string",
+       "minLength": 1
+      },
+      "entries": {
+       "type": "integer",
+       "minimum": 0,
+       "description": "入组人次：2026-09-14～11-16 每个周一 09:00 入组的人次"
+      },
+      "members": {
+       "type": "integer",
+       "minimum": 0,
+       "description": "去重以后的会员数"
+      },
+      "exclusions": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   },
+   "description": "comparison 是比较人群：事后按条件找的一组，不是上线前事先分出来的"
+  },
+  "windows": {
+   "type": "object",
+   "required": [
+    "baseline",
+    "run",
+    "evaluable_entry"
+   ],
+   "properties": {
+    "baseline": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "format": "date"
+     },
+     "minItems": 2,
+     "maxItems": 2,
+     "description": "上线前基线用到的时间范围：从第一个入组周一 2025-09-01 起，到上线前的 2026-09-13 止，写 [\"2025-09-01\", \"2026-09-13\"]；入组的是其中 2025-09-01～2026-07-13 的 46 个周一"
+    },
+    "run": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "format": "date"
+     },
+     "minItems": 2,
+     "maxItems": 2,
+     "description": "[起, 止)：运行期，起是上线日 2026-09-14，止是快照日 2027-01-25（含起始、不含结束）；假上线日要早于起"
+    },
+    "evaluable_entry": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "format": "date"
+     },
+     "minItems": 2,
+     "maxItems": 2,
+     "description": "[起, 止)：可评估入组的日期范围，2026-09-14 到 2026-11-23（含起始、不含结束；最后一个可评估日 11-22）"
+    }
+   }
+  },
+  "estimates": {
+   "type": "object",
+   "required": [
+    "raw_difference_pp",
+    "naive_pre_post_pp",
+    "pre_period_gap_pp",
+    "adjustments",
+    "attributable"
+   ],
+   "properties": {
+    "raw_difference_pp": {
+     "type": "number"
+    },
+    "naive_pre_post_pp": {
+     "type": "number"
+    },
+    "pre_period_gap_pp": {
+     "type": "number"
+    },
+    "adjustments": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "step",
+       "pp"
+      ],
+      "properties": {
+       "step": {
+        "type": "string"
+       },
+       "pp": {
+        "type": "number"
+       }
+      }
+     }
+    },
+    "attributable": {
+     "type": "object",
+     "required": [
+      "pp",
+      "ci95",
+      "incremental_members",
+      "method"
+     ],
+     "properties": {
+      "pp": {
+       "type": "number",
+       "description": "可归因增量，百分点"
+      },
+      "ci95": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       },
+       "minItems": 2,
+       "maxItems": 2,
+       "description": "95% 区间，百分点：按会员聚类，由 platform/fde_product/w10/interval.py 的 interval() 合成"
+      },
+      "incremental_members": {
+       "type": "number",
+       "description": "增量人次 = 可归因增量（比例）× 处理人群入组人次，四舍五入；是人次，不是去重会员数"
+      },
+      "method": {
+       "type": "string",
+       "description": "估计方法的简称，例如 stratified_did"
+      }
+     }
+    }
+   }
+  },
+  "company_level": {
+   "type": "object",
+   "required": [
+    "metric_id",
+    "before",
+    "after",
+    "decomposition"
+   ],
+   "properties": {
+    "metric_id": {
+     "const": "monthly_repeat_rate",
+     "description": "W03 指标 monthly_repeat_rate，CRM 会员账户"
+    },
+    "before": {
+     "type": "object",
+     "required": [
+      "period",
+      "value",
+      "numerator",
+      "denominator"
+     ]
+    },
+    "after": {
+     "type": "object",
+     "required": [
+      "period",
+      "value",
+      "numerator",
+      "denominator"
+     ]
+    },
+    "decomposition": {
+     "type": "array",
+     "minItems": 2,
+     "items": {
+      "type": "object",
+      "required": [
+       "factor",
+       "pp"
+      ],
+      "properties": {
+       "factor": {
+        "enum": [
+         "denominator_change",
+         "campaign_and_season",
+         "assistant"
+        ]
+       },
+       "pp": {
+        "type": "number"
+       },
+       "ci95": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      }
+     },
+     "description": "公司级回升拆成三块：denominator_change（分母变化：8 月、11 月都按剔除运行期冻结账户的口径重算，两个月的差合计）、assistant（Agent）、campaign_and_season（同期活动、季节与其他：统一口径以后的变化减去 Agent，相减得出）；每块一项，pp 是百分点，三块相加等于总变化"
+    }
+   }
+  },
+  "conclusion": {
+   "type": "object",
+   "required": [
+    "level",
+    "supported",
+    "not_supported",
+    "boundaries"
+   ],
+   "properties": {
+    "level": {
+     "enum": [
+      "supported",
+      "weak",
+      "not_supported"
+     ]
+    },
+    "supported": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "not_supported": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "boundaries": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ }
+}
