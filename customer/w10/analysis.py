@@ -200,6 +200,9 @@ def treated_entries(D):
         m = c['member_id']
         _, days = _spend_and_days(D, m, t)
         band = _band_of(days)
+        # 按任务书「执行于 2026-09-14～11-22 批次发出的每一张券」全部纳入处理人群；
+        # 官方 v3 有 3 张券因会员在拉名单至批次执行间下过单导致执行时刻 days<60（名单日分别为 74/74/67 天），
+        # 保留券记录并归入最近沉睡档 60-89（详见《验收材料》第六节边界说明）。
         if band is None:
             band = '60-89'
         gold = (D['info'].get(m, {}).get('tier') == '金卡')
@@ -581,13 +584,24 @@ def checks(D, Tr, Co, PT, PC, est):
                 f'仅覆盖金卡会员且两组暴露比例不同（处理组 {t_share:.1%} vs 比较组 {c_share:.1%}），在分层差分中按「是否受金卡会员日影响」单独分层；'
                 f'不分层会把金卡会员日短信带来的额外回购混入组间差，使估计向{direction}方向偏置。'
             )
-        elif abs(t_share - c_share) <= 0.05:
-            handling = f'全公司活动，两组暴露比例接近（处理组 {t_share:.1%} vs 比较组 {c_share:.1%}），在同期两组差分中基本抵消；公司级拆解归入 campaign_and_season。'
         else:
-            handling = (
-                f'全公司活动，但因两组入组时间分布不同，暴露比例存在差异（处理组 {t_share:.1%} vs 比较组 {c_share:.1%}），'
-                f'未单设分层，留作结论边界并在公司级拆解中归入 campaign_and_season。'
-            )
+            t_ov = sum(1 for e in Tr if e['t'].date() <= e_d and (e['t'].date() + timedelta(days=60)) >= s_d)
+            c_ov = sum(1 for e in Co if e['t'].date() <= e_d and (e['t'].date() + timedelta(days=60)) >= s_d)
+            t_ov_p = (t_ov / len(Tr)) if Tr else 0.0
+            c_ov_p = (c_ov / len(Co)) if Co else 0.0
+            if s_d <= date(2026, 11, 30):
+                handling = (
+                    f'全公司活动，按任务书「入组+60天不早于活动首日」口径计算两组占比为 {t_share:.1%} vs {c_share:.1%}；'
+                    f'按 [{s_d.isoformat()}, {e_d.isoformat()}] 真实窗口交叠核对，处理组为 {t_ov_p:.1%}（{t_ov}/{len(Tr)}）、'
+                    f'比较组为 {c_ov_p:.1%}（{c_ov}/{len(Co)}），两组真实交叠存在差异，无法依赖同步差分自动抵消，'
+                    f'未单设分层，留作结论边界；公司级 2026-08→11 不可拆残差（campaign_and_season）可能包含该活动影响。'
+                )
+            else:
+                handling = (
+                    f'全公司活动（发生于 11 月之后，不影响 2026-08 对 2026-11 公司级月内复购率），'
+                    f'按任务书口径两组占比为 {t_share:.1%} vs {c_share:.1%}（真实窗口交叠 {t_ov_p:.1%} vs {c_ov_p:.1%}），'
+                    f'两组暴露存在差异且未单设分层，留作处理人群 60 天归因结论边界。'
+                )
         camp_vals.append({
             'name': name,
             'treated_share': t_share,
@@ -597,7 +611,7 @@ def checks(D, Tr, Co, PT, PC, est):
     out.append({
         'id': 'concurrent_campaigns',
         'question': '同期每个活动影响到哪一组、多少？怎样处理？',
-        'method': '逐项对照 campaign_calendar.csv 计算处理组与比较组入组人次暴露比例；金卡会员日通过分层隔离，全公司活动通过同期差分与公司级 campaign_and_season 项隔离。',
+        'method': '按任务书口径对照 campaign_calendar.csv 计算占比（金卡会员日按窗口交叠，全公司活动按入组+60天不早于活动首日），并在 handling 中补充真实窗口交叠核对；金卡会员日通过分层隔离，其余全公司活动未单设分层、留作边界。',
         'value': camp_vals,
         'status': 'warn',
         'evidence': ['data/qinghe-w10-v3.0/campaign_calendar.csv'],
